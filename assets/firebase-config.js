@@ -1,7 +1,6 @@
 /* Настройки Firebase для аккаунтов и синхронизации «Языков для чайников».
-   Пока здесь null — сайт работает как раньше, без входа.
-   Когда создадите проект в Firebase (инструкция: ACCOUNTS.md в корне репозитория),
-   замените null на объект из консоли Firebase, например:
+   Проект: yazyki-dlya-chainikov (инструкция: ACCOUNTS.md в корне репозитория).
+   Если поставить здесь null, сайт снова будет работать без входа. Формат:
 
    window.LDC_FIREBASE = {
      apiKey: "AIza…",
@@ -14,4 +13,11 @@
 
    Эти значения не секретные: они видны любому сайту, который пользуется Firebase.
    Данные защищают правила доступа Firestore (файл firestore.rules). */
-window.LDC_FIREBASE = null;
+window.LDC_FIREBASE = {
+  apiKey: "AIzaSyBGhCEvFUANHaPiaO-QoE_nd2SpwOW0XBc",
+  authDomain: "yazyki-dlya-chainikov.firebaseapp.com",
+  projectId: "yazyki-dlya-chainikov",
+  storageBucket: "yazyki-dlya-chainikov.firebasestorage.app",
+  messagingSenderId: "453943168649",
+  appId: "1:453943168649:web:40ffb79997f5f449a14058"
+};
