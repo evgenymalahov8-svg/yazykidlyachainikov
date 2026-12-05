@@ -110,7 +110,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Знакомство в университете",
       l: [["A", "Hello! My name is Tom.", "Привет! Меня зовут Том."], ["B", "Hi, Tom! I'm Anna.", "Привет, Том! Я Анна."], ["A", "Nice to meet you, Anna.", "Приятно познакомиться, Анна."],
         ["B", "Nice to meet you too.", "Мне тоже приятно."], ["A", "How do you spell your name?", "Как пишется твоё имя?"], ["B", "A, N, N, A.", "Эй, эн, эн, эй."], ["A", "Thank you! Goodbye!", "Спасибо! До свидания!"], ["B", "Bye, Tom!", "Пока, Том!"]],
-      q: [["Как зовут девушку?", "Анна|Том|Ана", 0, "B: I'm Anna."], ["О чём Том спрашивает в конце?", "Как пишется её имя|Откуда она|Сколько ей лет", 0, "How do you spell your name?"], ["Как они прощаются?", "Goodbye и Bye|Hello и Hi|Please и Sorry", 0, ""]] },
+      q: [["Как зовут девушку?", "Анна|Том|Ана", 0, "B: I'm Anna."], ["О чём Том спрашивает в конце?", "Как пишется её имя|Откуда она приехала|Сколько ей лет", 0, "How do you spell your name?"], ["Как они прощаются?", "Goodbye и Bye|Hello и Hi|Please и Sorry", 0, ""]] },
     s: [["Hello, I am Anna.", "Привет, я Анна.", "Hello, I'm Anna.|Hi, I am Anna.|Hi, I'm Anna."], ["Nice to meet you.", "Приятно познакомиться."], ["Thank you, goodbye!", "Спасибо, до свидания!", "Thank you, goodbye."]]
   });
 
@@ -198,7 +198,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Как дела?",
       l: [["A", "Hi, Sam! Are you OK?", "Привет, Сэм! Ты в порядке?"], ["B", "Hi! I'm fine, thanks. But I'm very tired.", "Привет! Нормально, спасибо. Но я очень устал."], ["A", "Are you busy today?", "Ты сегодня занят?"],
         ["B", "Yes, I am. And I'm hungry too!", "Да. И ещё я голоден!"], ["A", "Me too. Let's have lunch.", "Я тоже. Давай пообедаем."], ["B", "Good idea!", "Хорошая идея!"]],
-      q: [["Как себя чувствует Сэм?", "Нормально, но очень устал|Плохо и грустно|Ему холодно", 0, "I'm fine… but I'm very tired."], ["Занят ли Сэм сегодня?", "Да|Нет|Не сказано", 0, "Yes, I am."], ["Что предлагают в конце?", "Пообедать|Поспать|Пойти в кино", 0, "Let's have lunch."]] },
+      q: [["Как себя чувствует Сэм?", "Нормально, но очень устал|Плохо, потому что болеет|Отлично, полон сил", 0, "I'm fine… but I'm very tired."], ["Занят ли Сэм сегодня?", "Да|Нет|Не сказано", 0, "Yes, I am."], ["Что предлагают в конце?", "Пообедать|Поспать|Пойти в кино", 0, "Let's have lunch."]] },
     s: [["I am not hungry.", "Я не голоден.", "I'm not hungry."], ["Are you happy?", "Ты счастлив?"], ["He is not busy today.", "Он сегодня не занят.", "He isn't busy today.|He's not busy today."]]
   });
 
@@ -286,7 +286,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Собираемся на занятия",
       l: [["A", "Where is my bag?", "Где моя сумка?"], ["B", "It's on the chair.", "На стуле."], ["A", "Thanks. A book, two pens, an apple…", "Спасибо. Книга, две ручки, яблоко…"], ["B", "And your phone?", "А телефон?"],
         ["A", "My phone is in my bag. But where are my keys?", "Телефон в сумке. А где мои ключи?"], ["B", "Your keys are on the table!", "Ключи на столе!"], ["A", "Oh, thank you! And an umbrella. It's raining.", "Ой, спасибо! И зонт. Идёт дождь."]],
-      q: [["Где сумка?", "На стуле|На столе|В шкафу", 0, "It's on the chair."], ["Сколько ручек берёт A?", "Две|Одну|Три", 0, "two pens"], ["Зачем нужен зонт?", "Идёт дождь|Солнечно|Холодно", 0, "It's raining."]] },
+      q: [["Где сумка?", "На стуле|На столе|В шкафу", 0, "It's on the chair."], ["Сколько ручек берёт A?", "Две|Одну|Три", 0, "two pens"], ["Зачем нужен зонт?", "Идёт дождь|Светит солнце|Дует ветер", 0, "It's raining."]] },
     s: [["It is an umbrella.", "Это зонт.", "It's an umbrella.|This is an umbrella."], ["I need two eggs.", "Мне нужно два яйца."], ["My keys are in the bag.", "Мои ключи в сумке.", "My keys are in my bag."]]
   });
 
@@ -373,7 +373,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Семейное фото",
       l: [["A", "Who is this?", "Кто это?"], ["B", "That's my mother, and this is my father.", "Это моя мама, а это мой папа."], ["A", "And who is that girl?", "А кто та девушка?"],
         ["B", "That's my sister, Aliya. She's a student.", "Это моя сестра Алия. Она студентка."], ["A", "Is this your brother?", "Это твой брат?"], ["B", "No, that's Aliya's husband, Daniyar.", "Нет, это муж Алии, Данияр."]],
-      q: [["Кто такая Алия?", "Сестра|Мама|Подруга", 0, "That's my sister, Aliya."], ["Кто такой Данияр?", "Муж Алии|Брат|Папа", 0, "Aliya's husband."], ["Чем занимается Алия?", "Учится|Преподаёт|Лечит людей", 0, "She's a student."]] },
+      q: [["Кто такая Алия?", "Сестра|Мама|Подруга", 0, "That's my sister, Aliya."], ["Кто такой Данияр?", "Муж Алии|Брат Алии|Папа Алии", 0, "Aliya's husband."], ["Чем занимается Алия?", "Учится|Преподаёт|Лечит людей", 0, "She's a student."]] },
     s: [["This is my family.", "Это моя семья."], ["Her brother is a teacher.", "Её брат — учитель.", "Her brother's a teacher."], ["My sister's name is Dana.", "Мою сестру зовут Дана.", "My sister is Dana."]]
   });
 
@@ -460,7 +460,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Мой день",
       l: [["A", "What time do you get up?", "Во сколько ты встаёшь?"], ["B", "I get up at six.", "Я встаю в шесть."], ["A", "Six! That's early.", "В шесть! Это рано."],
         ["B", "Yes. I have breakfast, and I go to work at seven.", "Да. Я завтракаю и в семь ухожу на работу."], ["A", "And in the evening?", "А вечером?"], ["B", "I study English, and I go to sleep at eleven.", "Учу английский и ложусь спать в одиннадцать."]],
-      q: [["Во сколько встаёт B?", "В шесть|В семь|В одиннадцать", 0, "I get up at six."], ["Когда B уходит на работу?", "В семь|В шесть|В восемь", 0, "I go to work at seven."], ["Что B делает вечером?", "Учит английский|Работает|Готовит", 0, "I study English."]] },
+      q: [["Во сколько встаёт B?", "В шесть|В семь|В одиннадцать", 0, "I get up at six."], ["Когда B уходит на работу?", "В семь|В шесть|В восемь", 0, "I go to work at seven."], ["Что B делает вечером?", "Учит английский|Работает в кафе|Готовит ужин", 0, "I study English."]] },
     s: [["I get up at seven.", "Я встаю в семь.", "I get up at 7."], ["We study English every day.", "Мы учим английский каждый день."], ["They go home at six.", "Они идут домой в шесть.", "They go home at 6."]]
   });
 
@@ -554,7 +554,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Свободное время",
       l: [["A", "What do you do in your free time?", "Что ты делаешь в свободное время?"], ["B", "I read books and I play computer games.", "Читаю книги и играю в компьютерные игры."], ["A", "Do you like sport?", "Ты любишь спорт?"],
         ["B", "Yes, I do. I swim every Saturday. And you?", "Да. Я плаваю каждую субботу. А ты?"], ["A", "I don't like swimming. I dance.", "Я не люблю плавать. Я танцую."], ["B", "Does your brother dance too?", "Твой брат тоже танцует?"], ["A", "No, he doesn't. He plays football.", "Нет. Он играет в футбол."]],
-      q: [["Что B делает в свободное время?", "Читает и играет в компьютерные игры|Танцует|Готовит", 0, ""], ["Когда B плавает?", "По субботам|Каждый день|По воскресеньям", 0, "I swim every Saturday."], ["Чем занимается брат A?", "Футболом|Танцами|Плаванием", 0, "He plays football."]] },
+      q: [["Что B делает в свободное время?", "Читает и играет в компьютерные игры|Танцует и ходит в спортзал|Готовит и смотрит сериалы", 0, ""], ["Когда B плавает?", "По субботам|Каждый день|По воскресеньям", 0, "I swim every Saturday."], ["Чем занимается брат A?", "Футболом|Танцами|Плаванием", 0, "He plays football."]] },
     s: [["Do you like music?", "Ты любишь музыку?"], ["She doesn't like football.", "Она не любит футбол.", "She does not like football.|She doesn't like soccer.|She does not like soccer."], ["Does he play the guitar?", "Он играет на гитаре?"]]
   });
 
@@ -599,7 +599,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Расписание",
       l: [["A", "What time is it?", "Который час?"], ["B", "It's half past eight.", "Половина девятого."], ["A", "Oh no! My lesson starts at nine.", "О нет! Мой урок начинается в девять."], ["B", "Do you have lessons every day?", "У тебя уроки каждый день?"],
         ["A", "No, only on Monday and Friday. At the weekend I usually sleep a lot.", "Нет, только в понедельник и пятницу. На выходных я обычно много сплю."], ["B", "Lucky you! I never sleep late.", "Везёт! Я никогда не сплю долго."]],
-      q: [["Который час?", "8:30|9:00|7:30", 0, "half past eight"], ["Когда начинается урок?", "В девять|В восемь|В половине девятого", 0, "at nine"], ["По каким дням уроки у A?", "Понедельник и пятница|Каждый день|Выходные", 0, "only on Monday and Friday"]] },
+      q: [["Который час?", "8:30|9:00|7:30", 0, "half past eight"], ["Когда начинается урок?", "В девять|В восемь|В половине девятого", 0, "at nine"], ["По каким дням уроки у A?", "Понедельник и пятница|Вторник и четверг|Суббота и воскресенье", 0, "only on Monday and Friday"]] },
     s: [["What time is it?", "Который час?", "What's the time?|What is the time?"], ["I always get up at seven.", "Я всегда встаю в семь.", "I always get up at 7."], ["She is never late.", "Она никогда не опаздывает.", "She's never late."]]
   });
 
@@ -644,7 +644,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Смотрим квартиру",
       l: [["A", "Tell me about the flat.", "Расскажите о квартире."], ["B", "There are two bedrooms, a kitchen and a bathroom.", "Две спальни, кухня и ванная."], ["A", "Is there a garden?", "Есть сад?"],
         ["B", "No, there isn't. But there is a big balcony.", "Нет. Но есть большой балкон."], ["A", "Is there a fridge in the kitchen?", "На кухне есть холодильник?"], ["B", "Yes, there is. And there's a sofa in the living room.", "Да. А в гостиной есть диван."]],
-      q: [["Сколько спален?", "Две|Одна|Три", 0, ""], ["Есть ли сад?", "Нет, но есть балкон|Да|Не сказано", 0, "No, there isn't. But there is a big balcony."], ["Где диван?", "В гостиной|На кухне|В спальне", 0, "in the living room"]] },
+      q: [["Сколько спален?", "Две|Одна|Три", 0, ""], ["Есть ли сад?", "Нет, но есть балкон|Да, и большой|Нет, и балкона нет", 0, "No, there isn't. But there is a big balcony."], ["Где диван?", "В гостиной|На кухне|В спальне", 0, "in the living room"]] },
     s: [["There is a sofa in my room.", "В моей комнате есть диван.", "There's a sofa in my room."], ["The keys are on the table.", "Ключи на столе."], ["Are there any chairs in the kitchen?", "На кухне есть стулья?"]]
   });
 
@@ -690,7 +690,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Когда твой день рождения?",
       l: [["A", "When is your birthday?", "Когда у тебя день рождения?"], ["B", "It's on the tenth of December.", "Десятого декабря."], ["A", "In winter! Do you like winter?", "Зимой! Ты любишь зиму?"],
         ["B", "Yes, I love snow. And when is your birthday?", "Да, я люблю снег. А когда твой день рождения?"], ["A", "In July. I have a party every summer.", "В июле. Я каждое лето устраиваю вечеринку."], ["B", "Great! See you in July!", "Отлично! Увидимся в июле!"]],
-      q: [["Когда день рождения B?", "10 декабря|10 июля|1 декабря", 0, "on the tenth of December"], ["Что B любит зимой?", "Снег|Праздники|Каток", 0, "I love snow."], ["Что A делает каждое лето?", "Устраивает вечеринку|Ездит на море|Работает", 0, "I have a party every summer."]] },
+      q: [["Когда день рождения B?", "10 декабря|10 июля|1 декабря", 0, "on the tenth of December"], ["Что B любит зимой?", "Снег|Праздники|Каток", 0, "I love snow."], ["Что A делает каждое лето?", "Устраивает вечеринку|Ездит на море|Работает в лагере", 0, "I have a party every summer."]] },
     s: [["My birthday is in May.", "Мой день рождения в мае."], ["See you on Monday.", "Увидимся в понедельник.", "See you on Monday!"], ["The lesson starts at nine.", "Урок начинается в девять.", "The lesson starts at 9."]]
   });
 
@@ -734,7 +734,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Список покупок",
       l: [["A", "What do we need from the shop?", "Что нам нужно купить в магазине?"], ["B", "We need some bread and milk.", "Нам нужны хлеб и молоко."], ["A", "Is there any cheese?", "Сыр есть?"],
         ["B", "No, there isn't any cheese. And we need some tomatoes.", "Нет, сыра нет. И нужны помидоры."], ["A", "How many?", "Сколько?"], ["B", "Four or five. And a lot of water. It's hot today!", "Четыре или пять. И много воды. Сегодня жарко!"]],
-      q: [["Что нужно купить?", "Хлеб и молоко|Мясо и рис|Сахар", 0, ""], ["Есть ли дома сыр?", "Нет|Да|Немного", 0, "there isn't any cheese"], ["Сколько помидоров?", "Четыре или пять|Два|Десять", 0, ""]] },
+      q: [["Что нужно купить?", "Хлеб и молоко|Мясо и рис|Сахар", 0, ""], ["Есть ли дома сыр?", "Нет|Да|Немного", 0, "there isn't any cheese"], ["Сколько помидоров?", "Четыре или пять|Два или три|Около десяти", 0, ""]] },
     s: [["I need some bread.", "Мне нужно немного хлеба.", "I need bread."], ["There isn't any milk.", "Молока нет.", "There is not any milk.|There's no milk.|There is no milk."], ["How many eggs do you need?", "Сколько яиц тебе нужно?"]]
   });
 
@@ -1045,7 +1045,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Поездка в Лондон",
       l: [["A", "How was London?", "Как Лондон?"], ["B", "Amazing! We flew there in May.", "Потрясающе! Мы летали туда в мае."], ["A", "What did you see?", "Что вы видели?"],
         ["B", "We saw Big Ben, and we went to the British Museum.", "Видели Биг-Бен и сходили в Британский музей."], ["A", "Did you buy anything?", "Купили что-нибудь?"], ["B", "Yes, I bought a red bus for my brother. A toy one!", "Да, купил брату красный автобус. Игрушечный!"]],
-      q: [["Когда B летал в Лондон?", "В мае|В июле|В декабре", 0, "We flew there in May."], ["Что они видели?", "Биг-Бен|Эйфелеву башню|Статую Свободы", 0, "We saw Big Ben."], ["Что купил B?", "Игрушечный автобус|Билет|Футболку", 0, "A toy one!"]] },
+      q: [["Когда B летал в Лондон?", "В мае|В июле|В декабре", 0, "We flew there in May."], ["Что они видели?", "Биг-Бен|Эйфелеву башню|Статую Свободы", 0, "We saw Big Ben."], ["Что купил B?", "Игрушечный автобус|Билет на автобус|Футболку с автобусом", 0, "A toy one!"]] },
     s: [["I went to the cinema yesterday.", "Вчера я ходил в кино.", "Yesterday I went to the cinema.|I went to the movies yesterday."], ["She bought a ticket.", "Она купила билет."], ["We had a great time.", "Мы отлично провели время."]]
   });
 
@@ -1181,7 +1181,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Какой телефон купить?",
       l: [["A", "Which phone is better?", "Какой телефон лучше?"], ["B", "This one is cheaper, but that one is faster.", "Этот дешевле, но тот быстрее."], ["A", "Is the black one more expensive?", "Чёрный дороже?"],
         ["B", "Yes, it's the most expensive phone in the shop.", "Да, это самый дорогой телефон в магазине."], ["A", "Hmm. I want the cheapest one!", "Хм. Я хочу самый дешёвый!"], ["B", "Then take this small one. It's easier to use too.", "Тогда берите этот маленький. Им ещё и проще пользоваться."]],
-      q: [["Что говорят о чёрном телефоне?", "Он самый дорогой в магазине|Он самый дешёвый|Он самый маленький", 0, "it's the most expensive phone in the shop"], ["Какой телефон хочет A?", "Самый дешёвый|Самый быстрый|Чёрный", 0, "I want the cheapest one!"], ["Чем ещё хорош маленький телефон?", "Им проще пользоваться|Он красивее|Он быстрее", 0, "It's easier to use too."]] },
+      q: [["Что говорят о чёрном телефоне?", "Он самый дорогой в магазине|Он самый дешёвый в магазине|Он самый маленький в магазине", 0, "it's the most expensive phone in the shop"], ["Какой телефон хочет A?", "Самый дешёвый|Самый быстрый|Чёрный", 0, "I want the cheapest one!"], ["Чем ещё хорош маленький телефон?", "Им проще пользоваться|Он красивее остальных|Он быстрее заряжается", 0, "It's easier to use too."]] },
     s: [["My bag is bigger than your bag.", "Моя сумка больше твоей.", "My bag is bigger than yours."], ["This is the best book.", "Это лучшая книга.", "It is the best book.|It's the best book."], ["English is easier than Chinese.", "Английский легче китайского."]]
   });
 
@@ -1225,7 +1225,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Планы на будущее",
       l: [["A", "What are you going to do after university?", "Что ты собираешься делать после университета?"], ["B", "I'm going to work abroad.", "Собираюсь работать за границей."], ["A", "Where?", "Где?"],
         ["B", "In Canada. I'm going to learn French too. And you?", "В Канаде. Ещё собираюсь учить французский. А ты?"], ["A", "I'm not going to move. I'm going to open a café here.", "Я не собираюсь переезжать. Открою кафе здесь."], ["B", "Great plan!", "Отличный план!"]],
-      q: [["Где B собирается работать?", "В Канаде|В Лондоне|Здесь", 0, "In Canada."], ["Какой язык B будет учить?", "Французский|Немецкий|Английский", 0, "I'm going to learn French."], ["Что хочет сделать A?", "Открыть кафе|Переехать|Учиться за границей", 0, "I'm going to open a café here."]] },
+      q: [["Где B собирается работать?", "В Канаде|В Лондоне|Здесь", 0, "In Canada."], ["Какой язык B будет учить?", "Французский|Немецкий|Английский", 0, "I'm going to learn French."], ["Что хочет сделать A?", "Открыть кафе|Переехать в другой город|Учиться за границей", 0, "I'm going to open a café here."]] },
     s: [["I am going to learn English.", "Я собираюсь учить английский.", "I'm going to learn English."], ["It is going to rain.", "Сейчас пойдёт дождь.", "It's going to rain."], ["What are you going to buy?", "Что ты собираешься купить?"]]
   });
 
@@ -1309,7 +1309,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "У врача",
       l: [["A", "What's the matter?", "Что случилось?"], ["B", "I have a headache and I feel ill.", "У меня болит голова, и я плохо себя чувствую."], ["A", "You should rest and drink a lot of water.", "Вам стоит отдохнуть и пить много воды."],
         ["B", "Do I have to take medicine?", "Мне нужно принимать лекарство?"], ["A", "Yes, take this medicine three times a day. And you mustn't go to work this week.", "Да, принимайте это лекарство три раза в день. И на этой неделе вам нельзя ходить на работу."], ["B", "Thank you, doctor.", "Спасибо, доктор."]],
-      q: [["На что жалуется B?", "На головную боль|На зубную боль|На кашель", 0, "I have a headache."], ["Сколько раз в день принимать лекарство?", "Три|Два|Один", 0, "three times a day"], ["Что нельзя делать на этой неделе?", "Ходить на работу|Пить воду|Отдыхать", 0, "you mustn't go to work this week"]] },
+      q: [["На что жалуется B?", "На головную боль|На зубную боль|На кашель", 0, "I have a headache."], ["Сколько раз в день принимать лекарство?", "Три|Два|Один", 0, "three times a day"], ["Что нельзя делать на этой неделе?", "Ходить на работу|Пить холодную воду|Выходить на улицу", 0, "you mustn't go to work this week"]] },
     s: [["You should rest.", "Тебе следует отдохнуть.", "You should have a rest."], ["I have to go now.", "Мне нужно идти.", "I have to go."], ["You mustn't be late.", "Тебе нельзя опаздывать.", "You must not be late."]]
   });
 
@@ -1354,7 +1354,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Ты когда-нибудь…?",
       l: [["A", "Have you ever been abroad?", "Ты когда-нибудь был за границей?"], ["B", "Yes, I have. I've been to Turkey and Georgia.", "Да. Я был в Турции и Грузии."], ["A", "When did you go to Turkey?", "Когда ты ездил в Турцию?"],
         ["B", "Two years ago. Have you ever tried Turkish food?", "Два года назад. Ты когда-нибудь пробовал турецкую еду?"], ["A", "No, I haven't. But I've just bought a Turkish cookbook!", "Нет. Но я только что купил книгу турецких рецептов!"]],
-      q: [["Где был B?", "В Турции и Грузии|В Лондоне|Нигде", 0, "I've been to Turkey and Georgia."], ["Когда B ездил в Турцию?", "Два года назад|В прошлом месяце|Вчера", 0, "Two years ago."], ["Что только что купил A?", "Книгу рецептов|Билет|Турецкий ковёр", 0, "a Turkish cookbook"]] },
+      q: [["Где был B?", "В Турции и Грузии|В Лондоне и Париже|Нигде, сидел дома", 0, "I've been to Turkey and Georgia."], ["Когда B ездил в Турцию?", "Два года назад|В прошлом месяце|Вчера", 0, "Two years ago."], ["Что только что купил A?", "Книгу рецептов|Билет|Турецкий ковёр", 0, "a Turkish cookbook"]] },
     s: [["I have never been to London.", "Я никогда не был в Лондоне.", "I've never been to London."], ["Have you ever tried sushi?", "Ты когда-нибудь пробовал суши?"], ["She has just finished her homework.", "Она только что закончила домашнее задание.", "She's just finished her homework."]]
   });
 
@@ -1404,7 +1404,7 @@ window.EN = window.EN || { lessons: [] };
     d: { t: "Год с английским",
       l: [["A", "Your English is very good now!", "Твой английский теперь очень хороший!"], ["B", "Thanks! A year ago I didn't understand anything.", "Спасибо! Год назад я ничего не понимал."], ["A", "What helped you?", "Что тебе помогло?"],
         ["B", "I studied every day, and I wasn't afraid of mistakes.", "Я занимался каждый день и не боялся ошибок."], ["A", "What are you going to do next?", "Что собираешься делать дальше?"], ["B", "I'm going to read a book in English. I think I'll understand most of it!", "Собираюсь прочитать книгу на английском. Думаю, пойму большую часть!"]],
-      q: [["Сколько B понимал по-английски год назад?", "Ничего не понимал|Хорошо понимал|Понимал половину", 0, "A year ago I didn't understand anything."], ["Что помогло B?", "Занятия каждый день и смелость ошибаться|Курсы за границей|Сериалы", 0, "I studied every day, and I wasn't afraid of mistakes."], ["Что B собирается сделать?", "Прочитать книгу на английском|Поехать в Лондон|Сдать экзамен", 0, "I'm going to read a book in English."]] },
+      q: [["Сколько B понимал по-английски год назад?", "Ничего не понимал|Почти всё понимал|Понимал примерно половину", 0, "A year ago I didn't understand anything."], ["Что помогло B?", "Занятия каждый день и смелость ошибаться|Курсы за границей и учебник грамматики|Сериалы с субтитрами и песни", 0, "I studied every day, and I wasn't afraid of mistakes."], ["Что B собирается сделать?", "Прочитать книгу на английском|Поехать в Лондон на лето|Сдать экзамен в мае", 0, "I'm going to read a book in English."]] },
     s: [["I understand English now.", "Теперь я понимаю английский.", "Now I understand English."], ["Don't be afraid of mistakes.", "Не бойся ошибок.", "Do not be afraid of mistakes."], ["I have learned a lot this year.", "В этом году я многому научился.", "I've learned a lot this year.|I have learnt a lot this year.|I've learnt a lot this year."]]
   });
 })(window.EN);
@@ -1633,7 +1633,7 @@ EN.b2 = [
     d: { t: "Утро двух соседей",
       l: [["A", "What time do you get up?", "Во сколько ты встаёшь?"], ["B", "My alarm rings at six, but I get up at half past six.", "Будильник звонит в шесть, но встаю я в половине седьмого."], ["A", "That's early! What do you do first?", "Рано! Что делаешь сначала?"],
         ["B", "I have a shower, get dressed and have breakfast.", "Принимаю душ, одеваюсь и завтракаю."], ["A", "And how do you get to university?", "А как добираешься до университета?"], ["B", "I usually go on foot. It takes twenty minutes, so I'm never late.", "Обычно хожу пешком. Это двадцать минут, поэтому я никогда не опаздываю."]],
-      q: [["Во сколько B встаёт?", "В половине седьмого|В шесть|В семь", 0, "I get up at half past six."], ["Что B делает первым?", "Принимает душ|Завтракает|Чистит зубы", 0, "I have a shower, get dressed…"], ["Как B добирается до университета?", "Пешком, 20 минут|На автобусе|На такси", 0, "I usually go on foot. It takes twenty minutes."]] },
+      q: [["Во сколько B встаёт?", "В половине седьмого|В половине восьмого|Ровно в шесть утра", 0, "I get up at half past six."], ["Что B делает первым?", "Принимает душ|Завтракает|Чистит зубы", 0, "I have a shower, get dressed…"], ["Как B добирается до университета?", "Пешком, 20 минут|На автобусе, 20 минут|На такси, 10 минут", 0, "I usually go on foot. It takes twenty minutes."]] },
     s: [["She wakes up at seven.", "Она просыпается в семь.", "She wakes up at 7."], ["He doesn't have breakfast.", "Он не завтракает.", "He does not have breakfast."], ["I catch the bus at eight.", "Я сажусь на автобус в восемь.", "I catch the bus at 8.|I take the bus at eight."]]
   });
 
@@ -1680,7 +1680,7 @@ EN.b2 = [
     d: { t: "Договариваемся о встрече",
       l: [["A", "Are you free on Thursday?", "Ты свободна в четверг?"], ["B", "No, sorry, I'm busy. I have lessons from nine to five.", "Нет, извини, я занята. У меня занятия с девяти до пяти."], ["A", "What about Friday evening?", "А в пятницу вечером?"],
         ["B", "Friday is fine. My last lesson finishes at three.", "Пятница подходит. Последнее занятие заканчивается в три."], ["A", "Great. Let's meet at six, at the café.", "Отлично. Давай встретимся в шесть в кафе."], ["B", "OK, see you on Friday at six!", "Хорошо, до пятницы, в шесть!"]],
-      q: [["Почему B не может в четверг?", "Занятия с 9 до 5|Работа вечером|День рождения", 0, "I have lessons from nine to five."], ["Во сколько у B заканчивается последнее занятие в пятницу?", "В три|В пять|В шесть", 0, "My last lesson finishes at three."], ["Где и когда встреча?", "В кафе в пятницу в шесть|В парке в четверг|В кафе в пятницу в три", 0, "Let's meet at six, at the café."]] },
+      q: [["Почему B не может в четверг?", "Занятия с 9 до 5|Работа до вечера|День рождения у друга", 0, "I have lessons from nine to five."], ["Во сколько у B заканчивается последнее занятие в пятницу?", "В три|В пять|В шесть", 0, "My last lesson finishes at three."], ["Где и когда встреча?", "В кафе в пятницу в шесть|В парке в четверг|В кафе в пятницу в три", 0, "Let's meet at six, at the café."]] },
     s: [["My lessons start at nine.", "Мои занятия начинаются в девять.", "My lessons start at 9."], ["I'm free on Saturday.", "В субботу я свободен.", "I am free on Saturday."], ["We meet in the evening.", "Мы встречаемся вечером.", "We meet in the evenings."]]
   });
 
@@ -1773,7 +1773,7 @@ EN.b2 = [
     d: { t: "Кто сегодня убирает?",
       l: [["A", "The flat is a mess! Whose turn is it?", "В квартире бардак! Чья сегодня очередь?"], ["B", "I did the dishes yesterday. Today it's your turn.", "Вчера посуду мыл я. Сегодня твоя очередь."], ["A", "OK, I'll vacuum and take out the rubbish.", "Ладно, я пропылесошу и вынесу мусор."],
         ["B", "And I'll make dinner. Pasta?", "А я приготовлю ужин. Паста?"], ["A", "Great. Can you do the laundry too?", "Отлично. А можешь ещё постирать?"], ["B", "Only if you iron my shirts!", "Только если ты погладишь мои рубашки!"]],
-      q: [["Что B делал вчера?", "Мыл посуду|Пылесосил|Стирал", 0, "I did the dishes yesterday."], ["Что сделает A?", "Пропылесосит и вынесет мусор|Приготовит ужин|Погладит рубашки", 0, "I'll vacuum and take out the rubbish."], ["Что приготовит B?", "Пасту|Суп|Плов", 0, "And I'll make dinner. Pasta?"]] },
+      q: [["Что B делал вчера?", "Мыл посуду|Пылесосил комнату|Стирал одежду", 0, "I did the dishes yesterday."], ["Что сделает A?", "Пропылесосит и вынесет мусор|Приготовит ужин и помоет посуду|Погладит рубашки и уберёт комнату", 0, "I'll vacuum and take out the rubbish."], ["Что приготовит B?", "Пасту|Суп|Плов", 0, "And I'll make dinner. Pasta?"]] },
     s: [["We share the housework.", "Мы делим домашние дела.", "We share housework."], ["I make my bed every day.", "Я заправляю кровать каждый день.", "I make the bed every day."], ["Who does the cooking?", "Кто готовит?", "Who cooks?"]]
   });
 
@@ -1820,7 +1820,7 @@ EN.b2 = [
     d: { t: "Что купить к ужину",
       l: [["A", "I'm hungry! Is there any food?", "Я голодный! Есть какая-нибудь еда?"], ["B", "There's some rice, but there isn't any meat.", "Есть немного риса, но мяса нет."], ["A", "How many eggs are there?", "Сколько там яиц?"],
         ["B", "Only two. And we don't have much milk.", "Только два. И молока мало."], ["A", "OK, I'll go to the shop. Do we need any vegetables?", "Ладно, схожу в магазин. Овощи нужны?"], ["B", "Yes, please. Let's cook something healthy!", "Да, пожалуйста. Давай приготовим что-нибудь полезное!"]],
-      q: [["Чего нет дома?", "Мяса|Риса|Яиц", 0, "There isn't any meat."], ["Сколько яиц?", "Два|Шесть|Ни одного", 0, "Only two."], ["Что ещё нужно купить?", "Овощи и молоко|Сахар|Хлеб", 0, "We don't have much milk. Do we need any vegetables? — Yes."]] },
+      q: [["Чего нет дома?", "Мяса|Риса|Яиц", 0, "There isn't any meat."], ["Сколько яиц?", "Два|Шесть|Ни одного", 0, "Only two."], ["Что ещё нужно купить?", "Овощи и молоко|Сахар и хлеб|Фрукты и сок", 0, "We don't have much milk. Do we need any vegetables? — Yes."]] },
     s: [["Is there any milk?", "Есть молоко?", "Is there any milk left?"], ["I don't eat much meat.", "Я ем мало мяса.", "I do not eat much meat.|I don't eat a lot of meat."], ["How many apples do you want?", "Сколько яблок ты хочешь?", "How many apples would you like?"]]
   });
 
@@ -1867,7 +1867,7 @@ EN.b2 = [
     d: { t: "Знакомство в клубе",
       l: [["A", "What do you do in your free time?", "Чем ты занимаешься в свободное время?"], ["B", "I love drawing, and I go hiking at the weekend.", "Обожаю рисовать, а на выходных хожу в походы."], ["A", "Cool! I can't stand walking for hours.", "Круто! Терпеть не могу часами ходить."],
         ["B", "What do you enjoy doing?", "А тебе что нравится делать?"], ["A", "I enjoy playing board games. I don't mind losing!", "Люблю играть в настольные игры. Проигрывать не боюсь!"], ["B", "Then come to our club on Friday!", "Тогда приходи в наш клуб в пятницу!"]],
-      q: [["Что B любит делать?", "Рисовать и ходить в походы|Играть в игры|Готовить", 0, "I love drawing, and I go hiking at the weekend."], ["Что A терпеть не может?", "Долго ходить пешком|Проигрывать|Рисовать", 0, "I can't stand walking for hours."], ["Что нравится A?", "Настольные игры|Походы|Спортзал", 0, "I enjoy playing board games."]] },
+      q: [["Что B любит делать?", "Рисовать и ходить в походы|Играть в игры и смотреть кино|Готовить и печь торты", 0, "I love drawing, and I go hiking at the weekend."], ["Что A терпеть не может?", "Долго ходить пешком|Проигрывать в игры|Рисовать и лепить", 0, "I can't stand walking for hours."], ["Что нравится A?", "Настольные игры|Походы в горы|Занятия в спортзале", 0, "I enjoy playing board games."]] },
     s: [["I enjoy playing board games.", "Мне нравится играть в настольные игры.", "I like playing board games."], ["She can't stand waiting.", "Она терпеть не может ждать.", "She hates waiting."], ["We go hiking at the weekend.", "На выходных мы ходим в походы.", "We go hiking on the weekend.|We go hiking at weekends."]]
   });
 
@@ -1916,7 +1916,7 @@ EN.b2 = [
     d: { t: "Интервью для студенческой газеты",
       l: [["A", "Can I ask you some questions about your weekend?", "Можно задать тебе пару вопросов о твоих выходных?"], ["B", "Sure!", "Конечно!"], ["A", "What do you usually do on Saturday?", "Что ты обычно делаешь в субботу?"],
         ["B", "I sleep in, then I visit my grandparents.", "Отсыпаюсь, потом навещаю бабушку с дедушкой."], ["A", "How often do you go out with friends?", "Как часто ты выходишь куда-нибудь с друзьями?"], ["B", "About twice a month. I usually stay in because I'm saving money.", "Примерно два раза в месяц. Обычно сижу дома, потому что коплю деньги."]],
-      q: [["Что B делает в субботу утром?", "Отсыпается|Работает|Ходит в спортзал", 0, "I sleep in…"], ["Кого навещает B?", "Бабушку и дедушку|Друзей|Брата", 0, "I visit my grandparents."], ["Почему B редко выходит?", "Копит деньги|Много учится|Болеет", 0, "because I'm saving money."]] },
+      q: [["Что B делает в субботу утром?", "Отсыпается|Работает|Ходит в спортзал", 0, "I sleep in…"], ["Кого навещает B?", "Бабушку и дедушку|Друзей из школы|Старшего брата", 0, "I visit my grandparents."], ["Почему B редко выходит?", "Копит деньги|Много учится|Болеет", 0, "because I'm saving money."]] },
     s: [["How often do you go out?", "Как часто ты куда-нибудь выходишь?", "How often do you go out with friends?"], ["Who lives here?", "Кто здесь живёт?", "Who lives in this flat?"], ["Why does she get up so early?", "Почему она встаёт так рано?", "Why does she wake up so early?"]]
   });
 
@@ -1964,7 +1964,7 @@ EN.b2 = [
     d: { t: "Опрос о привычках",
       l: [["A", "How often do you eat out?", "Как часто ты ешь в кафе?"], ["B", "Hardly ever. I usually cook at home.", "Почти никогда. Обычно готовлю дома."], ["A", "Do you always have breakfast?", "Ты всегда завтракаешь?"],
         ["B", "Yes, always. It's a good habit.", "Да, всегда. Это хорошая привычка."], ["A", "And how often do you do sport?", "А как часто занимаешься спортом?"], ["B", "I go to the gym twice a week, and I sometimes go hiking.", "Хожу в спортзал два раза в неделю и иногда в походы."]],
-      q: [["Как часто B ест в кафе?", "Почти никогда|Часто|Каждый день", 0, "Hardly ever."], ["Завтракает ли B?", "Всегда|Иногда|Никогда", 0, "Yes, always."], ["Как часто B ходит в спортзал?", "Два раза в неделю|Раз в неделю|Каждый день", 0, "twice a week"]] },
+      q: [["Как часто B ест в кафе?", "Почти никогда|Часто|Каждый день", 0, "Hardly ever."], ["Завтракает ли B?", "Всегда|Иногда|Никогда", 0, "Yes, always."], ["Как часто B ходит в спортзал?", "Два раза в неделю|Один раз в неделю|Каждый день утром", 0, "twice a week"]] },
     s: [["I usually cook at home.", "Обычно я готовлю дома.", "I usually cook at home."], ["She is always on time.", "Она всегда вовремя.", "She's always on time."], ["We eat out once a month.", "Мы едим в кафе раз в месяц.", "We eat out once a month."]]
   });
 
@@ -2013,7 +2013,7 @@ EN.b2 = [
     d: { t: "Рассказ Айгерим о своём дне",
       l: [["A", "Tell me about your typical day.", "Расскажи о своём обычном дне."], ["B", "First, I get up at seven and make tea.", "Сначала встаю в семь и завариваю чай."], ["B", "Then I check my messages, but I don't spend much time on my phone.", "Потом проверяю сообщения, но в телефоне долго не сижу."],
         ["B", "After that, I go to class. I read during lunch because it relaxes me.", "Потом иду на занятия. В обед читаю, потому что это меня расслабляет."], ["B", "In the evening I'm usually tired, so I stay in.", "Вечером обычно устаю, поэтому сижу дома."], ["B", "Finally, I go to bed at eleven.", "И наконец ложусь спать в одиннадцать."]],
-      q: [["Что Айгерим делает первым?", "Встаёт и заваривает чай|Проверяет сообщения|Идёт на занятия", 0, "First, I get up at seven and make tea."], ["Почему она читает в обед?", "Это её расслабляет|Это задание|Нет телефона", 0, "because it relaxes me."], ["Во сколько она ложится?", "В одиннадцать|В десять|В полночь", 0, "Finally, I go to bed at eleven."]] },
+      q: [["Что Айгерим делает первым?", "Встаёт и заваривает чай|Проверяет сообщения в телефоне|Сразу идёт на занятия", 0, "First, I get up at seven and make tea."], ["Почему она читает в обед?", "Это её расслабляет|Это задание по учёбе|У неё нет телефона", 0, "because it relaxes me."], ["Во сколько она ложится?", "В одиннадцать|В десять|В полночь", 0, "Finally, I go to bed at eleven."]] },
     s: [["First, I make tea.", "Сначала я завариваю чай.", "First I make tea."], ["I'm tired, so I'm staying in.", "Я устала, поэтому сижу дома.", "I'm tired so I'm staying in.|I am tired, so I am staying in."], ["Finally, I go to bed.", "Наконец я ложусь спать.", "Finally I go to bed."]]
   });
 
@@ -2066,7 +2066,7 @@ EN.b2 = [
     d: { t: "Обычный день студента",
       l: [["A", "So, what's your typical day like?", "Ну и как проходит твой обычный день?"], ["B", "I'm an early bird, so I usually get up at six.", "Я жаворонок, поэтому обычно встаю в шесть."], ["A", "What do you do on weekdays?", "Что делаешь в будни?"],
         ["B", "I have classes in the morning and I work from home on Fridays.", "Утром занятия, а по пятницам работаю из дома."], ["A", "And what are you doing these days to improve your English?", "А что ты сейчас делаешь, чтобы подтянуть английский?"], ["B", "I'm watching series without subtitles. I enjoy it, but it's hard!", "Смотрю сериалы без субтитров. Мне нравится, но это тяжело!"]],
-      q: [["Почему B встаёт в шесть?", "Он жаворонок|Далеко ехать|Будильник", 0, "I'm an early bird, so I usually get up at six."], ["Когда B работает из дома?", "По пятницам|По понедельникам|Каждый день", 0, "I work from home on Fridays."], ["Что B делает в последнее время для английского?", "Смотрит сериалы без субтитров|Ходит на курсы|Читает книги", 0, "I'm watching series without subtitles."]] },
+      q: [["Почему B встаёт в шесть?", "Он жаворонок|Далеко ехать|Будильник", 0, "I'm an early bird, so I usually get up at six."], ["Когда B работает из дома?", "По пятницам|По понедельникам|Каждый день", 0, "I work from home on Fridays."], ["Что B делает в последнее время для английского?", "Смотрит сериалы без субтитров|Ходит на курсы по вечерам|Читает книги в оригинале", 0, "I'm watching series without subtitles."]] },
     s: [["I'm an early bird.", "Я жаворонок.", "I am an early bird."], ["My English is improving.", "Мой английский становится лучше.", "My English is getting better."], ["I plan my week on Sunday.", "Я планирую неделю в воскресенье.", "I plan my week on Sundays."]]
   });
 })(window.EN);
@@ -2154,7 +2154,7 @@ EN.v2 = {
     d: { t: "Как прошёл вчерашний день",
       l: [["A", "What did you do yesterday?", "Что ты делала вчера?"], ["B", "In the morning I cleaned my room and called my mum.", "Утром убрала комнату и позвонила маме."], ["A", "Did you go out?", "Ты выходила куда-нибудь?"],
         ["B", "Yes, I walked in the park with a friend. Then I studied for two hours.", "Да, гуляла в парке с подругой. Потом два часа занималась."], ["A", "And in the evening?", "А вечером?"], ["B", "I stayed at home and watched a film. It finished very late!", "Сидела дома и смотрела фильм. Он закончился очень поздно!"]],
-      q: [["Что B делала утром?", "Убрала комнату и позвонила маме|Гуляла в парке|Смотрела фильм", 0, "In the morning I cleaned my room and called my mum."], ["Сколько B занималась?", "Два часа|Три часа|Весь день", 0, "I studied for two hours."], ["Что было вечером?", "Сидела дома и смотрела фильм|Гуляла|Ходила в гости", 0, "I stayed at home and watched a film."]] },
+      q: [["Что B делала утром?", "Убрала комнату и позвонила маме|Гуляла в парке с собакой|Смотрела фильм и пила кофе", 0, "In the morning I cleaned my room and called my mum."], ["Сколько B занималась?", "Два часа|Три часа|Весь день", 0, "I studied for two hours."], ["Что было вечером?", "Сидела дома и смотрела фильм|Гуляла по городу с друзьями|Ходила в гости к подруге", 0, "I stayed at home and watched a film."]] },
     s: [["I visited my grandma yesterday.", "Вчера я навестил бабушку.", "Yesterday I visited my grandma.|I visited my grandmother yesterday."], ["She didn't call me.", "Она мне не позвонила.", "She did not call me."], ["Did you finish?", "Ты закончил?", "Did you finish it?"]]
   });
   EN.v2[41] = { task: "Рассказать о вчерашнем дне по порядку: утро, день и вечер.",
@@ -2309,7 +2309,7 @@ EN.v2 = {
     d: { t: "Фотографии из детства",
       l: [["A", "Is this you? You look so small!", "Это ты? Такая маленькая!"], ["B", "Yes! I grew up in a village. We used to play outside all day.", "Да! Я выросла в селе. Мы целыми днями играли на улице."], ["A", "Did you use to have a pet?", "У тебя было домашнее животное?"],
         ["B", "We had a cat, but I used to be afraid of our neighbour's dog.", "Была кошка, но я боялась соседской собаки."], ["A", "Do you still go to the village?", "Ты до сих пор ездишь в село?"], ["B", "Not anymore. But I remember everything.", "Уже нет. Но я всё помню."]],
-      q: [["Где выросла B?", "В селе|В Алматы|В Астане", 0, "I grew up in a village."], ["Кого боялась B?", "Соседскую собаку|Кошку|Темноту", 0, "I used to be afraid of our neighbour's dog."], ["Ездит ли она сейчас в село?", "Нет, больше не ездит|Да, каждое лето|Не сказано", 0, "Not anymore."]] },
+      q: [["Где выросла B?", "В селе|В Алматы|В Астане", 0, "I grew up in a village."], ["Кого боялась B?", "Соседскую собаку|Соседскую кошку|Темноту в комнате", 0, "I used to be afraid of our neighbour's dog."], ["Ездит ли она сейчас в село?", "Нет, больше не ездит|Да, каждое лето|Да, но только зимой", 0, "Not anymore."]] },
     s: [["I used to live in a village.", "Раньше я жил в селе.", "I used to live in the village."], ["Did you use to play outside?", "Ты играл раньше на улице?", "Did you use to play outdoors?"], ["I don't do it anymore.", "Я больше так не делаю.", "I do not do it anymore.|I don't do that anymore."]]
   });
   EN.v2[44] = { task: "Рассказать о своём детстве: где росли, что делали раньше и чего больше не делаете.",
@@ -2361,7 +2361,7 @@ EN.v2 = {
     d: { t: "Рассказ о поездке",
       l: [["A", "How was your trip to Turkey?", "Как поездка в Турцию?"], ["B", "Amazing! We flew to Istanbul and spent a week there.", "Потрясающе! Мы полетели в Стамбул и провели там неделю."], ["A", "Where did you stay?", "Где вы жили?"],
         ["B", "In a small hotel near the sea. The weather was hot.", "В маленькой гостинице у моря. Погода была жаркая."], ["A", "Did you go sightseeing?", "Достопримечательности смотрели?"], ["B", "Every day! But I didn't take many photos — I just enjoyed it.", "Каждый день! Но фотографий сделала мало — просто наслаждалась."]],
-      q: [["Сколько B провела в Стамбуле?", "Неделю|Два дня|Месяц", 0, "spent a week there"], ["Где они жили?", "В маленькой гостинице у моря|У друзей|В большом отеле", 0, "In a small hotel near the sea."], ["Много ли B фотографировала?", "Нет, мало|Да, очень много|Вообще не была на экскурсиях", 0, "I didn't take many photos"]] },
+      q: [["Сколько B провела в Стамбуле?", "Неделю|Два дня|Месяц", 0, "spent a week there"], ["Где они жили?", "В маленькой гостинице у моря|У друзей в центре города|В большом отеле в горах", 0, "In a small hotel near the sea."], ["Много ли B фотографировала?", "Нет, мало|Да, очень много|Нет, совсем ничего", 0, "I didn't take many photos"]] },
     s: [["Where did you stay?", "Где вы останавливались?", "Where did you stay there?"], ["How was the weather?", "Какая была погода?", "What was the weather like?"], ["I went there two years ago.", "Я был там два года назад.", "I was there two years ago."]]
   });
   EN.v2[45] = { task: "Расспросить друга о поездке пятью разными вопросами и рассказать о своей.",
@@ -2414,7 +2414,7 @@ EN.v2 = {
     d: { t: "Алиби для соседей",
       l: [["A", "Did you hear the noise last night?", "Ты слышал шум вчера ночью?"], ["B", "No, I was sleeping. What happened?", "Нет, я спал. А что случилось?"], ["A", "At midnight someone was playing loud music.", "В полночь кто-то включил громкую музыку."],
         ["B", "Maybe the students upstairs. They were having a party.", "Может, студенты сверху. У них была вечеринка."], ["A", "And what were you doing at eleven?", "А что ты делал в одиннадцать?"], ["B", "I was chatting with my brother online. Then I went to bed.", "Переписывался с братом онлайн. Потом лёг спать."]],
-      q: [["Что делал B в полночь?", "Спал|Слушал музыку|Был на вечеринке", 0, "No, I was sleeping."], ["Кто, возможно, шумел?", "Студенты сверху|Брат|Собака", 0, "Maybe the students upstairs."], ["Что B делал в одиннадцать?", "Переписывался с братом|Смотрел фильм|Готовил", 0, "I was chatting with my brother online."]] },
+      q: [["Что делал B в полночь?", "Спал|Слушал музыку|Был на вечеринке", 0, "No, I was sleeping."], ["Кто, возможно, шумел?", "Студенты сверху|Брат за стеной|Собака соседей", 0, "Maybe the students upstairs."], ["Что B делал в одиннадцать?", "Переписывался с братом|Смотрел фильм с братом|Готовил ужин на завтра", 0, "I was chatting with my brother online."]] },
     s: [["I was sleeping at midnight.", "В полночь я спал.", "At midnight I was sleeping."], ["Were you waiting for me?", "Ты меня ждал?", "Were you waiting for me?"], ["It wasn't raining.", "Дождя не было.", "It was not raining."]]
   });
   EN.v2[46] = { task: "Описать, что вы и люди вокруг делали в определённый момент вчера.",
@@ -2520,7 +2520,7 @@ EN.v2 = {
     d: { t: "День экзамена",
       l: [["A", "How was the exam?", "Как экзамен?"], ["B", "At first I was very nervous. Before the exam I couldn't eat!", "Сначала я очень волновалась. Перед экзаменом не могла есть!"], ["A", "And during the exam?", "А во время экзамена?"],
         ["B", "During the first part my hands were shaking. Meanwhile, my friends were waiting outside.", "Во время первой части у меня тряслись руки. Тем временем друзья ждали на улице."], ["A", "Did you get the results?", "Результаты уже есть?"], ["B", "Yes, two days later. In the end, I passed!", "Да, через два дня. В итоге я сдала!"]],
-      q: [["Что было перед экзаменом?", "Не могла есть от волнения|Повторяла всю ночь|Спала", 0, "Before the exam I couldn't eat!"], ["Где были друзья?", "Ждали на улице|Тоже сдавали|Были дома", 0, "Meanwhile, my friends were waiting outside."], ["Когда пришли результаты?", "Через два дня|Сразу|Через неделю", 0, "two days later"]] },
+      q: [["Что было перед экзаменом?", "Не могла есть от волнения|Повторяла всю ночь без сна|Спокойно спала до утра", 0, "Before the exam I couldn't eat!"], ["Где были друзья?", "Ждали на улице|Тоже сдавали экзамен|Сидели дома", 0, "Meanwhile, my friends were waiting outside."], ["Когда пришли результаты?", "Через два дня|Сразу после экзамена|Через неделю", 0, "two days later"]] },
     s: [["I was nervous before the exam.", "Я волновался перед экзаменом.", "Before the exam I was nervous."], ["I fell asleep during the film.", "Я уснул во время фильма.", "I fell asleep during the movie."], ["In the end, I passed.", "В итоге я сдал.", "In the end I passed."]]
   });
   EN.v2[48] = { task: "Рассказать о важном дне по порядку: до, во время, после и чем всё закончилось.",
@@ -2627,7 +2627,7 @@ EN.v2 = {
     d: { t: "Лучшее воспоминание",
       l: [["A", "What's your best memory from last year?", "Какое у тебя лучшее воспоминание за прошлый год?"], ["B", "Once, my friends and I decided to go to Kolsai lakes.", "Однажды мы с друзьями решили поехать на Кольсай."], ["A", "How was it?", "Как было?"],
         ["B", "At first it was cold and I forgot my jacket. But while we were walking, the sun came out.", "Сначала было холодно, а я забыла куртку. Но пока мы шли, вышло солнце."], ["A", "That sounds amazing!", "Звучит потрясающе!"], ["B", "It was unforgettable. We became really close friends after that trip.", "Это было незабываемо. После той поездки мы по-настоящему сдружились."]],
-      q: [["Куда поехали друзья?", "На озёра Кольсай|В Астану|На море", 0, "go to Kolsai lakes"], ["Что B забыла?", "Куртку|Телефон|Билет", 0, "I forgot my jacket"], ["Что изменилось после поездки?", "Они стали близкими друзьями|Они поссорились|Ничего", 0, "We became really close friends"]] },
+      q: [["Куда поехали друзья?", "На озёра Кольсай|В Астану на поезде|На море в Турцию", 0, "go to Kolsai lakes"], ["Что B забыла?", "Куртку|Телефон|Билет", 0, "I forgot my jacket"], ["Что изменилось после поездки?", "Они стали близкими друзьями|Они сильно поссорились|Ничего не изменилось", 0, "We became really close friends"]] },
     s: [["We decided to go to the lakes.", "Мы решили поехать на озёра.", "We decided to go to the lake."], ["I forgot my jacket.", "Я забыл куртку.", "I forgot my coat."], ["It was unforgettable.", "Это было незабываемо.", "It was an unforgettable trip."]]
   });
   EN.v2[50] = { task: "Рассказать связную историю о своём лучшем воспоминании, используя все времена модуля.",

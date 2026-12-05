@@ -121,7 +121,7 @@ window.ES = window.ES || { lessons: [] };
     d: { t: "Знакомство в университете",
       l: [["A", "¡Hola! Me llamo Pablo.", "Привет! Меня зовут Пабло."], ["B", "Hola, Pablo. Soy Lucía.", "Привет, Пабло. Я Лусия."], ["A", "Mucho gusto, Lucía.", "Очень приятно, Лусия."],
         ["B", "Encantada. ¿Qué tal?", "Очень приятно. Как дела?"], ["A", "Bien, gracias. Perdón, ¿cómo se escribe Lucía?", "Хорошо, спасибо. Извини, как пишется «Лусия»?"], ["B", "L, U, C, Í, A. Con tilde.", "Л, У, С, И, А. Со знаком ударения."], ["A", "Gracias. ¡Hasta luego!", "Спасибо. До встречи!"], ["B", "¡Adiós, Pablo!", "Пока, Пабло!"]],
-      q: [["Как зовут девушку?", "Лусия|Пабло|Ана", 0, "B: Soy Lucía."], ["О чём Пабло спрашивает?", "Как пишется её имя|Откуда она|Сколько ей лет", 0, "¿Cómo se escribe Lucía? — как пишется?"], ["Как они прощаются?", "Hasta luego и adiós|Hola и qué tal|Gracias и de nada", 0, ""]] },
+      q: [["Как зовут девушку?", "Лусия|Пабло|Ана", 0, "B: Soy Lucía."], ["О чём Пабло спрашивает?", "Как пишется её имя|Откуда она приехала|Сколько ей лет", 0, "¿Cómo se escribe Lucía? — как пишется?"], ["Как они прощаются?", "Hasta luego и adiós|Hola и qué tal|Gracias и de nada", 0, ""]] },
     s: [["Hola, me llamo Ana.", "Привет, меня зовут Ана.", "Hola, soy Ana.|Hola, yo me llamo Ana."], ["Mucho gusto.", "Очень приятно."], ["Gracias, adiós.", "Спасибо, до свидания.", "Gracias y adiós."]]
   });
 
@@ -327,7 +327,7 @@ window.ES = window.ES || { lessons: [] };
     d: { t: "Где мой телефон?",
       l: [["A", "¡Ay! ¿Dónde está mi móvil?", "Ой! Где мой телефон?"], ["B", "¿No está en la mochila?", "Он не в рюкзаке?"], ["A", "No. En la mochila hay un libro, dos cuadernos y una manzana.", "Нет. В рюкзаке книга, две тетради и яблоко."],
         ["B", "Mira, el móvil está en la mesa, al lado del ordenador.", "Смотри, телефон на столе, рядом с компьютером."], ["A", "¡Ah, sí! Gracias. ¿Y las llaves?", "А, точно! Спасибо. А ключи?"], ["B", "Las llaves están en tu bolsillo.", "Ключи у тебя в кармане."]],
-      q: [["Где был телефон?", "На столе|В рюкзаке|В кармане", 0, "El móvil está en la mesa."], ["Что лежит в рюкзаке?", "Книга, две тетради и яблоко|Телефон и ключи|Компьютер", 0, "un libro, dos cuadernos y una manzana."], ["Где ключи?", "В кармане|На столе|В рюкзаке", 0, "en tu bolsillo — в твоём кармане."]] },
+      q: [["Где был телефон?", "На столе|В рюкзаке|В кармане", 0, "El móvil está en la mesa."], ["Что лежит в рюкзаке?", "Книга, две тетради и яблоко|Телефон, ключи и кошелёк|Компьютер, зарядка и ручка", 0, "un libro, dos cuadernos y una manzana."], ["Где ключи?", "В кармане|На столе|В рюкзаке", 0, "en tu bolsillo — в твоём кармане."]] },
     s: [["Tengo un libro y dos cuadernos.", "У меня книга и две тетради.", "Yo tengo un libro y dos cuadernos."], ["¿Dónde están las llaves?", "Где ключи?"], ["El móvil está en la mesa.", "Телефон на столе.", "El celular está en la mesa."]]
   });
 
@@ -375,7 +375,7 @@ window.ES = window.ES || { lessons: [] };
     d: { t: "Какой у тебя друг?",
       l: [["A", "¿Quién es el chico de la foto?", "Кто этот парень на фото?"], ["B", "Es mi amigo Pablo. Es de Sevilla.", "Это мой друг Пабло. Он из Севильи."], ["A", "¿Cómo es?", "Какой он?"],
         ["B", "Es alto, inteligente y muy simpático.", "Высокий, умный и очень приятный."], ["A", "¿Y cómo es Sevilla?", "А какая Севилья?"], ["B", "No es muy grande, pero es muy bonita.", "Не очень большая, но очень красивая."]],
-      q: [["Откуда Пабло?", "Из Севильи|Из Мадрида|Из Мексики", 0, "Es de Sevilla."], ["Какой Пабло?", "Высокий, умный и приятный|Невысокий и молодой|Высокий и уставший", 0, "alto, inteligente y muy simpático."], ["Какая Севилья?", "Не очень большая, но красивая|Очень большая|Маленькая и некрасивая", 0, "No es muy grande, pero es muy bonita."]] },
+      q: [["Откуда Пабло?", "Из Севильи|Из Мадрида|Из Мексики", 0, "Es de Sevilla."], ["Какой Пабло?", "Высокий, умный и приятный|Невысокий, молодой и весёлый|Высокий, уставший и грустный", 0, "alto, inteligente y muy simpático."], ["Какая Севилья?", "Не очень большая, но красивая|Очень большая и шумная|Маленькая и некрасивая", 0, "No es muy grande, pero es muy bonita."]] },
     s: [["Mi amiga es alta y simpática.", "Моя подруга высокая и приятная."], ["Es una ciudad grande y bonita.", "Это большой и красивый город.", "Es una ciudad grande y linda."], ["¿Cómo es tu profesor?", "Какой у тебя преподаватель?"]]
   });
 
@@ -424,7 +424,7 @@ window.ES = window.ES || { lessons: [] };
     d: { t: "Где здесь аптека?",
       l: [["A", "Perdone, ¿hay una farmacia por aquí?", "Извините, здесь поблизости есть аптека?"], ["B", "Sí, hay una en la calle Mayor.", "Да, есть на улице Майор."], ["A", "¿Está lejos?", "Это далеко?"],
         ["B", "No, está muy cerca. Está al lado del banco, enfrente del parque.", "Нет, совсем рядом. Возле банка, напротив парка."], ["A", "¿Y hay un supermercado también?", "А супермаркет тоже есть?"], ["B", "Sí, entre la farmacia y el café.", "Да, между аптекой и кафе."]],
-      q: [["Где аптека?", "На улице Майор, возле банка|Далеко от центра|В супермаркете", 0, "en la calle Mayor… al lado del banco."], ["Что напротив аптеки?", "Парк|Кафе|Банк", 0, "enfrente del parque."], ["Где супермаркет?", "Между аптекой и кафе|Возле парка|Далеко", 0, "entre la farmacia y el café."]] },
+      q: [["Где аптека?", "На улице Майор, возле банка|На площади, напротив парка|В супермаркете, рядом с кафе", 0, "en la calle Mayor… al lado del banco."], ["Что напротив аптеки?", "Парк|Кафе|Банк", 0, "enfrente del parque."], ["Где супермаркет?", "Между аптекой и кафе|Возле парка, напротив банка|Далеко от центра города", 0, "entre la farmacia y el café."]] },
     s: [["Hay un banco en mi calle.", "На моей улице есть банк."], ["La farmacia está al lado del supermercado.", "Аптека рядом с супермаркетом."], ["¿Hay un café cerca de aquí?", "Здесь рядом есть кафе?", "¿Hay un café por aquí?"]]
   });
 
@@ -472,7 +472,7 @@ window.ES = window.ES || { lessons: [] };
     d: { t: "На рынке",
       l: [["A", "Buenos días. ¿Cuánto cuestan los tomates?", "Доброе утро. Сколько стоят помидоры?"], ["B", "Dos euros el kilo.", "Два евро за килограмм."], ["A", "Quiero un kilo, por favor. ¿Y este queso?", "Мне килограмм, пожалуйста. А этот сыр?"],
         ["B", "Ese es un poco caro: doce euros. Pero este es más barato, ocho euros.", "Тот немного дорогой: двенадцать евро. А этот дешевле, восемь."], ["A", "Pues este, medio kilo.", "Тогда этот, полкило."], ["B", "Muy bien. ¿Algo más?", "Хорошо. Что-нибудь ещё?"], ["A", "No, gracias. ¿Cuánto es?", "Нет, спасибо. Сколько с меня?"], ["B", "Seis euros.", "Шесть евро."]],
-      q: [["Сколько стоят помидоры?", "2 евро за кило|12 евро|8 евро за кило", 0, "Dos euros el kilo."], ["Какой сыр выбрала покупательница?", "Более дешёвый, за 8 евро|Дорогой, за 12 евро|Никакой", 0, "este es más barato, ocho euros."], ["Сколько она заплатила?", "6 евро|8 евро|12 евро", 0, "Seis euros: 2 за помидоры и 4 за полкило сыра."]] },
+      q: [["Сколько стоят помидоры?", "2 евро за кило|12 евро|8 евро за кило", 0, "Dos euros el kilo."], ["Какой сыр выбрала покупательница?", "Более дешёвый, за 8 евро|Более дорогой, за 12 евро|Никакой, купила только помидоры", 0, "este es más barato, ocho euros."], ["Сколько она заплатила?", "6 евро|8 евро|12 евро", 0, "Seis euros: 2 за помидоры и 4 за полкило сыра."]] },
     s: [["¿Cuánto cuestan las manzanas?", "Сколько стоят яблоки?"], ["Quiero un kilo de patatas.", "Мне килограмм картошки.", "Quiero un kilo de papas."], ["Este queso es muy caro.", "Этот сыр очень дорогой."]]
   });
 
@@ -521,7 +521,7 @@ window.ES = window.ES || { lessons: [] };
     d: { t: "Анкета на курсах",
       l: [["A", "Hola. ¿Cómo te llamas?", "Привет. Как тебя зовут?"], ["B", "Me llamo Dana.", "Меня зовут Дана."], ["A", "¿De dónde eres y dónde vives?", "Откуда ты и где живёшь?"],
         ["B", "Soy de Shymkent, pero vivo en Almaty.", "Я из Шымкента, но живу в Алматы."], ["A", "¿Por qué estudias español?", "Почему ты учишь испанский?"], ["B", "Porque quiero viajar a México.", "Потому что хочу поехать в Мексику."], ["A", "¿Y cuándo tienes tiempo para la clase?", "А когда у тебя есть время на занятие?"], ["B", "Los martes y los jueves.", "По вторникам и четвергам."]],
-      q: [["Где живёт Дана?", "В Алматы|В Шымкенте|В Мексике", 0, "vivo en Almaty."], ["Почему она учит испанский?", "Хочет поехать в Мексику|Для работы|У неё испанские друзья", 0, "Porque quiero viajar a México."], ["Когда у неё есть время?", "По вторникам и четвергам|Каждый день|По выходным", 0, "Los martes y los jueves."]] },
+      q: [["Где живёт Дана?", "В Алматы|В Шымкенте|В Мексике", 0, "vivo en Almaty."], ["Почему она учит испанский?", "Хочет поехать в Мексику|Для работы|У неё испанские друзья", 0, "Porque quiero viajar a México."], ["Когда у неё есть время?", "По вторникам и четвергам|По понедельникам и средам|Только по выходным", 0, "Los martes y los jueves."]] },
     s: [["¿Dónde vives?", "Где ты живёшь?"], ["¿Por qué estudias español?", "Почему ты учишь испанский?"], ["¿Cuántos años tiene tu hermano?", "Сколько лет твоему брату?"]]
   });
 
