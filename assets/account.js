@@ -80,6 +80,48 @@
       return changed;
     });
   }
+  // Первый вход на устройстве, где уже учились без аккаунта, а в аккаунте тоже есть прогресс:
+  // спрашиваем, какой оставить. При регистрации (аккаунт пустой) прогресс устройства переносится молча.
+  var NAMES = { kz_v3: "Казахский", en_v1: "Английский", es_v1: "Испанский", de_v1: "Немецкий" };
+  function units(n, days) {
+    var a = n % 10, b = n % 100, f = a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2;
+    return n + " " + (days ? ["день", "дня", "дней"] : ["уровень", "уровня", "уровней"])[f];
+  }
+  function doneOf(raw) { try { var o = JSON.parse(raw); return o && typeof o.done === "number" ? o.done : null; } catch (e) { return null; } }
+  function chooseOnFirstLogin() {
+    return F.D.getDocs(dataCol()).then(function (snap) {
+      var rows = [];
+      snap.forEach(function (d) {
+        var it = (d.data() || {}).items || {}, k = d.id + "_progress";
+        if (!NAMES[d.id] || !it[k]) return;
+        var rd = doneOf(it[k].v), ld = doneOf(nGet.call(LS, k));
+        if (ld !== null && rd !== null && ld !== rd) rows.push([NAMES[d.id], ld, rd, d.id === "kz_v3"]);
+      });
+      if (!rows.length) return "remote";
+      return new Promise(function (res) {
+        onReady(function () {
+          var c = gate();
+          c.appendChild(el("h1", null, "Какой прогресс оставить?"));
+          c.appendChild(el("p", null, "На этом устройстве вы уже учились без аккаунта, а в аккаунте сохранён другой прогресс."));
+          var t = el("table"); t.style.cssText = "width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px";
+          var h = el("tr"); ["Курс", "Это устройство", "Аккаунт"].forEach(function (x) { var th = el("th", null, x); th.style.cssText = "text-align:left;border-bottom:2px solid #141414;padding:6px 4px"; h.appendChild(th); }); t.appendChild(h);
+          rows.forEach(function (r) { var tr = el("tr"); [r[0], units(r[1], r[3]), units(r[2], r[3])].forEach(function (x) { var td = el("td", null, x); td.style.cssText = "border-bottom:1px solid #ddd;padding:6px 4px"; tr.appendChild(td); }); t.appendChild(tr); });
+          c.appendChild(t);
+          var a = el("button", "lg-btn pri", "Оставить прогресс из аккаунта"); a.type = "button";
+          var l = el("button", "lg-btn", "Взять прогресс с этого устройства"); l.type = "button";
+          c.appendChild(a); c.appendChild(l);
+          c.appendChild(el("p", "lg-small", "Выбор касается всех курсов. Второй вариант заменит прогресс в аккаунте на всех устройствах."));
+          a.onclick = function () { res("remote"); };
+          l.onclick = function () { res("local"); };
+        });
+      });
+    });
+  }
+  function markLocalNewest() {
+    var m = meta(), now = Date.now();
+    for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && tracked(k)) m[k] = now; }
+    setMeta(m);
+  }
   function push() {
     clearTimeout(timer);
     if (!user || !pulled || !F) return Promise.resolve();
@@ -318,7 +360,10 @@
       if (prevUid && prevUid !== u.uid) { clearLocal(); }   // на устройстве был другой аккаунт
       try { nSet.call(LS, LASTUID, u.uid); } catch (e) {}
       if (PROTECTED) showLoading();
-      pull().then(function (changed) {
+      (prevUid ? Promise.resolve("remote") : chooseOnFirstLogin().catch(function () { return "remote"; })).then(function (choice) {
+        if (choice === "local") markLocalNewest();
+        return pull();
+      }).then(function (changed) {
         pulled = true;
         var K = "ldc_sync_reloaded", ss = null; try { ss = window.sessionStorage; } catch (e) {}
         if (changed && ss && !ss.getItem(K)) { try { ss.setItem(K, "1"); } catch (e) {} location.reload(); return; }
