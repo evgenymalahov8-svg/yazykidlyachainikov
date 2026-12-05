@@ -8,9 +8,11 @@
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/platform.css?v=202612060358">
-<link rel="stylesheet" href="../assets/common.css?v=202612060358">
-<script src="../assets/tools.js?v=202612060358"></script>
+<link rel="stylesheet" href="../assets/platform.css?v=202612060431">
+<link rel="stylesheet" href="../assets/common.css?v=202612060431">
+<script src="../assets/tools.js?v=202612060431"></script>
+<script src="../assets/firebase-config.js?v=202612060431"></script>
+<script src="../assets/account.js?v=202612060431"></script>
 </head>
 <body>
 
@@ -60,7 +62,7 @@
     </div>
     <div class="card">
       <h3>Резервная копия всех курсов</h3>
-      <p class="muted">Регистрации пока нет: прогресс хранится только в этом браузере. Чтобы перенести его на другое устройство, создай код, сохрани его в заметках и вставь на новом устройстве.</p>
+      <p class="muted">Прогресс сам синхронизируется через аккаунт. Код — запасной вариант: создай его, сохрани в заметках и при необходимости вставь, чтобы вернуть прогресс.</p>
       <div class="row"><button class="btn" id="bkMake" type="button">Создать код</button></div>
       <textarea class="pg-field code" id="bkCode" rows="4" aria-label="Код резервной копии" placeholder="Здесь появится код — или вставь сюда свой код"></textarea>
       <div class="row"><button class="btn primary" id="bkLoad" type="button">Загрузить код</button></div>
@@ -71,7 +73,7 @@
 </main>
 <div class="orn-strip" aria-hidden="true"></div>
 <footer>Языки для чайников · © 2026 «Языки для чайников». Все права защищены.<br>Не для коммерческого использования: только для развлекательных и познавательных целей.</footer>
-<script src="../assets/platform.js?v=202612060358"></script>
+<script src="../assets/platform.js?v=202612060431"></script>
 <script>
 (function () {
   var burger = document.getElementById("burger"), drawer = document.getElementById("menu"), scrim = document.getElementById("scrim");
