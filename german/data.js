@@ -119,7 +119,7 @@ window.DE = window.DE || { lessons: [] };
     d: { t: "Первый день на курсе",
       l: [["A", "Hallo! Ich heiße Jonas. Und wie heißt du?", "Привет! Меня зовут Йонас. А как тебя зовут?"], ["B", "Hallo, Jonas. Ich bin Aigerim.", "Привет, Йонас. Я Айгерим."], ["A", "Freut mich, Aigerim. Wie schreibt man das?", "Очень приятно, Айгерим. Как это пишется?"],
         ["B", "A, I, G, E, R, I, M.", "А, И, Гэ, Е, Эр, И, Эм."], ["A", "Danke!", "Спасибо!"], ["B", "Bitte! Bis morgen!", "Не за что! До завтра!"], ["A", "Tschüss!", "Пока!"]],
-      q: [["Как зовут девушку?", "Айгерим|Йонас|Анна", 0, "B: Ich bin Aigerim."], ["О чём спрашивает Йонас?", "Как пишется её имя|Откуда она|Сколько ей лет", 0, "Wie schreibt man das? — как это пишется?"], ["Что Айгерим отвечает на «Danke»?", "Bitte|Danke|Hallo", 0, "На «спасибо» отвечают bitte."]] },
+      q: [["Как зовут девушку?", "Айгерим|Йонас|Анна", 0, "B: Ich bin Aigerim."], ["О чём спрашивает Йонас?", "Как пишется её имя|Откуда она приехала|Сколько ей лет", 0, "Wie schreibt man das? — как это пишется?"], ["Что Айгерим отвечает на «Danke»?", "Bitte|Danke|Hallo", 0, "На «спасибо» отвечают bitte."]] },
     s: [["Hallo, ich heiße Anna.", "Привет, меня зовут Анна.", "Hallo, ich bin Anna."], ["Freut mich.", "Очень приятно."], ["Danke, tschüss!", "Спасибо, пока!", "Danke und tschüss!"]]
   });
 
@@ -222,7 +222,7 @@ window.DE = window.DE || { lessons: [] };
     d: { t: "Запись на языковой курс",
       l: [["A", "Guten Tag! Wie ist Ihr Name, bitte?", "Добрый день! Как ваше имя, пожалуйста?"], ["B", "Ich heiße Aigerim Sadykova.", "Меня зовут Айгерим Садыкова."], ["A", "Wie schreibt man Sadykova?", "Как пишется «Садыкова»?"],
         ["B", "S, A, D, Y, K, O, V, A.", "Эс, А, Дэ, Ипсилон, Ка, О, Фау, А."], ["A", "Danke. Wie alt sind Sie?", "Спасибо. Сколько вам лет?"], ["B", "Ich bin neunzehn Jahre alt.", "Мне девятнадцать лет."], ["A", "Und Ihre Telefonnummer?", "А ваш номер телефона?"], ["B", "Null, eins, sieben, sechs, drei, vier, fünf.", "Ноль, один, семь, шесть, три, четыре, пять."], ["A", "Danke schön!", "Большое спасибо!"]],
-      q: [["Сколько лет Айгерим?", "19|90|9", 0, "Ich bin neunzehn Jahre alt."], ["Где происходит разговор?", "На записи в языковой курс|В кафе|На вокзале", 0, "Спрашивают имя, возраст и телефон — это анкета."], ["Что она диктует в конце?", "Номер телефона|Адрес|Дату рождения", 0, "Und Ihre Telefonnummer?"]] },
+      q: [["Сколько лет Айгерим?", "19|90|9", 0, "Ich bin neunzehn Jahre alt."], ["Где происходит разговор?", "На записи в языковой курс|В кафе за столиком|На вокзале у кассы", 0, "Спрашивают имя, возраст и телефон — это анкета."], ["Что она диктует в конце?", "Номер телефона|Адрес|Дату рождения", 0, "Und Ihre Telefonnummer?"]] },
     s: [["Ich bin zwanzig Jahre alt.", "Мне двадцать лет.", "Ich bin 20 Jahre alt."], ["Wie alt bist du?", "Сколько тебе лет?"], ["Meine Telefonnummer ist null, eins, zwei.", "Мой номер телефона: ноль, один, два.", "Meine Nummer ist null, eins, zwei."]]
   });
 
@@ -321,7 +321,7 @@ window.DE = window.DE || { lessons: [] };
     d: { t: "Договариваемся о встрече",
       l: [["A", "Hast du heute Zeit?", "У тебя сегодня есть время?"], ["B", "Heute nicht. Ich habe um vier einen Termin.", "Сегодня нет. У меня в четыре встреча."], ["A", "Und morgen?", "А завтра?"],
         ["B", "Morgen ist Montag. Am Montag habe ich Zeit.", "Завтра понедельник. В понедельник у меня есть время."], ["A", "Super! Um halb sieben?", "Отлично! В половине седьмого?"], ["B", "Um halb sieben, gut. Bis morgen!", "В половине седьмого, хорошо. До завтра!"]],
-      q: [["Почему сегодня не получится?", "У неё встреча в четыре|Она болеет|Она уезжает", 0, "Ich habe um vier einen Termin."], ["Когда они встретятся?", "Завтра в 18:30|Сегодня в 16:00|Завтра в 7:30", 0, "Morgen, um halb sieben — половина седьмого, вечером."], ["Какой день завтра?", "Понедельник|Вторник|Воскресенье", 0, "Morgen ist Montag."]] },
+      q: [["Почему сегодня не получится?", "У неё встреча в четыре|Она заболела и лежит дома|Она уезжает к родителям", 0, "Ich habe um vier einen Termin."], ["Когда они встретятся?", "Завтра в 18:30|Сегодня в 16:00|Завтра в 7:30", 0, "Morgen, um halb sieben — половина седьмого, вечером."], ["Какой день завтра?", "Понедельник|Вторник|Воскресенье", 0, "Morgen ist Montag."]] },
     s: [["Es ist halb drei.", "Сейчас половина третьего (2:30)."], ["Der Kurs beginnt um neun Uhr.", "Курс начинается в девять часов.", "Der Kurs beginnt um neun."], ["Am Montag habe ich Zeit.", "В понедельник у меня есть время.", "Ich habe am Montag Zeit."]]
   });
 
@@ -471,7 +471,7 @@ window.DE = window.DE || { lessons: [] };
     d: { t: "В супермаркете",
       l: [["A", "Was brauchen wir?", "Что нам нужно?"], ["B", "Wir brauchen Milch, ein Brot und einen Käse.", "Нам нужно молоко, хлеб и сыр."], ["A", "Und Obst?", "А фрукты?"],
         ["B", "Ja, ein Kilo Äpfel. Was kosten die Äpfel?", "Да, килограмм яблок. Сколько стоят яблоки?"], ["A", "Zwei Euro zwanzig das Kilo.", "Два евро двадцать за килограмм."], ["B", "Gut. Und ich möchte noch Tomaten.", "Хорошо. И я ещё хочу помидоры."]],
-      q: [["Что им нужно?", "Молоко, хлеб и сыр|Только хлеб|Молоко и картошка", 0, "Milch, ein Brot und einen Käse."], ["Сколько стоят яблоки?", "2,20 € за кило|2 € за штуку|12 €", 0, "Zwei Euro zwanzig das Kilo."], ["Что ещё хочет B?", "Помидоры|Картошку|Булочки", 0, "ich möchte noch Tomaten."]] },
+      q: [["Что им нужно?", "Молоко, хлеб и сыр|Только хлеб и масло|Молоко, картошка и яблоки", 0, "Milch, ein Brot und einen Käse."], ["Сколько стоят яблоки?", "2,20 € за кило|2 € за штуку|12 €", 0, "Zwei Euro zwanzig das Kilo."], ["Что ещё хочет B?", "Помидоры|Картошку|Булочки", 0, "ich möchte noch Tomaten."]] },
     s: [["Ich möchte einen Apfel.", "Мне яблоко."], ["Was kostet die Milch?", "Сколько стоит молоко?", "Wie viel kostet die Milch?"], ["Wir brauchen ein Kilo Kartoffeln.", "Нам нужен килограмм картошки.", "Wir brauchen ein Kilo Erdäpfel."]]
   });
 
@@ -521,7 +521,7 @@ window.DE = window.DE || { lessons: [] };
     d: { t: "Пойдём плавать?",
       l: [["A", "Kannst du schwimmen?", "Ты умеешь плавать?"], ["B", "Ja, ein bisschen. Warum?", "Да, немного. А что?"], ["A", "Gehen wir heute Abend ins Schwimmbad?", "Пойдём сегодня вечером в бассейн?"],
         ["B", "Heute Abend kann ich leider nicht. Ich muss Deutsch lernen.", "Сегодня вечером, к сожалению, не могу. Мне надо учить немецкий."], ["A", "Und am Samstag?", "А в субботу?"], ["B", "Am Samstag kann ich. Aber ich muss um zwölf zu Hause sein.", "В субботу могу. Но в двенадцать мне надо быть дома."]],
-      q: [["Умеет ли B плавать?", "Да, немного|Нет|Очень хорошо", 0, "Ja, ein bisschen."], ["Почему B не может сегодня вечером?", "Надо учить немецкий|Надо работать|Болеет", 0, "Ich muss Deutsch lernen."], ["Когда они пойдут?", "В субботу|Сегодня вечером|В воскресенье", 0, "Am Samstag kann ich."]] },
+      q: [["Умеет ли B плавать?", "Да, немного|Нет|Очень хорошо", 0, "Ja, ein bisschen."], ["Почему B не может сегодня вечером?", "Надо учить немецкий|Надо работать допоздна|Заболел и лежит дома", 0, "Ich muss Deutsch lernen."], ["Когда они пойдут?", "В субботу|Сегодня вечером|В воскресенье", 0, "Am Samstag kann ich."]] },
     s: [["Ich kann ein bisschen Deutsch sprechen.", "Я немного говорю по-немецки."], ["Heute muss ich arbeiten.", "Сегодня мне надо работать.", "Ich muss heute arbeiten."], ["Kannst du Auto fahren?", "Ты умеешь водить машину?"]]
   });
 
@@ -570,7 +570,7 @@ window.DE = window.DE || { lessons: [] };
     d: { t: "Что ты делаешь в свободное время?",
       l: [["A", "Was machst du in deiner Freizeit?", "Что ты делаешь в свободное время?"], ["B", "Ich lese gern und ich fahre oft Fahrrad. Und du?", "Я люблю читать и часто катаюсь на велосипеде. А ты?"], ["A", "Ich tanze gern. Mein Freund spielt Fußball, aber ich finde Fußball langweilig.", "Я люблю танцевать. Мой друг играет в футбол, а мне футбол кажется скучным."],
         ["B", "Tanzt du oft?", "Ты часто танцуешь?"], ["A", "Zweimal pro Woche. Und am Wochenende male ich.", "Два раза в неделю. А по выходным рисую."], ["B", "Toll! Malst du lieber oder tanzt du lieber?", "Здорово! Тебе больше нравится рисовать или танцевать?"], ["A", "Ich tanze lieber!", "Танцевать!"]],
-      q: [["Чем занимается B?", "Читает и катается на велосипеде|Танцует|Играет в футбол", 0, "Ich lese gern und ich fahre oft Fahrrad."], ["Как часто A танцует?", "Два раза в неделю|Каждый день|По выходным", 0, "Zweimal pro Woche."], ["Что A больше любит?", "Танцевать|Рисовать|Читать", 0, "Ich tanze lieber!"]] },
+      q: [["Чем занимается B?", "Читает и катается на велосипеде|Танцует и рисует|Играет в футбол и плавает", 0, "Ich lese gern und ich fahre oft Fahrrad."], ["Как часто A танцует?", "Два раза в неделю|Один раз в месяц|Только по выходным", 0, "Zweimal pro Woche."], ["Что A больше любит?", "Танцевать|Рисовать|Читать", 0, "Ich tanze lieber!"]] },
     s: [["Ich lese gern.", "Я люблю читать."], ["Er fährt oft Fahrrad.", "Он часто катается на велосипеде.", "Er fährt oft Rad."], ["Was machst du in deiner Freizeit?", "Что ты делаешь в свободное время?"]]
   });
 

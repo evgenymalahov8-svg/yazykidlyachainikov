@@ -682,8 +682,8 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612060343">
-<script src="../assets/tools.js?v=202612060343"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612060358">
+<script src="../assets/tools.js?v=202612060358"></script>
 </head>
 <body>
 
@@ -2403,13 +2403,43 @@ window.PLACE_KZ = {
   function exOf(w, kind) { return kind === "type" ? mkType(w) : mkChoice(w, kind, ALL); }
   function lessonWords(day) { return LESSONS[day - 1].w.map((w) => ({ kk: w[0], ru: w[1], tr: w[2], day: day })); }
   // Выбор перевода фразы: dir "ru" — дана казахская фраза, "kk" — дан перевод
+  // ---------- Неочевидные варианты ответа ----------
+  // Берём отвлекалки, похожие на правильный ответ: столько же слов, похожая длина, тот же знак в конце,
+  // общие слова. Имя из правильного ответа подставляем и в отвлекалки, чтобы ответ нельзя было найти по имени.
+  // имена — слова с большой буквы НЕ в начале предложения (Асан, Марат, Алматы)
+  // Имя — слово с большой буквы, которое одинаково пишется и в казахской, и в русской версии фразы
+  // (Асан, Ержан, Марат); «России» / «Ресейден» именем не считается.
+  let NAMESET = null;
+  function nameSet() {
+    if (NAMESET) return NAMESET;
+    NAMESET = {};
+    const cap = (t) => toks(t).filter((w) => /^[A-ZА-ЯЁӘҒҚҢӨҰҮІҺ][a-zа-яёәғқңөұүіһ]{2,}$/.test(w));
+    try { sentPool(TOTAL, 1).forEach((x) => { const r = cap(x[1]); cap(x[0]).forEach((w) => { if (r.indexOf(w) >= 0) NAMESET[w] = 1; }); }); } catch (e) {}
+    return NAMESET;
+  }
+  function nameToks(t) { const N = nameSet(); return toks(t).filter((w) => N[w]); }
+  function pickLike(correct, cands, n) {
+    const ct = toks(correct), cl = correct.length, end = correct.trim().slice(-1), hasName = nameToks(correct).length > 0;
+    const stem = (w) => w.toLowerCase().slice(0, 4), cs = ct.filter((w) => w.length >= 4).map(stem);
+    const score = (c) => { const t = toks(c); let sc = Math.abs(t.length - ct.length) * 3 + Math.abs(c.length - cl) / 6; if (c.trim().slice(-1) === end) sc -= 2; if (t.some((w) => w.length >= 4 && cs.indexOf(stem(w)) >= 0)) sc -= 3; if (hasName && nameToks(c).length) sc -= 6; return sc; };
+    const uniq = []; cands.forEach((c) => { if (c && c !== correct && uniq.indexOf(c) < 0) uniq.push(c); });
+    const ranked = uniq.map((c, i) => [c, score(c), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map((x) => x[0]);
+    const names = nameToks(correct), out = [];
+    shuffle(ranked.slice(0, Math.max(n * 2, 5))).concat(ranked.slice(Math.max(n * 2, 5))).forEach((c) => {
+      if (out.length >= n) return;
+      let d = c;
+      if (names.length) { const dn = nameToks(c); if (dn.length && names.indexOf(dn[0]) < 0) d = c.split(dn[0]).join(names[0]); }
+      if (d !== correct && out.indexOf(d) < 0) out.push(d);
+    });
+    return out;
+  }
   function mkSent(s, dir) {
     const all = [];
     XS.forEach((d, i) => d.forEach((x, j) => all.push(xsent(i + 1, j))));
     LESSONS.forEach((L) => all.push(L.e));
     const key = dir === "ru" ? 1 : 0, correct = s[key];
     const seen = {}; seen[correct] = 1;
-    const opts = shuffle([correct].concat(shuffle(all).map((x) => x[key]).filter((v) => !seen[v] && (seen[v] = 1)).slice(0, 3)));
+    const opts = shuffle([correct].concat(pickLike(correct, shuffle(all).map((x) => x[key]).filter((v) => !seen[v] && (seen[v] = 1)), 3)));
     return { k: "choice", dir: dir, prompt: dir === "ru" ? s[0] : s[1], sub: "", opts: opts, ans: opts.indexOf(correct), w: null, sent: true };
   }
   function buildWeekTest(id) {
@@ -2737,10 +2767,12 @@ window.PLACE_KZ = {
   // ---------- Выбор перевода без двусмысленных вариантов ----------
   function partsOf(ru) { return ruParts(ru).map(cmp).filter(Boolean); }
   function mkChoice(w, dir, pool) {
-    const key = dir === "ru" ? "ru" : "kk", correct = w[key], mine = partsOf(w.ru);
+    // в вариантах — только первый перевод («хорошо», а не «хорошо / хороший»), иначе ответ видно по форме
+    const first = (t) => String(t).split(" / ")[0];
+    const key = dir === "ru" ? "ru" : "kk", correct = key === "ru" ? first(w.ru) : w.kk, mine = partsOf(w.ru);
     const clash = (x) => x.kk === w.kk || x[key] === correct || partsOf(x.ru).some((p) => mine.indexOf(p) >= 0);
     // сначала перемешиваем весь пул, потом фильтруем: так порядок заданий не зависит от языка интерфейса
-    const cands = shuffle(pool).filter((x) => !clash(x)).map((x) => x[key]);
+    const cands = shuffle(pool).filter((x) => !clash(x)).map((x) => (key === "ru" ? first(x.ru) : x[key]));
     // Отвлекалки похожи на правильный ответ: фраза — среди фраз, слово — среди слов похожей длины,
     // чтобы ответ нельзя было угадать по виду. Сортировка устойчивая: среди равных сохраняется случайный порядок.
     const words = (t) => String(t).split(" / ")[0].trim().split(/\s+/).length, cw = words(correct), cl = String(correct).split(" / ")[0].length;
@@ -3081,7 +3113,7 @@ window.PLACE_KZ = {
   function mkSent2(s, dir, day) {
     const key = dir === "ru" ? 1 : 0, correct = s[key], seen = {};
     seen[correct] = 1;
-    const cands = shuffle(sentPool(day, day - 4)).filter((x) => x[0] !== s[0] && !seen[x[key]] && (seen[x[key]] = 1)).slice(0, 3).map((x) => x[key]);
+    const cands = pickLike(correct, shuffle(sentPool(day, day - 4)).filter((x) => x[0] !== s[0] && !seen[x[key]] && (seen[x[key]] = 1)).map((x) => x[key]), 3);
     const opts = shuffle([correct].concat(cands));
     return { k: "choice", dir: dir, prompt: s[1 - key], sub: "", opts: opts, ans: opts.indexOf(correct), w: null, sent: true };
   }
@@ -3159,7 +3191,7 @@ window.PLACE_KZ = {
     for (let i = 0; i < dl.length - 1 && nReply < 3; i++) {
       const cand = dl.filter((x, j) => j !== i && j !== i + 1 && x[0] !== dl[i + 1][0]).map((x) => x[0]);
       if (cand.length < 2) continue;
-      const opt = shuffle([dl[i + 1][0]].concat(shuffle(cand).slice(0, 2)));
+      const opt = shuffle([dl[i + 1][0]].concat(pickLike(dl[i + 1][0], shuffle(cand), 2)));
       tk.push({ k: "choice", dir: "g", label: T("Что ответят на эту реплику? Выберите ответ из этого же диалога", "How does the other person reply? Choose a line from the same dialogue"), prompt: dl[i][0], sub: dl[i][1], opts: opt, ans: opt.indexOf(dl[i + 1][0]), w: null, sent: true });
       nReply++;
     }
@@ -5939,7 +5971,7 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612060343"></script>
+<script src="../assets/platform.js?v=202612060358"></script>
 <script>window.LDC && window.LDC.arrive();</script>
 <script>if (window.LDCCheck) LDCCheck.card(document.getElementById("kzCheck"));</script>
 </body>

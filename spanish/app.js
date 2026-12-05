@@ -433,9 +433,15 @@
   }
   function choiceFromWords(w, dir, pool, extra) {
     var key = dir === "ru" ? "ru" : "en";
-    var correct = dir === "ru" ? ru1(w) : w.en;
-    var others = shuffle(pool.filter(function (x) { return x.en !== w.en && ru1(x) !== ru1(w); })).map(function (x) { return dir === "ru" ? ru1(x) : x.en; });
-    var opts = [correct]; others.forEach(function (o) { if (opts.length < 4 && opts.indexOf(o) < 0) opts.push(o); });
+    // Варианты не должны выдавать ответ по виду: перевод без пояснения в скобках,
+    // отвлекалки — с тем же числом слов и похожей длины (среди равных — случайный порядок)
+    var bare = function (t) { return String(t).replace(/\s*\([^)]*\)/g, "").trim(); };
+    var correct = dir === "ru" ? bare(ru1(w)) : w.en;
+    var others = shuffle(pool.filter(function (x) { return x.en !== w.en && ru1(x) !== ru1(w) && bare(ru1(x)) !== correct; })).map(function (x) { return dir === "ru" ? bare(ru1(x)) : x.en; });
+    var nw = function (t) { return Math.min(String(t).split(/\s+/).length, 4); }, cw = nw(correct), cl = correct.length;
+    var ranked = others.map(function (o, i) { return [o, Math.abs(nw(o) - cw) * 10 + Math.abs(o.length - cl) / 4, i]; }).sort(function (a, b) { return a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[0]; });
+    ranked = shuffle(ranked.slice(0, 6)).concat(ranked.slice(6));
+    var opts = [correct]; ranked.forEach(function (o) { if (opts.length < 4 && opts.indexOf(o) < 0 && o) opts.push(o); });
     opts = shuffle(opts);
     return Object.assign({ k: "choice", opts: opts, a: opts.indexOf(correct), wkey: w.en }, extra || {});
   }
