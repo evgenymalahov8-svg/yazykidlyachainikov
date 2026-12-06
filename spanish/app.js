@@ -1197,7 +1197,7 @@
     r.appendChild(btn("▶ Проверить голос", "", function () { var r0 = settings.rate; settings.rate = +rate.value; speak("¡Hola! Mucho gusto.", acc.value); settings.rate = r0; }));
     c.appendChild(r); c.appendChild(out); v.appendChild(c);
     var b = card("Резервная копия прогресса");
-    b.appendChild(el("p", null, "Прогресс хранится только в этом браузере, отдельно от других курсов. Скопируйте код и сохраните его в заметках: на другом устройстве вставьте код и нажмите «Загрузить»."));
+    b.appendChild(el("p", null, "Прогресс сохраняется в аккаунте, отдельно для каждого курса, и синхронизируется между устройствами. Код — запасной вариант: скопируйте его и сохраните в заметках, на другом устройстве вставьте код и нажмите «Загрузить»."));
     var ta = el("textarea", "pg-field"); ta.rows = 4; ta.setAttribute("aria-label", "Код прогресса"); b.appendChild(ta);
     var out2 = el("p", "notice-small"), ask = el("div");
     var r2 = el("div", "row");
@@ -1549,8 +1549,8 @@
   // ПОДДЕРЖКА: чат-помощник на русском и английском
   // ======================================================================
   var FAQ = [
-    { k: ["прогресс", "сохран", "пропал", "progreso", "guardar", "perd"], ru: "Прогресс хранится в этом браузере. Чтобы не потерять его, откройте «Профиль и настройки» → «Создать код» и сохраните код в заметках.", en: "Tu progreso se guarda en este navegador. Para no perderlo, abre «Perfil» → «Crear código» y guarda el código en tus notas." },
-    { k: ["телефон", "устройств", "перенес", "móvil", "movil", "teléfono", "dispositivo"], ru: "На старом устройстве создайте код в «Профиле», на новом вставьте его и нажмите «Загрузить».", en: "Crea un código en «Perfil» en el dispositivo antiguo, pégalo en el nuevo y pulsa «Cargar»." },
+    { k: ["прогресс", "сохран", "пропал", "progreso", "guardar", "perd"], ru: "Прогресс сохраняется в аккаунте и синхронизируется между устройствами: просто войдите под тем же аккаунтом. Запасной вариант — «Профиль и настройки» → «Создать код».", en: "Tu progreso se guarda en tu cuenta y se sincroniza entre dispositivos: solo inicia sesión con la misma cuenta. Como copia de reserva, abre «Perfil» → «Crear código»." },
+    { k: ["телефон", "устройств", "перенес", "móvil", "movil", "teléfono", "dispositivo"], ru: "Переносить ничего не нужно: войдите на новом устройстве под тем же аккаунтом, и прогресс подтянется сам. Код в «Профиле» — запасной вариант.", en: "No hace falta pasar nada: inicia sesión en el nuevo dispositivo con la misma cuenta y tu progreso aparecerá. El código de «Perfil» es una copia de reserva." },
     { k: ["звук", "озвуч", "голос", "sonido", "audio", "voz", "oír"], ru: "Озвучка идёт через голос браузера. Лучше всего — Chrome, Edge или Safari. Вариант Испании или Латинской Америки выбирается в «Профиле».", en: "El audio usa la voz del navegador. Funcionan mejor Chrome, Edge o Safari. Elige la voz de España o de Latinoamérica en «Perfil»." },
     { k: ["микрофон", "произнош", "вслух", "micrófono", "microfono", "pronunciación", "hablar"], ru: "Кнопка «Повторить вслух» работает там, где браузер распознаёт речь (Chrome, Edge). Разрешите доступ к микрофону. Оценка ориентировочная: сравнивается текст, а не звуки.", en: "El botón «Repetir en voz alta» funciona donde el navegador reconoce la voz (Chrome, Edge). Permite el acceso al micrófono." },
     { k: ["хп", "сердц", "жизн", "vida", "corazón", "corazon"], ru: "В каждом блоке уровня 5 сердец (ХП). Ошибка снимает одно. Когда они кончаются, блок начинается заново.", en: "Cada bloque tiene 5 corazones. Un error cuesta uno. Si se acaban, el bloque empieza de nuevo." },
