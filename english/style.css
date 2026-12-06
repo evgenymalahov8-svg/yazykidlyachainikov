@@ -364,3 +364,6 @@ html.dia-us { background: #1b2a4a; }
 .err-you { color: #b3261e; }
 .err-right { color: #1b7a32; }
 .err-why { color: #444; font-size: 14px; }
+/* Курс C1: модули как миры карты */
+.unit.c1m1 { background: linear-gradient(#eef0ff, #c7ccf5); } .unit.c1m2 { background: linear-gradient(#fdf3e1, #ecd3a5); } .unit.c1m3 { background: linear-gradient(#e3f1fb, #a9cfea); }
+.unit.c1m4 { background: linear-gradient(#ffe9f1, #f5b8cf); } .unit.c1m5 { background: linear-gradient(#ecf7f0, #b5dcc4); } .unit.c1m6 { background: linear-gradient(#fff7cf, #f2d778); }
