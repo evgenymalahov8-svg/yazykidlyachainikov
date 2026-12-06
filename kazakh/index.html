@@ -753,10 +753,10 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612070130">
-<script src="../assets/tools.js?v=202612070130"></script>
-<script src="../assets/firebase-config.js?v=202612070130"></script>
-<script src="../assets/account.js?v=202612070130"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612062045">
+<script src="../assets/tools.js?v=202612062045"></script>
+<script src="../assets/firebase-config.js?v=202612062045"></script>
+<script src="../assets/account.js?v=202612062045"></script>
 </head>
 <body>
 
@@ -4683,8 +4683,9 @@ window.PLACE_KZ = {
       const G = [];
       let miss = []; try { miss = JSON.parse(localStorage.getItem("kz_v3_recmiss") || "[]"); } catch (e) {}
       if (miss.length) G.push({ name: T("Звучали на сайте, но ещё не записаны", "Heard on the site, not recorded yet"), items: miss.map((x) => ({ kk: x, ru: "" })) });
-      LESSONS.forEach((L, i) => G.push({ name: T("День ", "Day ") + (i + 1) + ": " + L.t, items: L.w.map((w) => ({ kk: w[0], ru: w[1], hint: w[2] })).concat([{ kk: L.e[0], ru: L.e[1] }]) }));
-      SITS.forEach((x) => G.push({ name: T("Ситуация: ", "Situation: ") + x.name, items: x.p.map((p) => ({ kk: p[0], ru: p[1] })).concat(x.d.map((l) => ({ kk: l[1], ru: l[2] }))) }));
+      // реплики диалогов помечены А / Б, чтобы их было удобно записывать вдвоём (в уроке реплики идут по очереди: А, Б, А, Б)
+      LESSONS.forEach((L, i) => G.push({ name: T("День ", "Day ") + (i + 1) + ": " + L.t, items: L.w.map((w) => ({ kk: w[0], ru: w[1], hint: w[2] })).concat([{ kk: L.e[0], ru: L.e[1] }]).concat((SYL[i].d || []).map((s, j, a) => ({ kk: s[0], ru: sx(s)[1], who: j % 2 ? "Б" : "А", prev: j ? a[j - 1][0] : "" }))) }));
+      SITS.forEach((x) => G.push({ name: T("Ситуация: ", "Situation: ") + x.name, items: x.p.map((p) => ({ kk: p[0], ru: p[1] })).concat(x.d.map((l, j) => ({ kk: l[1], ru: l[2], who: l[0], prev: j ? x.d[j - 1][1] : "" }))) }));
       G.push({ name: T("Готовые фразы", "Phrases"), items: PHRASES.map((p) => ({ kk: p.kk, ru: p.ru })) });
       G.push({ name: T("Сленг", "Slang"), items: SLANG.map((x) => ({ kk: x.w, ru: x.mean })) });
       if (window.PLACE_KZ) G.push({ name: T("Тест на уровень языка: аудирование", "Language level test: listening"), items: PLACE_KZ.bank.filter((q) => q[0] === "l").map((q) => ({ kk: q[6], ru: q[4].split("|")[0] })) });
@@ -6653,7 +6654,7 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612070130"></script>
+<script src="../assets/platform.js?v=202612062045"></script>
 <script>window.LDC && window.LDC.arrive();</script>
 <script>
   // ⚑ — сообщить об ошибке в текущем задании урока, ДЗ или теста

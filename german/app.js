@@ -1551,7 +1551,7 @@
           var it = [];
           L.w.forEach(function (w) { it.push({ t: w[0], hint: "/" + w[1] + "/", ru: w[3] }); });
           L.w.forEach(function (w) { if (w[4]) it.push({ t: w[4], ru: w[5] }); });
-          L.d.l.forEach(function (x) { it.push({ t: x[1], ru: x[2] }); });
+          L.d.l.forEach(function (x, j) { it.push({ t: x[1], ru: x[2], who: x[0], prev: j ? L.d.l[j - 1][1] : "" }); });
           (L.s || []).forEach(function (x) { it.push({ t: x[0], ru: x[1] }); });
           (L.speak || []).forEach(function (x) { it.push({ t: x[0], ru: x[1] }); it.push({ t: x[2], ru: "пример ответа" }); });
           G.push({ name: "Уровень " + L.id + ": " + L.en, items: it });
@@ -1644,7 +1644,12 @@
       var b = el("b", null, p[0]); b.lang = "de"; m.appendChild(b); m.appendChild(el("div", null, p[1]));
       var ex = el("div", "notice-small", p[2]); ex.lang = "de"; m.appendChild(ex);
       if (p[3]) m.appendChild(el("span", "tag", ACC_NAME[p[3]]));
-      a.appendChild(playBtn(p[0], p[3] || null, "▶")); row.appendChild(m); row.appendChild(a); c.appendChild(row);
+      // ▶ фраза и ▶ пример: сначала запись диктора (любой вариант), без записи — голос браузера с пометкой UK/US
+      [[p[0], "▶"], [p[2], "▶ Пример"]].forEach(function (x) {
+        if (!x[0]) return;
+        a.appendChild(h("button", { class: "btn small", type: "button", "aria-label": "Послушать: " + x[0], onclick: function (e) { e.preventDefault(); if (!playRec(x[0], p[3] || settings.accent, true, null, function () { ttsSpeak(x[0], p[3] || null); })) ttsSpeak(x[0], p[3] || null); } }, [x[1]]));
+      });
+      row.appendChild(m); row.appendChild(a); c.appendChild(row);
     });
     v.appendChild(c);
     var r2 = el("div", "row"); r2.appendChild(aBtn("#formal", "Вежливый немецкий: du и Sie →")); v.appendChild(r2);

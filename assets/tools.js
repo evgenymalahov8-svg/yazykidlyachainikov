@@ -571,7 +571,12 @@
     var acc = cfg.accents ? (localStorage.getItem(cfg.db + "_acc") || cfg.accents[0][0]) : "";
     function key(t) { return (acc ? acc + "|" : "") + norm(t); }
     var REC = {}, SITE = {}, groups = cfg.groups(), all = [], seen = {};
-    groups.forEach(function (g) { g.items = g.items.filter(function (it) { var n = norm(it.t); if (!n || seen[n]) return false; seen[n] = 1; all.push(it); return true; }); });
+    // Реплики диалогов: it.who = "A" / "B" (в казахском «А» / «Б»), it.prev — что сказал собеседник перед этим
+    function role(it) { var w = String(it.who || "").toUpperCase(); return w === "А" ? "A" : w === "Б" ? "B" : w; }
+    var byN = {};
+    groups.forEach(function (g) { g.items = g.items.filter(function (it) { var n = norm(it.t); if (!n) return false; if (seen[n]) { var o = byN[n]; if (o && !o.who && it.who) { o.who = it.who; o.prev = it.prev; } return false; } seen[n] = 1; byN[n] = it; all.push(it); return true; }); });
+    var hasWho = all.some(function (it) { return role(it); });
+    var who = hasWho ? (localStorage.getItem(cfg.db + "_who") || "all") : "all";
 
     var top = el("div", "card studio-top");
     var stat = el("p", "pl-rec"); top.appendChild(stat);
@@ -587,7 +592,15 @@
     groups.forEach(function (g, i) { var o = el("option", null, esc(g.name)); o.value = String(i); grpSel.appendChild(o); });
     var fSel = el("select", "pg-field"); fSel.setAttribute("aria-label", "Показать");
     [["todo", "Только незаписанные"], ["all", "Все фразы"], ["done", "Только записанные"]].forEach(function (o) { var x = el("option", null, o[1]); x.value = o[0]; fSel.appendChild(x); });
-    row1.appendChild(grpSel); row1.appendChild(fSel); top.appendChild(row1);
+    row1.appendChild(grpSel); row1.appendChild(fSel);
+    var whoSel = null;
+    if (hasWho) {
+      whoSel = el("select", "pg-field"); whoSel.setAttribute("aria-label", "Чей голос");
+      [["all", "Все голоса"], ["A", "Диктор A: реплики A + слова и фразы"], ["B", "Диктор B: только реплики B"], ["dlg", "Только диалоги (A и B)"]].forEach(function (o) { var x = el("option", null, o[1]); x.value = o[0]; if (o[0] === who) x.selected = true; whoSel.appendChild(x); });
+      whoSel.addEventListener("change", function () { who = whoSel.value; try { localStorage.setItem(cfg.db + "_who", who); } catch (e) {} draw(); });
+      row1.appendChild(whoSel);
+    }
+    top.appendChild(row1);
     var row2 = el("div", "row studio-ctl");
     var conv = bt("● Запись подряд", "primary", function () { conveyor(); });
     var dl = bt("Скачать архив записей", "", function () { download(false); });
@@ -596,6 +609,7 @@
     var sh = null; if (canShare) { sh = bt("Отправить архив (Telegram, почта…)", "primary", function () { download(true); }); row2.appendChild(sh); }
     top.appendChild(row2);
     top.appendChild(el("p", "notice-small", "Совет: поделите работу — каждый диктор выбирает свой раздел в списке «Все разделы» и записывает только его. Фразы, которые уже есть на сайте, отмечены и в «незаписанные» не попадают."));
+    if (hasWho) top.appendChild(el("p", "notice-small", "Диалоги удобно записывать вдвоём: реплики помечены <span class='studio-who who-A'>A</span> и <span class='studio-who who-B'>B</span>. Выберите в списке «Чей голос» свою роль — каждый увидит только свои реплики, а под репликой будет написано, что перед ней сказал собеседник. Записи обоих дикторов потом просто присылайте в одном или в двух архивах."));
     box.appendChild(top);
     var list = el("div", "studio-list"); box.appendChild(list);
     var help = el("div", "card");
@@ -619,9 +633,11 @@
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
     function warnStore() { if (box.querySelector(".studio-warn")) return; var w = el("p", "notice studio-warn", "Браузер не даёт сохранить записи на устройстве (так бывает в приватном режиме). Записи живут, пока открыта страница, — скачайте или отправьте архив до закрытия."); top.appendChild(w); }
     function remind() { var w = el("p", "notice", "Уже 25 новых записей. Сохраните их: «Отправить архив» или «Скачать архив». На iPhone браузер может стереть данные сайта, если не заходить на него неделю."); top.appendChild(w); setTimeout(function () { w.remove(); }, 12000); }
+    function whoBadge(it, big) { var w = role(it); return w ? "<span class='studio-who who-" + w + "'>" + (big ? "Голос " : "") + esc(it.who) + "</span>" : ""; }
+    function prevLine(it) { return it.prev ? "<small class='studio-prev'>Перед этим: <span lang='" + cfg.lang + "'>" + esc(it.prev) + "</span></small>" : ""; }
     function row(it) {
-      var r = el("div", "studio-row" + (isDone(it) ? " done" : ""));
-      r.appendChild(el("div", "studio-txt", "<b lang='" + cfg.lang + "'>" + esc(it.t) + "</b>" + (it.hint ? "<i>" + esc(it.hint) + "</i>" : "") + (it.ru ? "<span>" + esc(it.ru) + "</span>" : "") + (SITE[key(it.t)] && !REC[key(it.t)] ? "<em>уже на сайте</em>" : "")));
+      var r = el("div", "studio-row" + (isDone(it) ? " done" : "") + (role(it) ? " who-row-" + role(it) : ""));
+      r.appendChild(el("div", "studio-txt", "<b lang='" + cfg.lang + "'>" + whoBadge(it) + esc(it.t) + "</b>" + (it.hint ? "<i>" + esc(it.hint) + "</i>" : "") + (it.ru ? "<span>" + esc(it.ru) + "</span>" : "") + prevLine(it) + (SITE[key(it.t)] && !REC[key(it.t)] ? "<em>уже на сайте</em>" : "")));
       var b = el("div", "studio-btns");
       var tts = bt("Синтезатор", "small", function () { cfg.tts(it.t, tts, acc); }); b.appendChild(tts);
       var rb = bt("● Запись", "small primary"); b.appendChild(rb);
@@ -640,7 +656,8 @@
     }
     function visible() {
       var gi = +grpSel.value, mode = fSel.value, out = [];
-      groups.forEach(function (g, i) { if (gi >= 0 && i !== gi) return; out.push({ g: g, items: g.items.filter(function (it) { return mode === "all" || (mode === "done" ? isDone(it) : !isDone(it)); }) }); });
+      var byWho = function (it) { var w = role(it); return who === "all" || (who === "A" ? w !== "B" : who === "B" ? w === "B" : !!w); };
+      groups.forEach(function (g, i) { if (gi >= 0 && i !== gi) return; out.push({ g: g, items: g.items.filter(function (it) { return byWho(it) && (mode === "all" || (mode === "done" ? isDone(it) : !isDone(it))); }) }); });
       return out;
     }
     function draw() {
@@ -670,7 +687,7 @@
       function show() {
         var it = queue[i]; pane.innerHTML = "";
         var hd = el("div", "studio-ov-top"); hd.appendChild(el("span", null, (i + 1) + " / " + queue.length + (isDone(it) ? " · записано ✓" : ""))); hd.appendChild(bt("✕ Закрыть", "small", close)); pane.appendChild(hd);
-        pane.appendChild(el("div", "studio-big", "<b lang='" + cfg.lang + "'>" + esc(it.t) + "</b>" + (it.hint ? "<i>" + esc(it.hint) + "</i>" : "") + (it.ru ? "<span>" + esc(it.ru) + "</span>" : "")));
+        pane.appendChild(el("div", "studio-big", (role(it) ? whoBadge(it, true) + prevLine(it) : "") + "<b lang='" + cfg.lang + "'>" + esc(it.t) + "</b>" + (it.hint ? "<i>" + esc(it.hint) + "</i>" : "") + (it.ru ? "<span>" + esc(it.ru) + "</span>" : "")));
         pane.appendChild(meter);
         var c = el("div", "row studio-ov-btns");
         var rb = bt(rec.busy() ? "■ Стоп" : "● Записать", "primary studio-rec", toggle); c.appendChild(rb);
@@ -734,7 +751,7 @@
 
   window.LDCStudio = { render: render, loadAll: loadAll, norm: norm };
   // совместимость со старым именем в казахском курсе
-  window.KZStudio = { loadAll: function () { return loadAll("ldc_kz_rec"); }, norm: norm, render: function (box, api) { render(box, { db: "ldc_kz_rec", prefix: "kk", lang: "kk", langName: "казахские", folder: "kazakh", dir: "audio/", groups: function () { return api.groups().map(function (g) { return { name: g.name, items: g.items.map(function (it) { return { t: it.kk, ru: it.ru, hint: it.hint }; }) }; }); }, tts: function (t, b) { api.tts(t, b); }, setLocal: api.setLocal }); } };
+  window.KZStudio = { loadAll: function () { return loadAll("ldc_kz_rec"); }, norm: norm, render: function (box, api) { render(box, { db: "ldc_kz_rec", prefix: "kk", lang: "kk", langName: "казахские", folder: "kazakh", dir: "audio/", groups: function () { return api.groups().map(function (g) { return { name: g.name, items: g.items.map(function (it) { return { who: it.who, prev: it.prev, t: it.kk, ru: it.ru, hint: it.hint }; }) }; }); }, tts: function (t, b) { api.tts(t, b); }, setLocal: api.setLocal }); } };
 })();
 
 /* стили студии (одинаковые для всех курсов) */
@@ -753,6 +770,9 @@
     ".studio-meter{height:12px;border:3px solid #111;margin:6px 0 14px;background:#f2f2f2}.studio-meter i{display:block;height:100%;width:0;background:#1f8a3b;transition:width .08s}" +
     ".studio-ov-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.studio-ov-btns .studio-rec{font-size:16px;padding:14px 22px}.studio-ov-opts{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:12px 0 4px;font-size:14px}" +
     "@media (hover:none){.studio-keys{display:none}}" + "@media (max-width:560px){.studio-ov{padding:0;align-items:stretch}.studio-pane{border-width:0;box-shadow:none;min-height:100%;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.studio-ov-btns .btn{flex:1 1 40%}.studio-ov-btns .studio-rec{flex:1 1 100%;font-size:18px;padding:20px}.studio-btns .btn{flex:1 1 auto}}" +
+    ".studio-who{display:inline-block;min-width:1.6em;margin-right:8px;padding:1px 6px;border:2px solid #111;font-size:13px;font-weight:800;text-align:center;vertical-align:middle;color:#fff}.studio-who.who-A{background:#1d6fd6}.studio-who.who-B{background:#d6336c}" +
+    ".studio-row.who-row-A{border-left:6px solid #1d6fd6;padding-left:10px}.studio-row.who-row-B{border-left:6px solid #d6336c;padding-left:10px}.studio-prev{font-size:13px;opacity:.75}" +
+    ".studio-big .studio-who{align-self:center;font-size:16px;padding:4px 12px}.studio-big .studio-prev{font-size:15px}" +
     ".studio-ov-opts input{-webkit-appearance:checkbox;appearance:auto;width:18px;height:18px;vertical-align:middle;margin-right:6px}";
   var s = document.createElement("style"); s.textContent = css; (document.head || document.documentElement).appendChild(s);
 })();
