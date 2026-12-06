@@ -607,6 +607,11 @@
     var bar = el("div", "sess-bar"), fill = el("div"); fill.style.width = Math.round(overallPct() * 100) + "%"; bar.appendChild(fill);
     top.appendChild(x); top.appendChild(bar);
     top.appendChild(el("span", "sess-count", Math.min(S.pos + 1, S.queue.length) + " / " + S.queue.length));
+    // ⚑ — сообщить об ошибке в этом задании (общий модуль в assets/platform.js)
+    if (window.LDC && LDC.reportBtn) top.appendChild(LDC.reportBtn(function () {
+      return { where: (S.kind === "level" ? lvName(S.id) + ", блок " + (S.bi + 1) + " «" + BLOCK_NAMES[blk.id] + "»" : S.title) + ", задание " + (S.pos + 1) + " из " + S.queue.length,
+        task: LDC.clip(body.innerText, 400), answer: LDC.clip(fb.innerText, 200) };
+    }));
     view.appendChild(top);
     var body = el("div", "sess-body");
     body.appendChild(el("span", "blk", S.kind === "level" ? lvName(S.id) + " · блок " + (S.bi + 1) + " из " + S.blocks.length + " · " + BLOCK_NAMES[blk.id] : S.title));

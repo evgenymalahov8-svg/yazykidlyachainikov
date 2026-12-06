@@ -804,6 +804,7 @@ window.PLACE_KZ = {
       <button class="icon-btn" id="sessExit" type="button" aria-label="Выйти из урока" data-ia="a_exit">✕</button>
       <div class="sess-bar" aria-hidden="true"><div id="sessBar"></div></div>
       <div class="sess-count" id="sessCount"></div>
+      <span id="sessFlag"></span>
     </div>
     <div class="sess-body" id="sessBody"></div>
     <div class="sess-foot">
@@ -6428,7 +6429,7 @@ window.PLACE_KZ = {
     program: ["Основной курс — 30 дней с нуля (A0 → A1+), дальше продолжение до A2: дни 31–60.", "Один урок в день, 75–90 минут: повторение → слова → грамматика → чтение и аудирование → разговор → письмо → тест.", "Ошибки попадают в «Работу над ошибками», а слова — в повторение по карточкам.", "Если вы уже немного знаете казахский, тест на уровень подскажет, с какого дня начать."],
     start: () => { if (prog.done >= 1) location.hash = "#plan"; else startLesson(1); },
     place: () => { location.hash = "#test"; },
-    done: () => prog.done || 0, points: () => game.xp || 0,
+    done: () => prog.done || 0, points: () => game.xp || 0, session: () => S,
     calm: () => ["", "home", "plan", "next"].indexOf(location.hash.slice(1)) >= 0
   };
   if (typeof window !== "undefined" && window.KZ_TEST) window.__kz = { S: () => S, startLesson, startHW, startPractice, switchLang, startTest, lessonPhases, speak, render: () => renderSession() };
@@ -6495,6 +6496,19 @@ window.PLACE_KZ = {
 </script>
 <script src="../assets/platform.js?v=202612061700"></script>
 <script>window.LDC && window.LDC.arrive();</script>
+<script>
+  // ⚑ — сообщить об ошибке в текущем задании урока, ДЗ или теста
+  (function () {
+    var slot = document.getElementById("sessFlag"); if (!slot || !window.LDC || !LDC.reportBtn) return;
+    var MODES = { lesson: "урок", hw: "ДЗ", test: "тест", practice: "практика", review: "повторение", miss: "работа над ошибками" };
+    slot.appendChild(LDC.reportBtn(function () {
+      var S = window.LDCCourse && LDCCourse.session ? LDCCourse.session() : null;
+      var where = S ? ((S.day ? "день " + S.day : "") + (S.mode ? " · " + (MODES[S.mode] || S.mode) : "") + (S.pos != null ? ", задание " + (S.pos + 1) : "")) : "";
+      var body = document.getElementById("sessBody"), fb = document.getElementById("sessFb");
+      return { where: where || "урок", task: LDC.clip(body && body.innerText, 400), answer: LDC.clip(fb && fb.innerText, 200) };
+    }));
+  })();
+</script>
 <script>if (window.LDCCheck) LDCCheck.card(document.getElementById("kzCheck"));</script>
 </body>
 </html>

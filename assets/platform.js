@@ -397,7 +397,8 @@
     return o;
   }
   function obActive(o) { return o && !o.done && !o.off; }
-  function obPick(id) { var o = obState(); if (obActive(o) && o.step <= 2) { o.step = 2; o.lang = id; save(OB_KEY, o); } }
+  function obGuest() { if (!obLoggedIn()) { try { localStorage.setItem("ldc_guest", "1"); } catch (e) {} } }
+  function obPick(id) { var o = obState(); if (obActive(o) && o.step <= 2) { o.step = 2; o.lang = id; save(OB_KEY, o); obGuest(); } }
   function obEl(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
   function obBtn(txt, cls, fn) { var b = obEl("button", "ob-btn" + (cls ? " " + cls : ""), txt); b.type = "button"; b.addEventListener("click", fn); return b; }
   function obCard(o, cta) {
@@ -439,7 +440,7 @@
       "<p>Сейчас ты учишься в <b>гостевом режиме</b>: прогресс хранится только в этом браузере и может пропасть, если очистить его или сменить устройство.</p>" +
       "<ul class='ob-list'><li>один аккаунт на все языки;</li><li>прогресс, очки и серия — на телефоне и компьютере;</li><li>это бесплатно, вход через Google или почту.</li></ul>",
       [["Зарегистрироваться", "primary", function () { fin(false); location.href = obBase + "profile/index.html#account"; }],
-       ["Продолжить как гость", "ghost", function () { fin(true); }]], "ob-reg");
+       ["Продолжить как гость", "ghost", function () { obGuest(); fin(true); }]], "ob-reg");
   }
   function obPoints(o, C) {
     var pts = Math.max(o.pts || 0, C.points() || 0);
@@ -486,5 +487,36 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onboard); else setTimeout(onboard, 0);
 
-  window.LDC = { renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
+  // ---------- Сообщить об ошибке в задании ----------
+  // getInfo() → { course, where, task, answer }; текст отчёта собирается сам, его можно поправить, скопировать и отправить оператору.
+  var REPORT_TG = "https://t.me/tnunr0";
+  function reportOpen(info) {
+    info = info || {};
+    var lines = ["Ошибка в задании", "Курс: " + (info.course || document.title.split(" — ")[0]), "Где: " + (info.where || "—"), "Задание: " + (info.task || "—")];
+    if (info.answer) lines.push("Мой ответ / подсказка сайта: " + info.answer);
+    lines.push("Что не так: ");
+    var txt = lines.join("\n");
+    var lay = obModal("⚑ Сообщить об ошибке", "<p>Опишите, что не так: опечатка, неверный перевод, правильный ответ не засчитан. Текст ниже уже содержит курс и задание — допишите последнюю строку.</p><textarea class='rp-text' rows='8'></textarea><p class='ob-note rp-ok' hidden>Текст скопирован. Вставьте его в чат с оператором.</p>",
+      [["Скопировать и открыть Telegram", "primary", function () {}], ["Отмена", "ghost", function () {}]], "rp-modal");
+    var ta = lay.querySelector(".rp-text"); ta.value = txt;
+    var b = lay.querySelectorAll(".ob-row .ob-btn");
+    // первая кнопка: не закрываем окно сразу, а копируем и открываем чат
+    var send = b[0].cloneNode(true); b[0].parentNode.replaceChild(send, b[0]);
+    send.addEventListener("click", function () {
+      var t = ta.value, done = function () { lay.querySelector(".rp-ok").hidden = false; window.open(REPORT_TG, "_blank", "noopener"); setTimeout(function () { lay.remove(); }, 1800); };
+      try { var r = JSON.parse(localStorage.getItem("ldc_reports") || "[]"); r.push({ t: Date.now(), text: t }); localStorage.setItem("ldc_reports", JSON.stringify(r.slice(-30))); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { ta.select(); try { document.execCommand("copy"); } catch (e) {} done(); });
+      else { ta.select(); try { document.execCommand("copy"); } catch (e) {} done(); }
+    });
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  }
+  function reportBtn(getInfo) {
+    var b = obEl("button", "rp-btn", "⚑"); b.type = "button";
+    b.title = "Сообщить об ошибке в задании"; b.setAttribute("aria-label", "Сообщить об ошибке в задании");
+    b.addEventListener("click", function () { reportOpen(getInfo ? getInfo() : {}); });
+    return b;
+  }
+  function clip(s, n) { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+  window.LDC = { report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
 })();

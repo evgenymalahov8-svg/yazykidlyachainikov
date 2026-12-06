@@ -99,3 +99,9 @@ input[type="range"] { -webkit-appearance: auto; appearance: auto; }
 .ob-row .ob-btn { flex: 1 1 auto; }
 .ob-win { background: #fffbe0; } .ob-reg { background: #eef6ff; }
 @media (prefers-reduced-motion: reduce) { .ob-card, .ob-modal { animation: none; } }
+/* ⚑ Сообщить об ошибке в задании */
+.rp-btn { flex: none; width: 34px; height: 34px; border: 3px solid #111; background: #fff; color: #b8246a; font: 15px/1 "Press Start 2P", "Courier New", monospace; cursor: pointer; box-shadow: 2px 2px 0 #111; padding: 0; }
+.rp-btn:hover { background: #ffe45c; }
+.rp-btn:focus-visible { outline: 3px dashed #f0479a; outline-offset: 2px; }
+.rp-text { width: 100%; box-sizing: border-box; border: 3px solid #111; padding: 8px; font: 14px/1.45 var(--body, "Manrope", system-ui, sans-serif); resize: vertical; margin-bottom: 8px; background: #fff; color: #111; }
+@media (max-width: 420px) { .rp-btn { width: 30px; height: 30px; font-size: 13px; } }
