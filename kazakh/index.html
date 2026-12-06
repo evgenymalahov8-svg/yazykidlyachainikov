@@ -469,11 +469,6 @@ window.PLACE_KZ = {
   .meter.xp > div { background: var(--pink); }
   .streak.pts { background: var(--white); }
   .streak .star { font-family: Arial, sans-serif; font-size: 13px; line-height: 1; color: #e0a800; }
-  .sess-top .hp { display: inline-flex; gap: 3px; flex: none; }
-  .hp .heart { width: 16px; height: 14px; }
-  .card .hp { display: flex; gap: 6px; margin-bottom: 10px; }
-  .card .hp .heart { width: 26px; height: 23px; }
-  @media (max-width: 420px) { .sess-top { gap: 8px; } .sess-top .hp .heart { width: 12px; height: 11px; } }
   .streak-big { display: flex; align-items: center; gap: 10px; font-weight: 800; margin: 4px 0 6px; }
   .streak-big .heart { width: 30px; height: 26px; }
   .qlinks { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -689,10 +684,10 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612060512">
-<script src="../assets/tools.js?v=202612060512"></script>
-<script src="../assets/firebase-config.js?v=202612060512"></script>
-<script src="../assets/account.js?v=202612060512"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612060515">
+<script src="../assets/tools.js?v=202612060515"></script>
+<script src="../assets/firebase-config.js?v=202612060515"></script>
+<script src="../assets/account.js?v=202612060515"></script>
 </head>
 <body>
 
@@ -3457,50 +3452,7 @@ window.PLACE_KZ = {
     a.disabled = !enabled;
     a.onclick = fn || null;
   }
-  function nextEx() { if (hpOn() && S.hp === 0) return hpRestart(); S.pos++; S.locked = false; renderSession(); }
-  // ХП: 5 сердец на каждый блок урока, как в английском. Ошибка снимает сердце; сердца кончились — блок заново.
-  // В контрольном тесте, работе над ошибками, ДЗ, тренировках и письменных заданиях ХП не тратятся.
-  const HP_MAX = 5, HP_SOFT = { write: 1, say: 1, speak: 1, aloud: 1 };
-  function hpOn() { return !!(S && S.mode === "lesson" && S.phases && S.phase === "learn" && !S.fix && !S.resume && !S.gate); }
-  function hpRow(n) {
-    const s = el("span", "hp"); s.setAttribute("role", "img"); s.setAttribute("aria-label", T("ХП: ", "HP: ") + n + T(" из ", " of ") + HP_MAX);
-    for (let i = 0; i < HP_MAX; i++) s.appendChild(heartIcon(i < n ? "on" : "off"));
-    return s;
-  }
-  function hpPaint() {
-    const old = $("#sessHp");
-    if (!hpOn()) { if (old) old.remove(); return; }
-    if (S.hp == null) S.hp = HP_MAX;
-    const row = hpRow(S.hp); row.id = "sessHp";
-    if (old) old.replaceWith(row); else { const c = $("#sessCount"); if (c) c.before(row); }
-  }
-  function hpHit(ex) {
-    if (!hpOn() || !ex || ex.card || HP_SOFT[ex.k]) return;
-    if (S.hp == null) S.hp = HP_MAX;
-    S.hp = Math.max(0, S.hp - 1);
-    hpPaint();
-    if (S.hp === 0) setTimeout(() => {
-      if (!hpOn() || S.hp !== 0) return;
-      const f = $("#sessFb"), b = el("b", null, T("ХП закончились.", "Out of HP."));
-      f.appendChild(document.createElement("br")); f.appendChild(b); f.appendChild(document.createTextNode(T(" Блок начнётся заново с полными сердцами, пройденные блоки сохранены.", " The block starts over with full hearts; finished blocks are kept.")));
-      setAct(T("Начать блок заново", "Restart the block"), true, hpRestart);
-    }, 0);
-  }
-  function hpRestart() {
-    const p = S.phases[S.pi];
-    p.steps.forEach((x) => {
-      if (!x || !x.attempted || x.retry) return;
-      S.firstTotal = Math.max(0, S.firstTotal - 1);
-      if (x.ok1) { S.firstCorrect = Math.max(0, S.firstCorrect - 1); S.score -= x.pts || 0; } else if (x.partVal > 0) S.score -= (x.pts || 0) * x.partVal;
-    });
-    S.score = Math.max(0, S.score);
-    p.steps = p.steps.filter((x) => !(x && x.retry)).map((x) => { if (!x || typeof x !== "object") return x; const y = Object.assign({}, x); ["attempted", "ok1", "partVal", "bank", "placed"].forEach((k) => delete y[k]); return y; });
-    S.list = p.steps;
-    const ph = p.steps.findIndex((x) => x && x.card === "phase");
-    S.pos = ph >= 0 ? ph : 0; S.hp = HP_MAX; S.locked = false;
-    toast(T("Блок «", "Block “") + phaseInfo(p.id)[0] + T("» начинается заново. Сердца восстановлены.", "” starts over. Hearts restored."));
-    renderSession();
-  }
+  function nextEx() { S.pos++; S.locked = false; renderSession(); }
 
 
   function renderIntro(body) {
@@ -5092,7 +5044,7 @@ window.PLACE_KZ = {
   function lessonSave() {
     if (!S || S.mode !== "lesson" || !S.phases || S.passed || S.resume) return;
     const a = lessonAll(), b = {};
-    a[S.day] = { v: 2, day: S.day, lang: LANG, at: Date.now(), pi: S.pi, pos: S.pos, ft: S.firstTotal, fc: S.firstCorrect, phase: S.phase, fix: !!S.fix, gate: !!S.gate, phases: S.phases, list: S.phase === "test" ? S.list : null, gen: S.gen || null, testSeed: S.testSeed || null, errs: (S.errs || []).slice(-40), hp: S.hp };
+    a[S.day] = { v: 2, day: S.day, lang: LANG, at: Date.now(), pi: S.pi, pos: S.pos, ft: S.firstTotal, fc: S.firstCorrect, phase: S.phase, fix: !!S.fix, gate: !!S.gate, phases: S.phases, list: S.phase === "test" ? S.list : null, gen: S.gen || null, testSeed: S.testSeed || null, errs: (S.errs || []).slice(-40) };
     Object.keys(a).sort((x, y) => (a[y].at || 0) - (a[x].at || 0)).slice(0, 3).forEach((k) => { b[k] = a[k]; });
     save(KLES, { v: 2, days: b });
   }
@@ -5178,7 +5130,7 @@ window.PLACE_KZ = {
     const P = lessonPhases(day, gen);
     if (fresh) lessonDrop(day);
     const sv = fresh ? null : lessonSaved(day);
-    S = { mode: "lesson", gen: gen, phase: "learn", day: day, words: lessonWords(day).map((w) => w.kk), phases: P, pi: 0, testMin: phaseMin(buildLessonTest(day)), intro: [], introPos: 0, list: P[0].steps, pos: 0, firstTotal: 0, firstCorrect: 0, score: 0, finished: false, locked: false, hp: HP_MAX };
+    S = { mode: "lesson", gen: gen, phase: "learn", day: day, words: lessonWords(day).map((w) => w.kk), phases: P, pi: 0, testMin: phaseMin(buildLessonTest(day)), intro: [], introPos: 0, list: P[0].steps, pos: 0, firstTotal: 0, firstCorrect: 0, score: 0, finished: false, locked: false };
     if (sv) S.resume = sv;
     location.hash = "#lesson";
     showView("lesson");
@@ -5197,7 +5149,6 @@ window.PLACE_KZ = {
         save(K.miss, miss);
       }
     }
-    if (!ok) hpHit(ex);
     if (!ok && !ex.retry && !S.noRetry) {
       const copy = Object.assign({}, ex, { retry: true, attempted: true, bank: undefined, placed: undefined });
       S.list.splice(Math.min(S.pos + 3, S.list.length), 0, copy);
@@ -5209,7 +5160,6 @@ window.PLACE_KZ = {
     body.innerHTML = "";
     $("#sessFb").textContent = "";
     $("#sessFb").className = "fb";
-    hpPaint();
     if (S.mode === "lesson" && S.phases) return renderLessonStep(body);
     const total = S.intro.length + S.list.length;
     const doneN = S.introPos + S.pos;
@@ -5232,8 +5182,7 @@ window.PLACE_KZ = {
       return renderFinish(body);
     }
     // Блок закончен: сохраняем место и открываем следующий
-    while (!S.gate && S.pos >= S.list.length && S.pi < all.length - 1) { blockDone(all[S.pi]); S.pi++; S.list = all[S.pi].steps; S.pos = 0; S.hp = HP_MAX; lessonSave(S.pi); }
-    hpPaint();
+    while (!S.gate && S.pos >= S.list.length && S.pi < all.length - 1) { blockDone(all[S.pi]); S.pi++; S.list = all[S.pi].steps; S.pos = 0; lessonSave(S.pi); }
     const total = all.reduce((a, p) => a + p.steps.length, 0);
     const doneN = S.gate ? total : all.slice(0, S.pi).reduce((a, p) => a + p.steps.length, 0) + Math.min(S.pos, S.list.length);
     bar.style.width = Math.min(100, Math.round(doneN / Math.max(total, 1) * 100)) + "%";
@@ -5296,11 +5245,6 @@ window.PLACE_KZ = {
     XP_RULES().forEach((r) => { const tr = el("tr"); tr.appendChild(el("td", null, r[0])); tr.appendChild(el("td", "mins", r[1])); tb.appendChild(tr); });
     c4.appendChild(tb);
     box.appendChild(c4);
-    const chp = card(T("ХП: сердца в уроке", "HP: hearts in a lesson"));
-    chp.appendChild(hpRow(HP_MAX));
-    chp.appendChild(el("p", null, T("В каждом блоке урока у вас 5 сердец (ХП). Ошибка снимает одно сердце. Если сердца закончились, блок начинается заново с полными ХП, а пройденные блоки сохраняются.", "Each lesson block gives you 5 hearts (HP). A mistake costs one heart. If you run out, the block starts over with full HP; finished blocks are kept.")));
-    chp.appendChild(el("p", "notice-small", T("В контрольном тесте, работе над ошибками, домашних заданиях, тренировках, карточках и письменных заданиях ХП не тратятся: там можно спокойно ошибаться.", "The control test, fixing mistakes, homework, training, cards and writing tasks don’t cost HP: you can make mistakes freely there.")));
-    box.appendChild(chp);
     const cs = cardStats(DICT.map((e) => e.id));
     const c3 = card(T("Карточки (отдельно от уроков)", "Cards (separate from lessons)"));
     c3.appendChild(statGrid([[cs.total, T("всего", "total")], [cs.studied, T("изучается", "studying")], [cs.due, T("повторить сегодня", "due today")], [cs.known, T("хорошо знаю", "known well")]]));
@@ -5620,7 +5564,7 @@ window.PLACE_KZ = {
         if (sv.gen) S.gen = sv.gen;
         if (Array.isArray(sv.errs)) S.errs = sv.errs;
         if (sv.testSeed) S.testSeed = sv.testSeed;
-        Object.assign(S, { phases: sv.phases, pi: sv.pi, pos: sv.pos, phase: sv.phase || "learn", fix: !!sv.fix, gate: !!sv.gate, locked: false, finished: false, noRetry: sv.phase === "test", hp: sv.hp > 0 ? Math.min(sv.hp, HP_MAX) : HP_MAX });
+        Object.assign(S, { phases: sv.phases, pi: sv.pi, pos: sv.pos, phase: sv.phase || "learn", fix: !!sv.fix, gate: !!sv.gate, locked: false, finished: false, noRetry: sv.phase === "test" });
         S.list = S.phase === "test" ? sv.list : S.phases[S.pi].steps;
         if (S.list[S.pos] && S.list[S.pos].attempted) S.pos++;
       } else if (atTest) { S.pi = n - 1; S.list = []; S.pos = 0; S.gate = true; }
@@ -6034,7 +5978,7 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612060512"></script>
+<script src="../assets/platform.js?v=202612060515"></script>
 <script>window.LDC && window.LDC.arrive();</script>
 <script>if (window.LDCCheck) LDCCheck.card(document.getElementById("kzCheck"));</script>
 </body>
