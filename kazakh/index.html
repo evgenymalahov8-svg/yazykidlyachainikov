@@ -467,6 +467,13 @@ window.PLACE_KZ = {
   .meter { height: 16px; border: 3px solid var(--ink); background: var(--white); margin: 6px 0 12px; }
   .meter > div { height: 100%; background: var(--green); width: 0; }
   .meter.xp > div { background: var(--pink); }
+  .streak.pts { background: var(--white); }
+  .streak .star { font-family: Arial, sans-serif; font-size: 13px; line-height: 1; color: #e0a800; }
+  .sess-top .hp { display: inline-flex; gap: 3px; flex: none; }
+  .hp .heart { width: 16px; height: 14px; }
+  .card .hp { display: flex; gap: 6px; margin-bottom: 10px; }
+  .card .hp .heart { width: 26px; height: 23px; }
+  @media (max-width: 420px) { .sess-top { gap: 8px; } .sess-top .hp .heart { width: 12px; height: 11px; } }
   .streak-big { display: flex; align-items: center; gap: 10px; font-weight: 800; margin: 4px 0 6px; }
   .streak-big .heart { width: 30px; height: 26px; }
   .qlinks { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -682,10 +689,10 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612060506">
-<script src="../assets/tools.js?v=202612060506"></script>
-<script src="../assets/firebase-config.js?v=202612060506"></script>
-<script src="../assets/account.js?v=202612060506"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612060512">
+<script src="../assets/tools.js?v=202612060512"></script>
+<script src="../assets/firebase-config.js?v=202612060512"></script>
+<script src="../assets/account.js?v=202612060512"></script>
 </head>
 <body>
 
@@ -695,6 +702,7 @@ window.PLACE_KZ = {
   <div class="lang" role="group" aria-label="Язык / Language">
     <button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
+  <a class="streak pts" id="xpLink" href="#progress" aria-label="Очки"><span class="star" aria-hidden="true">★</span><span class="streak-word" data-i="pts">Очки</span> <b id="hdrXp">0</b></a>
   <a class="streak" id="streakLink" href="#progress" aria-label="Серия"><span class="heart off" id="hdrHeart" aria-hidden="true"><svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h4v1H0zM5 1h4v1H5zM0 2h9v2H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z"/></svg></span><span class="streak-word" data-i="streak">Серия</span> <b id="streakN">0</b></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" data-ia="a_menu">
     <span></span><span></span><span></span>
@@ -3449,7 +3457,50 @@ window.PLACE_KZ = {
     a.disabled = !enabled;
     a.onclick = fn || null;
   }
-  function nextEx() { S.pos++; S.locked = false; renderSession(); }
+  function nextEx() { if (hpOn() && S.hp === 0) return hpRestart(); S.pos++; S.locked = false; renderSession(); }
+  // ХП: 5 сердец на каждый блок урока, как в английском. Ошибка снимает сердце; сердца кончились — блок заново.
+  // В контрольном тесте, работе над ошибками, ДЗ, тренировках и письменных заданиях ХП не тратятся.
+  const HP_MAX = 5, HP_SOFT = { write: 1, say: 1, speak: 1, aloud: 1 };
+  function hpOn() { return !!(S && S.mode === "lesson" && S.phases && S.phase === "learn" && !S.fix && !S.resume && !S.gate); }
+  function hpRow(n) {
+    const s = el("span", "hp"); s.setAttribute("role", "img"); s.setAttribute("aria-label", T("ХП: ", "HP: ") + n + T(" из ", " of ") + HP_MAX);
+    for (let i = 0; i < HP_MAX; i++) s.appendChild(heartIcon(i < n ? "on" : "off"));
+    return s;
+  }
+  function hpPaint() {
+    const old = $("#sessHp");
+    if (!hpOn()) { if (old) old.remove(); return; }
+    if (S.hp == null) S.hp = HP_MAX;
+    const row = hpRow(S.hp); row.id = "sessHp";
+    if (old) old.replaceWith(row); else { const c = $("#sessCount"); if (c) c.before(row); }
+  }
+  function hpHit(ex) {
+    if (!hpOn() || !ex || ex.card || HP_SOFT[ex.k]) return;
+    if (S.hp == null) S.hp = HP_MAX;
+    S.hp = Math.max(0, S.hp - 1);
+    hpPaint();
+    if (S.hp === 0) setTimeout(() => {
+      if (!hpOn() || S.hp !== 0) return;
+      const f = $("#sessFb"), b = el("b", null, T("ХП закончились.", "Out of HP."));
+      f.appendChild(document.createElement("br")); f.appendChild(b); f.appendChild(document.createTextNode(T(" Блок начнётся заново с полными сердцами, пройденные блоки сохранены.", " The block starts over with full hearts; finished blocks are kept.")));
+      setAct(T("Начать блок заново", "Restart the block"), true, hpRestart);
+    }, 0);
+  }
+  function hpRestart() {
+    const p = S.phases[S.pi];
+    p.steps.forEach((x) => {
+      if (!x || !x.attempted || x.retry) return;
+      S.firstTotal = Math.max(0, S.firstTotal - 1);
+      if (x.ok1) { S.firstCorrect = Math.max(0, S.firstCorrect - 1); S.score -= x.pts || 0; } else if (x.partVal > 0) S.score -= (x.pts || 0) * x.partVal;
+    });
+    S.score = Math.max(0, S.score);
+    p.steps = p.steps.filter((x) => !(x && x.retry)).map((x) => { if (!x || typeof x !== "object") return x; const y = Object.assign({}, x); ["attempted", "ok1", "partVal", "bank", "placed"].forEach((k) => delete y[k]); return y; });
+    S.list = p.steps;
+    const ph = p.steps.findIndex((x) => x && x.card === "phase");
+    S.pos = ph >= 0 ? ph : 0; S.hp = HP_MAX; S.locked = false;
+    toast(T("Блок «", "Block “") + phaseInfo(p.id)[0] + T("» начинается заново. Сердца восстановлены.", "” starts over. Hearts restored."));
+    renderSession();
+  }
 
 
   function renderIntro(body) {
@@ -5041,7 +5092,7 @@ window.PLACE_KZ = {
   function lessonSave() {
     if (!S || S.mode !== "lesson" || !S.phases || S.passed || S.resume) return;
     const a = lessonAll(), b = {};
-    a[S.day] = { v: 2, day: S.day, lang: LANG, at: Date.now(), pi: S.pi, pos: S.pos, ft: S.firstTotal, fc: S.firstCorrect, phase: S.phase, fix: !!S.fix, gate: !!S.gate, phases: S.phases, list: S.phase === "test" ? S.list : null, gen: S.gen || null, testSeed: S.testSeed || null, errs: (S.errs || []).slice(-40) };
+    a[S.day] = { v: 2, day: S.day, lang: LANG, at: Date.now(), pi: S.pi, pos: S.pos, ft: S.firstTotal, fc: S.firstCorrect, phase: S.phase, fix: !!S.fix, gate: !!S.gate, phases: S.phases, list: S.phase === "test" ? S.list : null, gen: S.gen || null, testSeed: S.testSeed || null, errs: (S.errs || []).slice(-40), hp: S.hp };
     Object.keys(a).sort((x, y) => (a[y].at || 0) - (a[x].at || 0)).slice(0, 3).forEach((k) => { b[k] = a[k]; });
     save(KLES, { v: 2, days: b });
   }
@@ -5127,7 +5178,7 @@ window.PLACE_KZ = {
     const P = lessonPhases(day, gen);
     if (fresh) lessonDrop(day);
     const sv = fresh ? null : lessonSaved(day);
-    S = { mode: "lesson", gen: gen, phase: "learn", day: day, words: lessonWords(day).map((w) => w.kk), phases: P, pi: 0, testMin: phaseMin(buildLessonTest(day)), intro: [], introPos: 0, list: P[0].steps, pos: 0, firstTotal: 0, firstCorrect: 0, score: 0, finished: false, locked: false };
+    S = { mode: "lesson", gen: gen, phase: "learn", day: day, words: lessonWords(day).map((w) => w.kk), phases: P, pi: 0, testMin: phaseMin(buildLessonTest(day)), intro: [], introPos: 0, list: P[0].steps, pos: 0, firstTotal: 0, firstCorrect: 0, score: 0, finished: false, locked: false, hp: HP_MAX };
     if (sv) S.resume = sv;
     location.hash = "#lesson";
     showView("lesson");
@@ -5146,6 +5197,7 @@ window.PLACE_KZ = {
         save(K.miss, miss);
       }
     }
+    if (!ok) hpHit(ex);
     if (!ok && !ex.retry && !S.noRetry) {
       const copy = Object.assign({}, ex, { retry: true, attempted: true, bank: undefined, placed: undefined });
       S.list.splice(Math.min(S.pos + 3, S.list.length), 0, copy);
@@ -5157,6 +5209,7 @@ window.PLACE_KZ = {
     body.innerHTML = "";
     $("#sessFb").textContent = "";
     $("#sessFb").className = "fb";
+    hpPaint();
     if (S.mode === "lesson" && S.phases) return renderLessonStep(body);
     const total = S.intro.length + S.list.length;
     const doneN = S.introPos + S.pos;
@@ -5179,7 +5232,8 @@ window.PLACE_KZ = {
       return renderFinish(body);
     }
     // Блок закончен: сохраняем место и открываем следующий
-    while (!S.gate && S.pos >= S.list.length && S.pi < all.length - 1) { blockDone(all[S.pi]); S.pi++; S.list = all[S.pi].steps; S.pos = 0; lessonSave(S.pi); }
+    while (!S.gate && S.pos >= S.list.length && S.pi < all.length - 1) { blockDone(all[S.pi]); S.pi++; S.list = all[S.pi].steps; S.pos = 0; S.hp = HP_MAX; lessonSave(S.pi); }
+    hpPaint();
     const total = all.reduce((a, p) => a + p.steps.length, 0);
     const doneN = S.gate ? total : all.slice(0, S.pi).reduce((a, p) => a + p.steps.length, 0) + Math.min(S.pos, S.list.length);
     bar.style.width = Math.min(100, Math.round(doneN / Math.max(total, 1) * 100)) + "%";
@@ -5208,6 +5262,8 @@ window.PLACE_KZ = {
     const n = $("#streakN"); if (n) n.textContent = game.streak + T(" дн.", " d");
     const hh = $("#hdrHeart"); if (hh) hh.className = "heart " + (game.streak > 0 ? "on" : "off");
     const s = $("#streakLink"); if (s) s.setAttribute("aria-label", T("Серия: ", "Streak: ") + game.streak + T(" дн. подряд. Открыть прогресс", " days in a row. Open progress"));
+    const xn = $("#hdrXp"); if (xn) xn.textContent = game.xp;
+    const xl = $("#xpLink"); if (xl) xl.setAttribute("aria-label", T("Очки: ", "Points: ") + game.xp + " XP");
   }
   const XP_RULES = () => [[T("Блок урока", "A lesson block"), "+10"], [T("Контрольный тест урока, от 80%", "Lesson control test, 80%+"), "+40"], [T("Домашнее задание: 80–100 баллов", "Homework: 80–100 points"), "+20"], [T("Домашнее задание: 60–79 баллов", "Homework: 60–79 points"), "+10"],
     [T("Тест недели или итоговый", "Weekly or final test"), "+30"], [T("Тренировка от 80%, раз в день каждая", "Training at 80%+, once a day each"), "+10"], [T("Ситуация от 80%, раз в день", "Situation at 80%+, once a day"), "+10"], [T("Сессия карточек из 10 слов, раз в день", "A 10-card session, once a day"), "+5"]];
@@ -5240,6 +5296,11 @@ window.PLACE_KZ = {
     XP_RULES().forEach((r) => { const tr = el("tr"); tr.appendChild(el("td", null, r[0])); tr.appendChild(el("td", "mins", r[1])); tb.appendChild(tr); });
     c4.appendChild(tb);
     box.appendChild(c4);
+    const chp = card(T("ХП: сердца в уроке", "HP: hearts in a lesson"));
+    chp.appendChild(hpRow(HP_MAX));
+    chp.appendChild(el("p", null, T("В каждом блоке урока у вас 5 сердец (ХП). Ошибка снимает одно сердце. Если сердца закончились, блок начинается заново с полными ХП, а пройденные блоки сохраняются.", "Each lesson block gives you 5 hearts (HP). A mistake costs one heart. If you run out, the block starts over with full HP; finished blocks are kept.")));
+    chp.appendChild(el("p", "notice-small", T("В контрольном тесте, работе над ошибками, домашних заданиях, тренировках, карточках и письменных заданиях ХП не тратятся: там можно спокойно ошибаться.", "The control test, fixing mistakes, homework, training, cards and writing tasks don’t cost HP: you can make mistakes freely there.")));
+    box.appendChild(chp);
     const cs = cardStats(DICT.map((e) => e.id));
     const c3 = card(T("Карточки (отдельно от уроков)", "Cards (separate from lessons)"));
     c3.appendChild(statGrid([[cs.total, T("всего", "total")], [cs.studied, T("изучается", "studying")], [cs.due, T("повторить сегодня", "due today")], [cs.known, T("хорошо знаю", "known well")]]));
@@ -5559,7 +5620,7 @@ window.PLACE_KZ = {
         if (sv.gen) S.gen = sv.gen;
         if (Array.isArray(sv.errs)) S.errs = sv.errs;
         if (sv.testSeed) S.testSeed = sv.testSeed;
-        Object.assign(S, { phases: sv.phases, pi: sv.pi, pos: sv.pos, phase: sv.phase || "learn", fix: !!sv.fix, gate: !!sv.gate, locked: false, finished: false, noRetry: sv.phase === "test" });
+        Object.assign(S, { phases: sv.phases, pi: sv.pi, pos: sv.pos, phase: sv.phase || "learn", fix: !!sv.fix, gate: !!sv.gate, locked: false, finished: false, noRetry: sv.phase === "test", hp: sv.hp > 0 ? Math.min(sv.hp, HP_MAX) : HP_MAX });
         S.list = S.phase === "test" ? sv.list : S.phases[S.pi].steps;
         if (S.list[S.pos] && S.list[S.pos].attempted) S.pos++;
       } else if (atTest) { S.pi = n - 1; S.list = []; S.pos = 0; S.gate = true; }
@@ -5914,7 +5975,7 @@ window.PLACE_KZ = {
   if (typeof window !== "undefined" && window.KZ_TEST) window.__kz = { S: () => S, startLesson, startHW, startPractice, switchLang, startTest, lessonPhases, speak, render: () => renderSession() };
 
   // ---------- Язык интерфейса ----------
-  const UI_EN = {"brand1": "Kazakh", "brand2": "for beginners", "streak": "Streak", "m_home": "Home", "m_plan": "Study plan", "m_sched": "Schedule", "m_places": "Situations: directions, shop, airport", "m_talk": "Conversation: сіз and сен", "m_slang": "Youth slang", "m_practice": "AI practice", "m_res": "Resources", "m_about": "About", "kicker": "course · 30 days · from zero", "t1": "KAZAKH", "t2": "for beginners", "start": "<span class=\"blink\">►</span> Start learning", "q_plan": "Plan", "q_places": "Dictionary", "q_talk": "Cards", "q_slang": "Practice", "n_h": "WHY THIS SITE?", "n_lead": "Kazakh is the <mark>state language</mark> of Kazakhstan. You want to understand it and answer, but starting from zero is hard.", "n_small": "Unfamiliar letters, new sounds, cases. The site takes you step by step: <mark>one lesson a day</mark>, and words come back for review until they stick. The course was made by a student who is learning the language herself and <mark>didn’t want to pay for courses</mark>.", "s_h": "HOW A LESSON WORKS", "f1": "Words", "f2": "Grammar", "f3": "Practice", "f4": "Test", "bubble": "A lesson takes 75–90 minutes: six blocks and a control test. You can stop and continue from the same block.", "info1": "<b>What’s inside:</b> 30 lessons of 75–90 minutes with texts, dialogues, grammar, control tests and homework, a dictionary with flashcards, practice and tests, situations (directions, shop, airport, university, theatre, café), polite and friendly speech, slang.", "info2": "<b>Progress:</b> saved in this browser and does not sync between devices. You can back it up with a code in “Profile and data”. No paid sections.", "h_plan": "Study plan", "plan_note": "Tap a day to start. Each lesson takes 75–90 minutes and has six blocks: review, vocabulary, grammar, reading and listening, speaking, writing. You can stop: the lesson continues from the same block. A lesson counts after its control test: you need 80%. Then the homework opens.", "h_sched": "Schedule", "sch_days": "<b>Days of the week</b>", "sch_time": "<b>Time</b>", "sch_save": "Save", "sch_up": "Upcoming lessons", "sch_note": "The site doesn’t send reminders. Add the lessons to your phone’s calendar or alarm.", "h_places": "Situations", "places_p": "Ready-made phrases for talking to people: ask the way, buy something, check a detail, keep a conversation going. The phrases are polite, using “сіз”.", "h_talk": "Conversation", "talk_p": "With adults use “сіз” and the forms of address “аға”, “апа”, “ақсақал”. With friends “сен” is fine.", "seg_adult": "With adults", "seg_friend": "With friends", "h_slang": "Youth slang", "slang_p": "Examples from a Tengrinews article (28 February 2025). Informal speech: it isn’t used with adults or in formal settings.", "h_prac": "AI practice", "prac_p": "Works on claude.ai in Google Chrome. The rest of the site works without it.", "g_h": "Grammar check", "g_o1": "With adults (сіз)", "g_o2": "With friends (сен)", "g_btn": "Check", "g_out": "The correction and explanation will appear here.", "p_h": "Pronunciation check", "p_mic": "Speak", "p_stop": "Stop", "p_live": "Press “Speak” and allow the microphone.", "p_notice": "The score is approximate: recognition accuracy for Kazakh depends on the browser.", "h_res": "Resources", "r1": "Dictionary: meanings, synonyms and usage examples (in Kazakh).", "r2": "Spelling: how to write words correctly.", "r3": "Audio, video and texts for listening practice.", "r4": "Terms by field, for an advanced level.", "h_about": "About", "a1": "<b>Who made the site.</b> The site was made by a student who has no money for language courses but does have money for AI. Kazakh is not the author’s native language, so the texts may contain mistakes.", "a2": "<b>Not for commercial use.</b> The site is made only for entertainment and educational purposes. There are no ads, paid sections or sales here.", "a3": "A learning project for beginners. The site doesn’t replace a teacher and doesn’t issue certificates. The lesson and slang texts should be checked with native speakers. The AI check gives only a rough guide.", "a4": "Your data (progress, XP, streak, cards, schedule) is saved to your account and syncs between devices: just sign in with the same account. A spare code backup is in “Profile and data”.", "set_h": "Settings", "set_name": "<b>Name</b>", "set_done": "<b>Days completed</b> (if you studied before)", "set_save": "Save", "set_rp": "Reset progress", "set_rs": "Reset schedule", "footer": "Kazakh for Beginners · 30 days<br>© 2026 Languages for Beginners. All rights reserved. Not for commercial use: for entertainment and educational purposes only.", "g_ph": "For example: Сіз қайдансыз?", "name_ph": "For example: Aidar", "a_menu": "Open menu", "a_exit": "Leave the lesson", "a_mascot": "Pixel teapot", "a_streak": "Days in a row", "a_quick": "Quick links", "a_nav": "Main menu", "a_seg": "Who you are talking to", "a_greg": "Phrase style", "a_ptarget": "Phrase to pronounce", "h_acct": "Profile and data", "prac_roles": "Role-play dialogues with AI (a friend, a seller, a taxi driver) will be added separately. For now you can check phrases and pronunciation."};
+  const UI_EN = {"pts": "Points", "brand1": "Kazakh", "brand2": "for beginners", "streak": "Streak", "m_home": "Home", "m_plan": "Study plan", "m_sched": "Schedule", "m_places": "Situations: directions, shop, airport", "m_talk": "Conversation: сіз and сен", "m_slang": "Youth slang", "m_practice": "AI practice", "m_res": "Resources", "m_about": "About", "kicker": "course · 30 days · from zero", "t1": "KAZAKH", "t2": "for beginners", "start": "<span class=\"blink\">►</span> Start learning", "q_plan": "Plan", "q_places": "Dictionary", "q_talk": "Cards", "q_slang": "Practice", "n_h": "WHY THIS SITE?", "n_lead": "Kazakh is the <mark>state language</mark> of Kazakhstan. You want to understand it and answer, but starting from zero is hard.", "n_small": "Unfamiliar letters, new sounds, cases. The site takes you step by step: <mark>one lesson a day</mark>, and words come back for review until they stick. The course was made by a student who is learning the language herself and <mark>didn’t want to pay for courses</mark>.", "s_h": "HOW A LESSON WORKS", "f1": "Words", "f2": "Grammar", "f3": "Practice", "f4": "Test", "bubble": "A lesson takes 75–90 minutes: six blocks and a control test. You can stop and continue from the same block.", "info1": "<b>What’s inside:</b> 30 lessons of 75–90 minutes with texts, dialogues, grammar, control tests and homework, a dictionary with flashcards, practice and tests, situations (directions, shop, airport, university, theatre, café), polite and friendly speech, slang.", "info2": "<b>Progress:</b> saved in this browser and does not sync between devices. You can back it up with a code in “Profile and data”. No paid sections.", "h_plan": "Study plan", "plan_note": "Tap a day to start. Each lesson takes 75–90 minutes and has six blocks: review, vocabulary, grammar, reading and listening, speaking, writing. You can stop: the lesson continues from the same block. A lesson counts after its control test: you need 80%. Then the homework opens.", "h_sched": "Schedule", "sch_days": "<b>Days of the week</b>", "sch_time": "<b>Time</b>", "sch_save": "Save", "sch_up": "Upcoming lessons", "sch_note": "The site doesn’t send reminders. Add the lessons to your phone’s calendar or alarm.", "h_places": "Situations", "places_p": "Ready-made phrases for talking to people: ask the way, buy something, check a detail, keep a conversation going. The phrases are polite, using “сіз”.", "h_talk": "Conversation", "talk_p": "With adults use “сіз” and the forms of address “аға”, “апа”, “ақсақал”. With friends “сен” is fine.", "seg_adult": "With adults", "seg_friend": "With friends", "h_slang": "Youth slang", "slang_p": "Examples from a Tengrinews article (28 February 2025). Informal speech: it isn’t used with adults or in formal settings.", "h_prac": "AI practice", "prac_p": "Works on claude.ai in Google Chrome. The rest of the site works without it.", "g_h": "Grammar check", "g_o1": "With adults (сіз)", "g_o2": "With friends (сен)", "g_btn": "Check", "g_out": "The correction and explanation will appear here.", "p_h": "Pronunciation check", "p_mic": "Speak", "p_stop": "Stop", "p_live": "Press “Speak” and allow the microphone.", "p_notice": "The score is approximate: recognition accuracy for Kazakh depends on the browser.", "h_res": "Resources", "r1": "Dictionary: meanings, synonyms and usage examples (in Kazakh).", "r2": "Spelling: how to write words correctly.", "r3": "Audio, video and texts for listening practice.", "r4": "Terms by field, for an advanced level.", "h_about": "About", "a1": "<b>Who made the site.</b> The site was made by a student who has no money for language courses but does have money for AI. Kazakh is not the author’s native language, so the texts may contain mistakes.", "a2": "<b>Not for commercial use.</b> The site is made only for entertainment and educational purposes. There are no ads, paid sections or sales here.", "a3": "A learning project for beginners. The site doesn’t replace a teacher and doesn’t issue certificates. The lesson and slang texts should be checked with native speakers. The AI check gives only a rough guide.", "a4": "Your data (progress, XP, streak, cards, schedule) is saved to your account and syncs between devices: just sign in with the same account. A spare code backup is in “Profile and data”.", "set_h": "Settings", "set_name": "<b>Name</b>", "set_done": "<b>Days completed</b> (if you studied before)", "set_save": "Save", "set_rp": "Reset progress", "set_rs": "Reset schedule", "footer": "Kazakh for Beginners · 30 days<br>© 2026 Languages for Beginners. All rights reserved. Not for commercial use: for entertainment and educational purposes only.", "g_ph": "For example: Сіз қайдансыз?", "name_ph": "For example: Aidar", "a_menu": "Open menu", "a_exit": "Leave the lesson", "a_mascot": "Pixel teapot", "a_streak": "Days in a row", "a_quick": "Quick links", "a_nav": "Main menu", "a_seg": "Who you are talking to", "a_greg": "Phrase style", "a_ptarget": "Phrase to pronounce", "h_acct": "Profile and data", "prac_roles": "Role-play dialogues with AI (a friend, a seller, a taxi driver) will be added separately. For now you can check phrases and pronunciation."};
   function applyUI() {
     const en = LANG === "en";
     if (document.documentElement) document.documentElement.lang = LANG;
@@ -5973,7 +6034,7 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612060506"></script>
+<script src="../assets/platform.js?v=202612060512"></script>
 <script>window.LDC && window.LDC.arrive();</script>
 <script>if (window.LDCCheck) LDCCheck.card(document.getElementById("kzCheck"));</script>
 </body>
