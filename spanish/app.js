@@ -1605,6 +1605,18 @@
   if (window.LDCPlace && LDCPlace.setup) LDCPlace.setup("es_v1_place", { unit: "уровень", total: EN.courseTotal || TOTAL, lessonMin: EN.lessonMin || 35, totalLabel: EN.totalLabel,
     titles: EN.goalTitles || LESSONS.map(function (L) { return [L.id, L.en + " — " + L.ru, L.topic + " " + L.ru + " " + L.en]; }),
     ready: function (id) { return !!LESSONS[id - 1]; }, done: function () { return prog.done; }, goals: EN.goals, order: EN.goalOrder });
+  // Для «пути новичка» (assets/platform.js): знакомство с программой, пробный урок, первые очки
+  window.LDCCourse = {
+    id: K.prog.slice(0, 2), name: document.title.split(" — ")[0],
+    program: ["Курс с нуля: " + TOTAL + " уровней, они открываются по порядку." + (EN.c1lessons && EN.c1lessons.length ? " После них — продвинутый курс C1." : ""),
+      "Один уровень — около " + (EN.lessonMin || 35) + " минут: слова с произношением, правило с заданиями, диалог на слух, практика и тест.",
+      "Ошибки попадают в «Работу над ошибками», а после каждого уровня есть домашнее задание.",
+      "Если вы уже немного знаете язык, тест на уровень подскажет, с какого уровня начать."],
+    start: function () { location.hash = prog.done >= 1 ? "#map" : "#level-1"; },
+    place: function () { location.hash = "#test"; },
+    done: function () { return prog.done || 0; }, points: function () { return prog.xp || 0; },
+    calm: function () { var h = location.hash.slice(1) || "home"; return (!EN.dialects || !!settings.dialect) && ["home", "map", "c1"].indexOf(h) >= 0; }
+  };
   streakBoot();
   route();
   if (LDC.arrive) LDC.arrive();
