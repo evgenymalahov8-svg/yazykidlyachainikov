@@ -2409,7 +2409,7 @@ window.PLACE_KZ = {
     }
     return out;
   }
-  const TESTS = [["w1", 1, 7], ["w2", 8, 14], ["w3", 15, 21], ["w4", 22, 30], ["final", 1, 30], ["w5", 31, 40]];
+  const TESTS = [["w1", 1, 7], ["w2", 8, 14], ["w3", 15, 21], ["w4", 22, 30], ["final", 1, 30], ["w5", 31, 40], ["fin2", 31, 40]];
   function buildMistakes(miss, n) {
     const ws = uniqWords(1, TOTAL).filter((w) => miss[w.kk] > 0).sort((a, b) => miss[b.kk] - miss[a.kk]).slice(0, n);
     return buildQuiz(ws, Math.min(12, Math.max(ws.length, ws.length * 2)));
@@ -2504,7 +2504,15 @@ window.PLACE_KZ = {
   function buildWeekTest(id) {
     const t = TESTS.find((x) => x[0] === id), out = [];
     if (id === "final") {
-      shuffle(Array.from({ length: TOTAL }, (_, i) => i + 1)).slice(0, 20).forEach((d) => out.push(mkSent(LESSONS[d - 1].e, "ru")));
+      shuffle(Array.from({ length: MAIN }, (_, i) => i + 1)).slice(0, 20).forEach((d) => out.push(mkSent(LESSONS[d - 1].e, "ru")));
+    } else if (id.indexOf("fin") === 0) {
+      // итоговый тест продолжения: по каждому дню фраза, грамматика (через день — без вариантов) и слово
+      for (let d = t[1]; d <= t[2]; d++) {
+        out.push(mkSent(LESSONS[d - 1].e, "ru"));
+        const it = shuffle(gramPool(d).slice())[0];
+        if (it) out.push(gramTask(it, d % 2 ? "A" : "D", "test"));
+        out.push(exOf(shuffle(lessonWords(d))[0], "kk"));
+      }
     } else {
       for (let d = t[1]; d <= t[2]; d++) {
         out.push(mkSent(xsent(d, 0), "kk"));
@@ -5050,7 +5058,7 @@ window.PLACE_KZ = {
     box.appendChild(el("p", null, T("Контрольные тесты уроков сданы: ", "Lesson control tests passed: ") + lt + " / " + TOTAL));
     const t = el("div", "tiles");
     TESTS.forEach(([id, a, b]) => {
-      const name = id === "final" ? T("Итоговый тест · дни 1–30", "Final test · days 1–30") : a > MAIN ? T("Продолжение · дни ", "Continuation · days ") + a + "–" + b : T("Неделя ", "Week ") + id.slice(1) + T(" · дни ", " · days ") + a + "–" + b;
+      const name = id === "final" ? T("Итоговый тест · дни 1–30", "Final test · days 1–30") : id.indexOf("fin") === 0 ? T("Итоговый тест · дни ", "Final test · days ") + a + "–" + b : a > MAIN ? T("Продолжение · дни ", "Continuation · days ") + a + "–" + b : T("Неделя ", "Week ") + id.slice(1) + T(" · дни ", " · days ") + a + "–" + b;
       const best = prog.tests[id];
       if (prog.done < b && !CHECK()) t.appendChild(tileBtn(name, T("Откроется после дня ", "Opens after day ") + b, null, "locked"));
       else t.appendChild(tileBtn(name, best != null ? T("Лучший результат: ", "Best: ") + best + "%" : T("Открыт", "Open"), () => startWeekTest(id), best >= 80 ? "passed" : ""));

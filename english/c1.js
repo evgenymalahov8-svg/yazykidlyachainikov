@@ -2,7 +2,7 @@
    EN.c1 — план модулей: [название, уровень, что сможете, грамматика, [темы уроков]].
    EN.c1lessons — готовые уроки (формат как у уровней 1–50), номера 1001+.
    Тексты курса написаны для сайта; носитель их ещё не проверял. */
-window.EN.c1 = [["Точность: продвинутая грамматика", "C1", "Говорить и писать точно и выразительно: подчёркивать главное, говорить об условиях, догадках и слухах.", "инверсия, cleft sentences, условия с инверсией, нереальное прошлое, модальные в прошлом, безличный пассив, причастные обороты, будущее в прошедшем, эмфаза, hedging", ["Never have I…: инверсия", "What I need is…: расщеплённые предложения", "Had I known…: условия с инверсией", "I'd rather you didn't: нереальное прошлое", "She must have forgotten: модальные в прошлом", "He is said to…: безличный пассив", "Having said that…: причастные обороты", "I was about to…: будущее в прошедшем", "Such was the noise…: эмфаза", "Arguably…: смягчение и итог модуля"]], ["Академический английский", "C1", "Читать и писать академические тексты: эссе, аннотации, описание данных.", "номинализация, связность текста, reporting verbs, академические коллокации", ["Позиция автора и hedging в эссе", "Номинализация: от глагола к существительному", "Связность: this, such, the former / the latter", "Структура аргументированного эссе", "Перефраз и краткое изложение", "Описание графиков и тенденций", "Академические коллокации", "Ссылки на источники: argue, claim, acknowledge", "Формальный и нейтральный стиль", "Контрольная модуля"]], ["Профессиональное общение", "C1", "Вести переговоры, встречи и деловую переписку дипломатично.", "дипломатичные формулировки, смягчение несогласия, вежливые модальные", ["Дипломатичный язык", "Переговоры: уступки и условия", "Ведение встречи", "Убедительная презентация", "Официальные письма и жалобы", "Нетворкинг и small talk", "Обратная связь: мягко и честно", "Вопросы из зала", "Межкультурное общение", "Контрольная модуля"]], ["Живая речь", "C1", "Понимать носителей в сериалах и подкастах и звучать естественно.", "фразовые глаголы C1, идиомы, эллипсис и замещение, разговорные маркеры", ["Фразовые глаголы: идеи и проблемы", "Идиомы: работа и успех", "Коллокации для естественной речи", "Разговорные маркеры: mind you, as it happens", "Эллипсис и замещение: so, not, do so", "Расплывчатый язык: sort of, and stuff", "Юмор, ирония и сарказм", "Связная речь и акценты", "Разговорное и формальное", "Контрольная модуля"]], ["Критическое мышление и медиа", "C1", "Анализировать статьи, аргументы и манипуляции, спорить аргументированно.", "сложные предложения, модальность, риторические приёмы", ["Оценка аргумента", "Предвзятость и манипуляции", "Риторика и убеждение", "Гипотезы и предположения", "Рецензия и критика", "Дебаты: возражение и уступка", "Изложение сложного текста", "Эссе-мнение уровня C1", "Медиаграмотность", "Контрольная модуля"]], ["Экзамены C1: IELTS 7+ и CAE", "C1", "Подготовиться к IELTS 7.0–8.0 или Cambridge C1 Advanced.", "повторение грамматики C1, стратегии экзамена", ["Reading: стратегии", "Listening: ловушки", "Writing Task 1", "Writing Task 2", "Speaking Part 1–2", "Speaking Part 3", "Use of English (CAE)", "Пробный экзамен: часть 1", "Пробный экзамен: часть 2", "Итоговый экзамен C1"]]];
+window.EN.c1 = [["Точность: продвинутая грамматика", "C1", "Говорить и писать точно и выразительно: подчёркивать главное, говорить об условиях, догадках и слухах.", "инверсия, cleft sentences, условия с инверсией, нереальное прошлое, модальные в прошлом, безличный пассив, причастные обороты, будущее в прошедшем, эмфаза, hedging", ["Never have I…: инверсия", "What I need is…: расщеплённые предложения", "Had I known…: условия с инверсией", "I'd rather you didn't: нереальное прошлое", "She must have forgotten: модальные в прошлом", "He is said to…: безличный пассив", "Having said that…: причастные обороты", "I was about to…: будущее в прошедшем", "Such was the noise…: эмфаза", "Arguably…: смягчение и итог модуля"]], ["Академический английский", "C1", "Читать и писать академические тексты: эссе, аннотации, описание данных.", "номинализация, связность текста, reporting verbs, академические коллокации", ["Позиция автора и hedging в эссе", "Номинализация: от глагола к существительному", "Связность: this, such, the former / the latter", "Структура аргументированного эссе", "Перефраз и краткое изложение", "Описание графиков и тенденций", "Академические коллокации", "Ссылки на источники: argue, claim, acknowledge", "Формальный и нейтральный стиль", "Контрольная модуля"]], ["Профессиональное общение", "C1", "Вести переговоры, встречи и деловую переписку дипломатично.", "дипломатичные формулировки, условия в переговорах, косвенные вопросы, be/get used to, Present Perfect в резюме", ["Дипломатичный язык", "Переговоры: уступки и условия", "Ведение встречи", "Убедительная презентация", "Жалобы и ответы на них", "Нетворкинг и small talk", "Обратная связь: мягко и честно", "Вопросы из зала", "Межкультурное общение", "Собеседование: итог модуля"]], ["Живая речь", "C1", "Понимать носителей в сериалах и подкастах и звучать естественно.", "фразовые глаголы C1, идиомы, эллипсис и замещение, разговорные маркеры", ["Фразовые глаголы: идеи и проблемы", "Идиомы: работа и успех", "Коллокации для естественной речи", "Разговорные маркеры: mind you, as it happens", "Эллипсис и замещение: so, not, do so", "Расплывчатый язык: sort of, and stuff", "Юмор, ирония и сарказм", "Связная речь и акценты", "Разговорное и формальное", "Контрольная модуля"]], ["Критическое мышление и медиа", "C1", "Анализировать статьи, аргументы и манипуляции, спорить аргументированно.", "сложные предложения, модальность, риторические приёмы", ["Оценка аргумента", "Предвзятость и манипуляции", "Риторика и убеждение", "Гипотезы и предположения", "Рецензия и критика", "Дебаты: возражение и уступка", "Изложение сложного текста", "Эссе-мнение уровня C1", "Медиаграмотность", "Контрольная модуля"]], ["Экзамены C1: IELTS 7+ и CAE", "C1", "Подготовиться к IELTS 7.0–8.0 или Cambridge C1 Advanced.", "повторение грамматики C1, стратегии экзамена", ["Reading: стратегии", "Listening: ловушки", "Writing Task 1", "Writing Task 2", "Speaking Part 1–2", "Speaking Part 3", "Use of English (CAE)", "Пробный экзамен: часть 1", "Пробный экзамен: часть 2", "Итоговый экзамен C1"]]];
 window.EN.c1lessons = [
 {
 "id": 1001,
@@ -5763,5 +5763,2885 @@ window.EN.c1lessons = [
 ]
 ],
 "writeTask": "Напишите заключение к эссе или исследованию (5–6 предложений): итог, вывод, рекомендация с recommend that, ограничение и дальнейшие исследования."
+},
+{
+"id": 1021,
+"world": "c1",
+"en": "I'm afraid that might be difficult",
+"ru": "Дипломатичный язык",
+"topic": "Вежливый отказ и несогласие",
+"goal": "Отказывать и не соглашаться вежливо: I'm afraid…, slightly, not entirely, Wouldn't it be better…?",
+"task": "Вежливо отказаться от лишней работы и предложить компромисс",
+"can": [
+"Смягчаю отказ: I'm afraid, slightly, might, not entirely",
+"Предлагаю через отрицательный вопрос: Wouldn't it be better to…?",
+"Прошу вежливо в прошедшем: I was wondering if…"
+],
+"w": [
+[
+"diplomatic",
+"ˌdɪpləˈmætɪk",
+"",
+"дипломатичный",
+"Try to be more diplomatic with clients.",
+"Старайтесь быть дипломатичнее с клиентами."
+],
+[
+"tactful",
+"ˈtæktfl",
+"",
+"тактичный",
+"That was a tactful answer.",
+"Это был тактичный ответ."
+],
+[
+"blunt",
+"blʌnt",
+"",
+"резкий, прямолинейный",
+"Sorry to be blunt, but it won't work.",
+"Извините за прямоту, но это не сработает."
+],
+[
+"I'm afraid",
+"aɪm əˈfreɪd",
+"",
+"боюсь, к сожалению",
+"I'm afraid that won't be possible.",
+"Боюсь, это будет невозможно."
+],
+[
+"reservation",
+"ˌrezəˈveɪʃn",
+"ˌrezərˈveɪʃn",
+"сомнение, оговорка",
+"I have some reservations about the plan.",
+"У меня есть некоторые сомнения насчёт плана."
+],
+[
+"hesitant",
+"ˈhezɪtənt",
+"",
+"сомневающийся, нерешительный",
+"I'm a little hesitant to agree.",
+"Я немного сомневаюсь, соглашаться ли."
+],
+[
+"feasible",
+"ˈfiːzəbl",
+"",
+"осуществимый",
+"Is the deadline feasible?",
+"Этот срок реален?"
+],
+[
+"reconsider",
+"ˌriːkənˈsɪdə",
+"ˌriːkənˈsɪdər",
+"пересмотреть",
+"Could we perhaps reconsider?",
+"Может, нам стоит пересмотреть решение?"
+],
+[
+"inconvenient",
+"ˌɪnkənˈviːniənt",
+"",
+"неудобный",
+"Friday is a bit inconvenient for me.",
+"Пятница мне не очень удобна."
+],
+[
+"point taken",
+"ˌpɔɪnt ˈteɪkən",
+"",
+"справедливо, понял вас",
+"Point taken — I'll change it.",
+"Справедливо — исправлю."
+]
+],
+"p": {
+"t": "Вежливая интонация и звуки /ɪə/, /eə/",
+"ipa": "/ɪə/ /eə/",
+"html": "<p>Вежливость в английском — не только слова, но и <b>интонация</b>. Отказ с падающим тоном звучит резко; с <b>подъёмом-падением</b> (fall-rise) — мягко: <i>I'm a<b>FRAID</b> ↘↗ that might be difficult.</i></p><p><button class='btn sm teal' type='button' data-say=\"I'm afraid that might be slightly difficult.\">▶ I'm afraid that might be slightly difficult.</button></p><p>Дифтонги <b>/ɪə/</b> (here, fear) и <b>/eə/</b> (hair, fair) различают слова.</p>",
+"ukus": "в американском эти дифтонги звучат с r: here /hɪr/, fair /fer/.",
+"pairs": [
+[
+"here",
+"hair"
+],
+[
+"beer",
+"bear"
+],
+[
+"fear",
+"fair"
+]
+],
+"drill": [
+"I'm afraid",
+"diplomatic",
+"feasible",
+"Wouldn't it be better to wait?",
+"I was wondering if you could help me."
+]
+},
+"g": {
+"t": "Дипломатичный язык: как смягчать",
+"html": "<p>В деловом английском прямое «нет» или «это плохо» звучит грубо. Вместо этого фразы <b>смягчают</b>.</p><table><tr><th>Прямо</th><th>Дипломатично</th></tr><tr><td>That's impossible.</td><td><b>I'm afraid</b> that <b>might be</b> difficult.</td></tr><tr><td>It's expensive.</td><td>It's <b>slightly / a bit</b> more expensive than we expected.</td></tr><tr><td>I disagree.</td><td><b>I see your point, but</b>… / I'm <b>not entirely</b> convinced.</td></tr><tr><td>We should wait.</td><td><b>Wouldn't it be better</b> to wait?</td></tr><tr><td>Help me.</td><td><b>I was wondering if</b> you could help me.</td></tr><tr><td>We have a problem.</td><td>We <b>might</b> have a <b>slight</b> problem.</td></tr></table><div class='why'><b>Приёмы:</b> модальные (might, could, would), смягчители (slightly, a bit, rather), «не совсем» вместо отрицательного прилагательного (<i>not very convenient</i> вместо <i>inconvenient</i>), прошедшее время для вежливости (<i>I was wondering</i>), отрицательный вопрос как предложение (<i>Wouldn't it…?</i>).</div><p class='brk'>Не путайте: <i>I'm afraid</i> в этом смысле — «к сожалению», а не «я боюсь».</p>",
+"tasks": [
+[
+"c",
+"___, that won't be possible.",
+"I'm afraid|I'm scared|I fear of",
+0,
+"<b>I'm afraid</b> — вежливое «к сожалению»."
+],
+[
+"c",
+"That's ___ more expensive than we expected.",
+"slightly|slight|a slight",
+0,
+"Смягчитель перед more: <b>slightly</b>."
+],
+[
+"c",
+"I was ___ if you could help me.",
+"wondering|wonder|wondered",
+0,
+"Вежливая просьба: <b>I was wondering</b> if…"
+],
+[
+"c",
+"___ it be better to wait until Monday?",
+"Wouldn't|Won't|Doesn't",
+0,
+"Предложение отрицательным вопросом: <b>Wouldn't it be better</b>…?"
+],
+[
+"c",
+"I'm not ___ convinced by the plan.",
+"entirely|entire|enter",
+0,
+"<b>not entirely</b> — не совсем."
+],
+[
+"c",
+"Which is the most diplomatic?",
+"I'm not sure that idea would work.|Your idea is bad.|That's a stupid idea.",
+0,
+"Смягчение: <b>I'm not sure… would</b>."
+],
+[
+"c",
+"We ___ have a problem with the deadline.",
+"might|must|will",
+0,
+"Смягчаем модальным <b>might</b>."
+],
+[
+"c",
+"I see your ___, but I have some reservations.",
+"point|opinion of|mean",
+0,
+"<b>I see your point, but</b>…"
+],
+[
+"t",
+"Боюсь, мы не сможем встретиться в пятницу.",
+"I'm afraid we won't be able to meet on Friday.|I'm afraid we can't meet on Friday.|I'm afraid we will not be able to meet on Friday.|I'm afraid we won't be able to meet on Friday",
+"<b>I'm afraid</b> we won't be able to…"
+],
+[
+"t",
+"Я хотел спросить, не могли бы вы мне помочь.",
+"I was wondering if you could help me.|I was wondering whether you could help me.|I was wondering if you could help me out.",
+"<b>I was wondering if</b> you could…"
+],
+[
+"b",
+"Wouldn't it be better to ask the client first?",
+"Не лучше ли сначала спросить клиента?",
+"Предложение через <b>Wouldn't it be better</b>…?"
+]
+]
+},
+"d": {
+"t": "Сроки проекта",
+"l": [
+[
+"A",
+"The client wants the report by Friday.",
+"Клиент хочет получить отчёт к пятнице."
+],
+[
+"B",
+"I'm afraid that might be slightly difficult. We're still waiting for the data.",
+"Боюсь, это может быть сложновато. Мы всё ещё ждём данные."
+],
+[
+"A",
+"Wouldn't it be possible to work over the weekend?",
+"А нельзя поработать в выходные?"
+],
+[
+"B",
+"I see your point, but the team is already exhausted. Could we perhaps ask for an extension until Tuesday?",
+"Понимаю, но команда и так измотана. Может, попросим продлить срок до вторника?"
+],
+[
+"A",
+"To be honest, the client isn't very flexible.",
+"Честно говоря, клиент не очень гибкий."
+],
+[
+"B",
+"Then I was wondering if we could send a draft on Friday and the final version on Tuesday.",
+"Тогда, может, отправим черновик в пятницу, а итоговую версию во вторник?"
+]
+],
+"q": [
+[
+"Почему B сомневается в сроке?",
+"Ещё нет данных|Не хватает сотрудников|Клиент передумал",
+0,
+"We're still waiting for the data."
+],
+[
+"Что A предлагает сначала?",
+"Поработать в выходные|Отказаться от проекта|Нанять ещё людей",
+0,
+"Wouldn't it be possible to work over the weekend?"
+],
+[
+"Какой компромисс предлагает B?",
+"Черновик в пятницу, итоговая версия во вторник|Всё сдать в пятницу|Всё сдать в понедельник",
+0,
+"send a draft on Friday and the final version on Tuesday"
+]
+]
+},
+"s": [
+[
+"I'm not entirely convinced.",
+"Я не совсем убеждён.",
+"I'm not completely convinced."
+],
+[
+"That might be a little difficult.",
+"Это может быть немного сложно.",
+"That might be slightly difficult."
+],
+[
+"Could we perhaps reconsider?",
+"Может, нам стоит пересмотреть решение?",
+"Perhaps we could reconsider?"
+]
+],
+"speak": [
+[
+"Your boss asks you to work on Sunday. Refuse politely.",
+"Начальник просит выйти в воскресенье. Откажите вежливо.",
+"I'm afraid Sunday might be slightly difficult for me. Could I perhaps finish it on Monday morning?"
+],
+[
+"Disagree diplomatically with a colleague's idea.",
+"Дипломатично не согласитесь с идеей коллеги.",
+"I see your point, but I'm not entirely sure it would work. Wouldn't it be better to test it first?"
+]
+],
+"writeTask": "Напишите вежливый ответ коллеге (5–6 предложений), который просит сделать работу за выходные: откажите дипломатично и предложите компромисс."
+},
+{
+"id": 1022,
+"world": "c1",
+"en": "Could you meet us halfway?",
+"ru": "Переговоры: условия и уступки",
+"topic": "Переговоры",
+"goal": "Вести переговоры: If we were to…, provided that…, as long as…, meet halfway",
+"task": "Договориться о скидке с поставщиком на выгодных условиях",
+"can": [
+"Предлагаю гипотетически: If we were to order more, would you…?",
+"Ставлю условия: provided that, as long as, unless",
+"Отказываю дипломатично и ищу компромисс: meet halfway"
+],
+"w": [
+[
+"negotiate",
+"nɪˈɡəʊʃieɪt",
+"nɪˈɡoʊʃieɪt",
+"вести переговоры",
+"We need to negotiate a better price.",
+"Нам нужно договориться о лучшей цене."
+],
+[
+"concession",
+"kənˈseʃn",
+"",
+"уступка",
+"We're prepared to make a concession.",
+"Мы готовы пойти на уступку."
+],
+[
+"compromise",
+"ˈkɒmprəmaɪz",
+"ˈkɑːmprəmaɪz",
+"компромисс",
+"Let's find a compromise.",
+"Давайте найдём компромисс."
+],
+[
+"meet halfway",
+"ˌmiːt ˌhɑːfˈweɪ",
+"ˌmiːt ˌhæfˈweɪ",
+"пойти навстречу, уступить наполовину",
+"Could you meet us halfway?",
+"Можете пойти нам навстречу?"
+],
+[
+"deal",
+"diːl",
+"",
+"сделка",
+"It's a deal!",
+"Договорились!"
+],
+[
+"discount",
+"ˈdɪskaʊnt",
+"",
+"скидка",
+"Could you offer a discount?",
+"Можете дать скидку?"
+],
+[
+"terms",
+"tɜːmz",
+"tɝːmz",
+"условия (договора)",
+"We accept your terms.",
+"Мы принимаем ваши условия."
+],
+[
+"bottom line",
+"ˌbɒtəm ˈlaɪn",
+"ˌbɑːtəm ˈlaɪn",
+"минимальная цена; суть",
+"What's your bottom line?",
+"Какая ваша минимальная цена?"
+],
+[
+"counter-offer",
+"ˈkaʊntər ɒfə",
+"ˈkaʊntər ɑːfər",
+"встречное предложение",
+"We made a counter-offer.",
+"Мы сделали встречное предложение."
+],
+[
+"deadlock",
+"ˈdedlɒk",
+"ˈdedlɑːk",
+"тупик",
+"The talks reached a deadlock.",
+"Переговоры зашли в тупик."
+]
+],
+"p": {
+"t": "Звуки /s/ и /z/: price, prize",
+"ipa": "/s/ /z/",
+"html": "<p>В конце слова звонкий <b>/z/</b> и глухой <b>/s/</b> различают смысл: <i>price</i> (цена) ≠ <i>prize</i> (приз). Не оглушайте /z/: <i>terms</i> /tɜːmz/, <i>raise</i> /reɪz/.</p><p><button class='btn sm teal' type='button' data-say=\"The price is fair, but we'd like a better deal.\">▶ The price is fair, but we'd like a better deal.</button></p><p>В переговорах ключевые цифры произносят медленно и с ударением: <i>We could offer <b>EIGHT</b> per cent.</i></p>",
+"ukus": "halfway: UK /ˌhɑːfˈweɪ/, US /ˌhæfˈweɪ/; negotiate в британском иногда /nɪˈɡəʊsieɪt/ с /s/.",
+"pairs": [
+[
+"prize",
+"price"
+],
+[
+"eyes",
+"ice"
+],
+[
+"raise",
+"race"
+]
+],
+"drill": [
+"negotiate",
+"compromise",
+"concession",
+"If we were to order more, would you lower the price?",
+"We could agree, provided that delivery is free."
+]
+},
+"g": {
+"t": "Переговоры: гипотезы и условия",
+"html": "<p>В переговорах предложения делают <b>гипотетически</b>, чтобы ничего не обещать заранее, и сразу ставят <b>условия</b>.</p><table><tr><th>Задача</th><th>Конструкция</th><th>Пример</th></tr><tr><td>прощупать</td><td><b>If we were to</b> + глагол…, would you…?</td><td><i>If we were to order 1,000 units, would you give us a discount?</i></td></tr><tr><td>предположить</td><td><b>Supposing / What if</b>…?</td><td><i>Supposing we paid in advance?</i></td></tr><tr><td>условие</td><td><b>provided (that), as long as, on condition that</b></td><td><i>We can deliver free, provided that you sign today.</i></td></tr><tr><td>только если</td><td><b>unless</b> = if not</td><td><i>We won't accept unless you lower the price.</i></td></tr><tr><td>уступка</td><td>We could… / We're prepared to…</td><td><i>We're prepared to make a concession on price.</i></td></tr></table><div class='why'><b>If we were to</b> звучит осторожнее и формальнее, чем <i>If we order</i>: это «а если вдруг».</div><p class='brk'>Дипломатичный отказ: <i>I'm afraid that's not something we can agree to.</i> Последнее слово: <i>That's our final offer.</i> Компромисс: <i>Let's meet each other halfway.</i></p>",
+"tasks": [
+[
+"c",
+"If we ___ to order 1,000 units, would you give us a discount?",
+"were|are|will",
+0,
+"<b>If we were to</b> — осторожная гипотеза."
+],
+[
+"c",
+"We can offer free delivery ___ you sign today.",
+"provided that|unless|in case",
+0,
+"Условие → <b>provided that</b>."
+],
+[
+"c",
+"We won't accept ___ you lower the price.",
+"unless|provided|as long",
+0,
+"<b>unless</b> = if not."
+],
+[
+"c",
+"___ we agreed to your terms, when could you deliver?",
+"Supposing|Suppose that if|Supposed",
+0,
+"<b>Supposing</b> — предположим, что."
+],
+[
+"c",
+"That's our ___ offer — we can't go any lower.",
+"final|finally|finish",
+0,
+"<b>final offer</b> — последнее предложение."
+],
+[
+"c",
+"Let's meet each other ___.",
+"halfway|half|in half",
+0,
+"<b>meet halfway</b> — пойти навстречу."
+],
+[
+"c",
+"We're prepared to make a ___ on price.",
+"concession|concede|concessive",
+0,
+"Существительное <b>concession</b> — уступка."
+],
+[
+"c",
+"Which is the most diplomatic refusal?",
+"I'm afraid that's not something we can agree to.|No way.|That's ridiculous.",
+0,
+"<b>I'm afraid that's not something we can</b>…"
+],
+[
+"t",
+"Если бы мы заказали больше, вы бы снизили цену?",
+"If we were to order more, would you lower the price?|If we ordered more, would you lower the price?|If we were to order more, would you reduce the price?|If we ordered more, would you reduce the price?",
+"<b>If we were to order</b> more, would you…?"
+],
+[
+"t",
+"Мы можем согласиться при условии, что доставка бесплатная.",
+"We can agree provided that delivery is free.|We can agree as long as delivery is free.|We can agree provided delivery is free.|We could agree provided that delivery is free.|We can agree on condition that delivery is free.|We can agree providing that delivery is free.",
+"<b>provided that</b> / <b>as long as</b>."
+],
+[
+"b",
+"We could offer a discount as long as you pay in advance.",
+"Мы могли бы дать скидку, если вы заплатите заранее.",
+"<b>as long as</b> — при условии, что."
+]
+]
+},
+"d": {
+"t": "Переговоры с поставщиком",
+"l": [
+[
+"A",
+"Your price is a bit higher than we expected.",
+"Ваша цена немного выше, чем мы ожидали."
+],
+[
+"B",
+"I understand. What volume are we talking about?",
+"Понимаю. О каком объёме идёт речь?"
+],
+[
+"A",
+"If we were to order 2,000 units, could you offer a discount?",
+"Если бы мы заказали 2000 штук, вы могли бы дать скидку?"
+],
+[
+"B",
+"We could offer 8%, provided that you pay within 30 days.",
+"Мы могли бы дать 8% при условии оплаты в течение 30 дней."
+],
+[
+"A",
+"Could you meet us halfway at 10%?",
+"А если пойти нам навстречу — 10%?"
+],
+[
+"B",
+"Let's say 10% — as long as you sign a one-year contract.",
+"Хорошо, 10% — если вы подпишете контракт на год."
+]
+],
+"q": [
+[
+"Сколько единиц хочет заказать A?",
+"2000|200|20 000",
+0,
+"If we were to order 2,000 units"
+],
+[
+"Какое условие для скидки 8%?",
+"Оплата в течение 30 дней|Контракт на год|Самовывоз",
+0,
+"provided that you pay within 30 days"
+],
+[
+"На чём договорились?",
+"10% при контракте на год|8% без условий|Скидки не будет",
+0,
+"Let's say 10% — as long as you sign a one-year contract."
+]
+]
+},
+"s": [
+[
+"We're willing to compromise.",
+"Мы готовы к компромиссу.",
+"We are willing to compromise."
+],
+[
+"That's our final offer.",
+"Это наше последнее предложение.",
+"This is our final offer."
+],
+[
+"The talks reached a deadlock.",
+"Переговоры зашли в тупик.",
+"The negotiations reached a deadlock."
+]
+],
+"speak": [
+[
+"You're buying a used car. Ask for a better price using “If I were to…”.",
+"Вы покупаете подержанную машину. Попросите скидку с «If I were to…».",
+"If I were to pay in cash today, could you take 10% off?"
+],
+[
+"Make a counter-offer with a condition.",
+"Сделайте встречное предложение с условием.",
+"We could accept that price, provided that you include free installation."
+]
+],
+"writeTask": "Напишите письмо поставщику (5–6 предложений) со встречным предложением: условие (provided that), гипотеза (if we were to) и вежливый отказ от части условий."
+},
+{
+"id": 1023,
+"world": "c1",
+"en": "Let's move on",
+"ru": "Ведение встречи",
+"topic": "Деловая встреча",
+"goal": "Вести встречу: открыть, держать повестку, просить уточнить, подвести итог и распределить задачи",
+"task": "Провести короткую планёрку по повестке и раздать задачи",
+"can": [
+"Открываю встречу и веду по повестке: Shall we get started? Let's move on to…",
+"Возвращаю к теме вежливо: Can we come back to that later?",
+"Подвожу итог и распределяю задачи: Who's going to…? — I'll do it."
+],
+"w": [
+[
+"agenda",
+"əˈdʒendə",
+"",
+"повестка дня",
+"Let's stick to the agenda.",
+"Давайте придерживаться повестки."
+],
+[
+"chair",
+"tʃeə",
+"tʃer",
+"вести (собрание); председатель",
+"Who's chairing the meeting?",
+"Кто ведёт встречу?"
+],
+[
+"minutes",
+"ˈmɪnɪts",
+"",
+"протокол (встречи)",
+"Who's taking the minutes?",
+"Кто ведёт протокол?"
+],
+[
+"item",
+"ˈaɪtəm",
+"",
+"пункт (повестки)",
+"Let's move on to item two.",
+"Перейдём ко второму пункту."
+],
+[
+"elaborate",
+"ɪˈlæbəreɪt",
+"",
+"уточнить, подробнее рассказать",
+"Could you elaborate on that?",
+"Не могли бы вы рассказать подробнее?"
+],
+[
+"digress",
+"daɪˈɡres",
+"",
+"отклоняться от темы",
+"Sorry, I'm digressing.",
+"Простите, я отвлёкся от темы."
+],
+[
+"action point",
+"ˈækʃn pɔɪnt",
+"",
+"задача по итогам встречи",
+"Let's go through the action points.",
+"Пройдёмся по задачам."
+],
+[
+"consensus",
+"kənˈsensəs",
+"",
+"общее согласие",
+"We've reached a consensus.",
+"Мы пришли к общему мнению."
+],
+[
+"adjourn",
+"əˈdʒɜːn",
+"əˈdʒɝːn",
+"прервать, перенести (собрание)",
+"The meeting was adjourned.",
+"Встречу перенесли."
+],
+[
+"on track",
+"ɒn ˈtræk",
+"ɑːn ˈtræk",
+"по графику, по плану",
+"We're still on track.",
+"Мы всё ещё идём по графику."
+]
+],
+"p": {
+"t": "Звуки /uː/ и /ʊ/",
+"ipa": "/uː/ /ʊ/",
+"html": "<p>Долгий <b>/uː/</b> (pool, too) и короткий <b>/ʊ/</b> (pull, look) различают слова: <i>pool ≠ pull</i>.</p><p><button class='btn sm teal' type='button' data-say=\"Let's move on. Could you put it in the minutes?\">▶ Let's move on. Could you put it in the minutes?</button></p><p>Ведущий говорит чётко, с паузами между пунктами, и выделяет голосом номер пункта: <i>Let's move on to item <b>TWO</b>.</i></p>",
+"ukus": "chair: UK /tʃeə/, US /tʃer/; в американских офисах тоже говорят chair, но чаще run a meeting.",
+"pairs": [
+[
+"pool",
+"pull"
+],
+[
+"fool",
+"full"
+],
+[
+"Luke",
+"look"
+]
+],
+"drill": [
+"agenda",
+"elaborate",
+"consensus",
+"Shall we get started?",
+"Let's move on to the next item."
+]
+},
+"g": {
+"t": "Язык ведущего встречи",
+"html": "<p>Ведущий (the chair) управляет встречей готовыми фразами.</p><table><tr><th>Задача</th><th>Фразы</th></tr><tr><td>начать</td><td><i><b>Shall we</b> get started? / Let's begin with…</i></td></tr><tr><td>перейти дальше</td><td><i>Let's <b>move on to</b> item 2. / Moving on…</i></td></tr><tr><td>попросить подробнее</td><td><i>Could you <b>elaborate on</b> that?</i></td></tr><tr><td>вернуть к теме</td><td><i>Sorry, I think we're <b>digressing</b>. / Can we <b>come back to</b> that later?</i></td></tr><tr><td>время</td><td><i>I'm afraid we're <b>running out of</b> time.</i></td></tr><tr><td>итог</td><td><i>Let me <b>sum up</b> what we've agreed.</i></td></tr><tr><td>задачи</td><td><i>Who's <b>going to</b> send the minutes? — <b>I'll</b> do it.</i></td></tr></table><div class='why'><b>will и going to:</b> решение «прямо сейчас» — <i>I'll do it.</i>; уже запланированное — <i>I'm going to call the client tomorrow.</i></div><p class='brk'><b>Shall we…?</b> — вежливое предложение группе. <b>Let's…</b> — «давайте».</p>",
+"tasks": [
+[
+"c",
+"___ we get started?",
+"Shall|Will|Do",
+0,
+"Предложение группе → <b>Shall we</b>…?"
+],
+[
+"c",
+"Let's move ___ to the next item.",
+"on|forward to|ahead of",
+0,
+"<b>move on to</b>."
+],
+[
+"c",
+"Could you ___ on that point?",
+"elaborate|elaborately|elaboration",
+0,
+"<b>elaborate on</b> — рассказать подробнее."
+],
+[
+"c",
+"I'm afraid we're running ___ of time.",
+"out|off|down",
+0,
+"<b>run out of</b> time."
+],
+[
+"c",
+"Sorry, I think we're ___ from the topic.",
+"digressing|digress|digressed",
+0,
+"Сейчас отклоняемся → <b>digressing</b>."
+],
+[
+"c",
+"Let me ___ up what we've agreed.",
+"sum|summary|summarise",
+0,
+"<b>sum up</b> — подвести итог."
+],
+[
+"c",
+"Who ___ send the minutes? — I'll do it.",
+"is going to|goes to|will to",
+0,
+"Вопрос о плане: <b>Who is going to</b>…?"
+],
+[
+"c",
+"We seem to have reached a ___: everyone agrees.",
+"consensus|consent|census",
+0,
+"<b>consensus</b> — общее согласие."
+],
+[
+"t",
+"Давайте перейдём к следующему пункту.",
+"Let's move on to the next item.|Let's move on to the next point.|Shall we move on to the next item?|Shall we move on to the next point?",
+"<b>Let's move on to</b>…"
+],
+[
+"t",
+"Можем вернуться к этому позже?",
+"Can we come back to that later?|Could we come back to that later?|Can we come back to this later?|Could we come back to this later?|Can we return to that later?",
+"<b>come back to</b> that later."
+],
+[
+"b",
+"Let's stick to the agenda, please.",
+"Давайте придерживаться повестки, пожалуйста.",
+"<b>stick to the agenda</b>."
+]
+]
+},
+"d": {
+"t": "Планёрка",
+"l": [
+[
+"A",
+"Right, shall we get started? First item on the agenda: the new website.",
+"Итак, начнём? Первый пункт повестки — новый сайт."
+],
+[
+"B",
+"The design is ready, but we're two weeks behind schedule.",
+"Дизайн готов, но мы отстаём от графика на две недели."
+],
+[
+"A",
+"Could you elaborate on the delay?",
+"Расскажете подробнее о задержке?"
+],
+[
+"B",
+"The developers needed more time for testing. And, by the way, about the office party—",
+"Разработчикам нужно было больше времени на тестирование. И, кстати, насчёт корпоратива…"
+],
+[
+"A",
+"Sorry, can we come back to that later? Let's stay on track.",
+"Простите, давайте вернёмся к этому позже? Не будем отвлекаться."
+],
+[
+"B",
+"Of course. So, to sum up: the launch moves to the 20th, and I'll update the client.",
+"Конечно. Итак, подводя итог: запуск переносится на 20-е, и я сообщу клиенту."
+]
+],
+"q": [
+[
+"Какой первый пункт повестки?",
+"Новый сайт|Корпоратив|Бюджет",
+0,
+"First item on the agenda: the new website."
+],
+[
+"Почему задержка?",
+"Разработчикам нужно больше времени на тестирование|Нет дизайна|Клиент передумал",
+0,
+"The developers needed more time for testing."
+],
+[
+"Что сделал ведущий, когда B заговорил о корпоративе?",
+"Предложил вернуться к этому позже|Поддержал тему|Закрыл встречу",
+0,
+"can we come back to that later?"
+]
+]
+},
+"s": [
+[
+"The meeting was adjourned.",
+"Встречу перенесли.",
+"The meeting has been adjourned."
+],
+[
+"Who's taking the minutes?",
+"Кто ведёт протокол?",
+"Who is taking the minutes?"
+],
+[
+"We're still on track.",
+"Мы всё ещё идём по графику.",
+"We are still on track."
+]
+],
+"speak": [
+[
+"Open a meeting and introduce the first item.",
+"Откройте встречу и объявите первый пункт.",
+"Good morning, everyone. Shall we get started? The first item on the agenda is the budget."
+],
+[
+"A colleague goes off topic. Bring the meeting back politely.",
+"Коллега отвлёкся от темы. Вежливо верните встречу к повестке.",
+"Sorry to interrupt, but can we come back to that later? Let's stick to the agenda."
+]
+],
+"writeTask": "Напишите короткий протокол встречи (5–6 предложений): повестка, решения и action points (кто что сделает)."
+},
+{
+"id": 1024,
+"world": "c1",
+"en": "This brings me to…",
+"ru": "Убедительная презентация",
+"topic": "Презентация",
+"goal": "Выступать убедительно: план, переходы между частями, риторический вопрос, правило трёх",
+"task": "Подготовить начало и переходы презентации о продукте или идее",
+"can": [
+"Связываю части выступления переходами: Let me begin by…, This brings me to…, Turning now to…",
+"Цепляю аудиторию: риторический вопрос, Imagine…",
+"Использую правило трёх и сильную концовку"
+],
+"w": [
+[
+"signpost",
+"ˈsaɪnpəʊst",
+"ˈsaɪnpoʊst",
+"указатель; связка-переход",
+"Use signposts to guide the audience.",
+"Используйте связки, чтобы вести слушателей."
+],
+[
+"compelling",
+"kəmˈpelɪŋ",
+"",
+"убедительный, захватывающий",
+"That's a compelling argument.",
+"Это убедительный аргумент."
+],
+[
+"audience",
+"ˈɔːdiəns",
+"ˈɑːdiəns",
+"аудитория, слушатели",
+"Know your audience.",
+"Знайте свою аудиторию."
+],
+[
+"slide",
+"slaɪd",
+"",
+"слайд",
+"Let's look at the next slide.",
+"Посмотрим на следующий слайд."
+],
+[
+"outline",
+"ˈaʊtlaɪn",
+"",
+"план, краткий обзор",
+"Let me give you a brief outline.",
+"Позвольте дать краткий план."
+],
+[
+"overview",
+"ˈəʊvəvjuː",
+"ˈoʊvərvjuː",
+"обзор",
+"Let me begin with a short overview.",
+"Начну с короткого обзора."
+],
+[
+"rhetorical question",
+"rɪˌtɒrɪkl ˈkwestʃən",
+"rɪˌtɔːrɪkl ˈkwestʃən",
+"риторический вопрос",
+"Start with a rhetorical question.",
+"Начните с риторического вопроса."
+],
+[
+"persuade",
+"pəˈsweɪd",
+"pərˈsweɪd",
+"убеждать",
+"I want to persuade you to try it.",
+"Хочу убедить вас попробовать."
+],
+[
+"vivid",
+"ˈvɪvɪd",
+"",
+"яркий",
+"Use vivid examples.",
+"Используйте яркие примеры."
+],
+[
+"takeaway",
+"ˈteɪkəweɪ",
+"",
+"главный вывод (для слушателя)",
+"The key takeaway is simple.",
+"Главный вывод прост."
+]
+],
+"p": {
+"t": "Паузы и звуки /v/, /b/",
+"ipa": "/v/ /b/",
+"html": "<p>Хороший оратор говорит <b>смысловыми группами</b> и делает паузу после важной мысли: <i>Imagine never waiting in a queue again. | Our app does exactly that. |</i></p><p><button class='btn sm teal' type='button' data-say=\"Imagine never waiting in a queue again. Our app does exactly that.\">▶ Imagine never waiting in a queue again. Our app does exactly that.</button></p><p><b>/v/</b> (vivid, very) — зубы касаются губы; <b>/b/</b> (boat, berry) — губы смыкаются. Не путайте: <i>vote ≠ boat</i>.</p>",
+"ukus": "audience: UK /ˈɔːdiəns/, US /ˈɑːdiəns/; overview US с r: /ˈoʊvərvjuː/.",
+"pairs": [
+[
+"vote",
+"boat"
+],
+[
+"very",
+"berry"
+],
+[
+"van",
+"ban"
+]
+],
+"drill": [
+"compelling",
+"audience",
+"persuade",
+"This brings me to my second point.",
+"As you can see, the results speak for themselves."
+]
+},
+"g": {
+"t": "Переходы и риторические приёмы",
+"html": "<p>Слушатель не видит структуру выступления, поэтому её нужно <b>проговаривать</b> переходами (signposting).</p><table><tr><th>Часть</th><th>Фразы</th></tr><tr><td>начало</td><td><i>Let me <b>begin by</b> -ing… / I'd like to <b>start with</b>… / Let me give you a brief <b>outline</b>.</i></td></tr><tr><td>переход</td><td><i><b>This brings me to</b>… / <b>Turning now to</b>… / Moving on to…</i></td></tr><tr><td>слайд</td><td><i><b>As you can see</b> from this chart, …</i></td></tr><tr><td>упростить</td><td><i>To put it simply, …</i></td></tr><tr><td>конец</td><td><i>Let me <b>finish by</b> -ing… / The key <b>takeaway</b> is…</i></td></tr></table><div class='why'><b>Приёмы убеждения:</b> риторический вопрос (<i>Who doesn't want to save money?</i>), <b>Imagine…</b>, <b>правило трёх</b> (<i>fast, simple and free</i>), контраст (<i>not just cheap, but reliable</i>).</div><p class='brk'>После <i>begin / start / finish</i> — <b>by + -ing</b> (действие) или <b>with + существительное</b>: <i>begin by introducing / begin with an overview</i>.</p>",
+"tasks": [
+[
+"c",
+"Let me begin ___ introducing myself.",
+"by|with|to",
+0,
+"begin <b>by</b> + -ing."
+],
+[
+"c",
+"This ___ me to my second point.",
+"brings|takes|leads to",
+0,
+"<b>This brings me to</b>…"
+],
+[
+"c",
+"___ now to the costs, …",
+"Turning|Turn|Turned",
+0,
+"<b>Turning now to</b>…"
+],
+[
+"c",
+"As you can ___ from this chart, sales have doubled.",
+"see|look|watch",
+0,
+"<b>As you can see</b>…"
+],
+[
+"c",
+"Which is a rhetorical question?",
+"Who doesn't want to save money?|What time is it?|Did you get my email?",
+0,
+"Риторический вопрос не ждёт ответа."
+],
+[
+"c",
+"Which ending follows the rule of three?",
+"fast, cheap and reliable|fast and cheap|fast",
+0,
+"Правило трёх: <b>три</b> элемента звучат завершённо."
+],
+[
+"c",
+"___ you could cut your bills in half.",
+"Imagine|Imagining|To imagine",
+0,
+"<b>Imagine</b> + фраза — рисуем картинку."
+],
+[
+"c",
+"Let me finish ___ thanking you all.",
+"by|with|for",
+0,
+"finish <b>by</b> + -ing."
+],
+[
+"t",
+"Позвольте начать с короткого обзора.",
+"Let me begin with a short overview.|Let me start with a brief overview.|Let me begin with a brief overview.|Let me start with a short overview.",
+"begin <b>with</b> + существительное."
+],
+[
+"t",
+"Это подводит меня к главному вопросу.",
+"This brings me to the main question.|This brings me to the key question.|This leads me to the main question.|This brings me to the main issue.",
+"<b>This brings me to</b>…"
+],
+[
+"b",
+"As you can see, the results speak for themselves.",
+"Как видите, результаты говорят сами за себя.",
+"<b>As you can see</b>, …"
+]
+]
+},
+"d": {
+"t": "Репетиция презентации",
+"l": [
+[
+"A",
+"Can I practise my pitch on you?",
+"Можно я отрепетирую на тебе выступление?"
+],
+[
+"B",
+"Sure. Go ahead.",
+"Конечно, давай."
+],
+[
+"A",
+"Imagine never waiting in a queue again. Our app does exactly that — it's fast, simple and free.",
+"Представьте, что вы больше никогда не стоите в очередях. Наше приложение делает именно это — быстро, просто и бесплатно."
+],
+[
+"B",
+"Great opening! What comes next?",
+"Отличное начало! А дальше?"
+],
+[
+"A",
+"This brings me to the problem: people waste two hours a week in queues.",
+"Это подводит меня к проблеме: люди теряют в очередях два часа в неделю."
+],
+[
+"B",
+"Compelling. Just slow down a bit and pause after each key point.",
+"Убедительно. Только говори чуть медленнее и делай паузу после каждой главной мысли."
+]
+],
+"q": [
+[
+"С чего A начинает выступление?",
+"Просит представить жизнь без очередей|Представляется|Показывает график",
+0,
+"Imagine never waiting in a queue again."
+],
+[
+"Сколько времени, по словам A, люди теряют в очередях?",
+"Два часа в неделю|Два часа в день|Десять минут в день",
+0,
+"people waste two hours a week in queues"
+],
+[
+"Что советует B?",
+"Говорить медленнее и делать паузы|Добавить слайдов|Сократить вступление",
+0,
+"slow down a bit and pause after each key point"
+]
+]
+},
+"s": [
+[
+"Let me give you a brief outline.",
+"Позвольте дать вам краткий план.",
+"Let me give you a short outline."
+],
+[
+"What does this mean for you?",
+"Что это значит для вас?",
+"What does it mean for you?"
+],
+[
+"The key takeaway is simple.",
+"Главный вывод прост.",
+"The main takeaway is simple."
+]
+],
+"speak": [
+[
+"Open a presentation about your city with a rhetorical question.",
+"Начните презентацию о своём городе риторическим вопросом.",
+"Have you ever wondered why so many tourists fall in love with Almaty?"
+],
+[
+"Move from your first point to your second using a signpost.",
+"Перейдите от первой части ко второй с помощью связки.",
+"That covers the history. This brings me to my second point: the food."
+]
+],
+"writeTask": "Напишите вступление и переходы презентации о продукте или идее (5–6 предложений): риторический вопрос, план, два перехода и главный вывод."
+},
+{
+"id": 1025,
+"world": "c1",
+"en": "I am writing to complain",
+"ru": "Жалобы и ответы на них",
+"topic": "Деловая переписка",
+"goal": "Жаловаться и отвечать на жалобы официально: I would appreciate it if…, We apologise for…",
+"task": "Написать жалобу на неисправный товар и вежливо ответить на жалобу клиента",
+"can": [
+"Строю жалобу: что случилось, почему неприемлемо, чего хочу",
+"Прошу вежливо и твёрдо: I would appreciate it if you could…",
+"Отвечаю на жалобу: We apologise for any inconvenience caused, пассив без поиска виноватых"
+],
+"w": [
+[
+"complaint",
+"kəmˈpleɪnt",
+"",
+"жалоба",
+"I'd like to make a complaint.",
+"Я хотел бы подать жалобу."
+],
+[
+"refund",
+"ˈriːfʌnd",
+"",
+"возврат денег",
+"I would like a full refund.",
+"Я хотел бы получить полный возврат денег."
+],
+[
+"faulty",
+"ˈfɔːlti",
+"ˈfɑːlti",
+"неисправный, бракованный",
+"The laptop arrived faulty.",
+"Ноутбук пришёл неисправным."
+],
+[
+"compensation",
+"ˌkɒmpenˈseɪʃn",
+"ˌkɑːmpenˈseɪʃn",
+"компенсация",
+"We are offering compensation.",
+"Мы предлагаем компенсацию."
+],
+[
+"inconvenience",
+"ˌɪnkənˈviːniəns",
+"",
+"неудобство",
+"We apologise for any inconvenience caused.",
+"Приносим извинения за доставленные неудобства."
+],
+[
+"resolve",
+"rɪˈzɒlv",
+"rɪˈzɑːlv",
+"решить, урегулировать",
+"We will resolve the issue promptly.",
+"Мы быстро решим вопрос."
+],
+[
+"unacceptable",
+"ˌʌnəkˈseptəbl",
+"",
+"неприемлемый",
+"This delay is unacceptable.",
+"Эта задержка неприемлема."
+],
+[
+"attach",
+"əˈtætʃ",
+"",
+"прикладывать (к письму)",
+"Please find the receipt attached.",
+"Чек прилагаю."
+],
+[
+"apologise",
+"əˈpɒlədʒaɪz",
+"əˈpɑːlədʒaɪz",
+"извиняться",
+"We apologise for the delay.",
+"Приносим извинения за задержку."
+],
+[
+"prompt",
+"prɒmpt",
+"prɑːmpt",
+"быстрый, незамедлительный",
+"I look forward to your prompt reply.",
+"Жду вашего скорого ответа."
+]
+],
+"p": {
+"t": "Звуки /ɔː/ и /ɜː/: faulty, work",
+"ipa": "/ɔː/ /ɜː/",
+"html": "<p><b>/ɔː/</b> в <i>faulty, walk, born</i> — губы округлены. <b>/ɜː/</b> в <i>work, burn, word</i> — губы нейтральны. Различают слова: <i>walk ≠ work</i>.</p><p><button class='btn sm teal' type='button' data-say=\"The laptop doesn't work. It arrived faulty.\">▶ The laptop doesn't work. It arrived faulty.</button></p><p>Жалобу по телефону говорят твёрдо, но спокойно: ровный тон, ударение на фактах — <i>It arrived <b>FAULTY</b>. This is the <b>SECOND</b> time.</i></p>",
+"ukus": "apologise в американском — apologize; faulty US /ˈfɑːlti/.",
+"pairs": [
+[
+"walk",
+"work"
+],
+[
+"born",
+"burn"
+],
+[
+"ward",
+"word"
+]
+],
+"drill": [
+"complaint",
+"inconvenience",
+"unacceptable",
+"I would appreciate it if you could resolve this promptly.",
+"We apologise for any inconvenience caused."
+]
+},
+"g": {
+"t": "Жалоба и ответ на неё",
+"html": "<p><b>Жалоба</b> строится по схеме: что случилось → почему это неприемлемо → чего вы хотите → вежливое завершение.</p><table><tr><th>Часть</th><th>Фразы</th></tr><tr><td>начало</td><td><i>I am writing to complain <b>about</b>… / I am calling about my order.</i></td></tr><tr><td>факты</td><td><i>The item <b>was delivered</b> late / arrived damaged / was faulty.</i></td></tr><tr><td>требование</td><td><i>I would like a full refund. / <b>I would appreciate it if</b> you could replace it.</i></td></tr><tr><td>конец</td><td><i>Please find the receipt <b>attached</b>. / I look forward <b>to hearing</b> from you.</i></td></tr></table><table><tr><th>Ответ на жалобу</th><th>Фразы</th></tr><tr><td>извинение</td><td><i>We apologise <b>for</b> any inconvenience caused. / Please accept our apologies.</i></td></tr><tr><td>решение</td><td><i>We will resolve this promptly. / We are offering a replacement or a full refund.</i></td></tr></table><div class='why'><b>Пассив</b> помогает говорить о проблеме без обвинений: <i>Mistakes <b>were made</b>. The parcel <b>was sent</b> to the wrong address.</i></div><p class='brk'><i>I would appreciate <b>it</b> if…</i> — it обязательно. <i>I look forward to <b>hearing</b></i> — после to здесь -ing, потому что to — предлог.</p>",
+"tasks": [
+[
+"c",
+"I am writing to complain ___ the service.",
+"about|for|of",
+0,
+"complain <b>about</b>."
+],
+[
+"c",
+"I would appreciate ___ if you could reply soon.",
+"it|that|this",
+0,
+"I would appreciate <b>it</b> if…"
+],
+[
+"c",
+"I look forward to ___ from you.",
+"hearing|hear|be heard",
+0,
+"look forward to + <b>-ing</b>."
+],
+[
+"c",
+"The parcel ___ to the wrong address.",
+"was delivered|delivered|has deliver",
+0,
+"Пассив без обвинений: <b>was delivered</b>."
+],
+[
+"c",
+"We apologise ___ any inconvenience caused.",
+"for|about|of",
+0,
+"apologise <b>for</b>."
+],
+[
+"c",
+"Please find the receipt ___.",
+"attached|attaching|attach",
+0,
+"Please find … <b>attached</b>."
+],
+[
+"c",
+"The product was ___ — it stopped working after a day.",
+"faulty|fault|faultless",
+0,
+"<b>faulty</b> — неисправный."
+],
+[
+"c",
+"Which is the best closing for a formal complaint?",
+"I look forward to your prompt reply.|Answer me fast!|See ya.",
+0,
+"<b>I look forward to your prompt reply.</b>"
+],
+[
+"t",
+"Я хотел бы получить полный возврат денег.",
+"I would like a full refund.|I would like to receive a full refund.|I would like to get a full refund.|I'd like a full refund.",
+"<b>I would like a full refund.</b>"
+],
+[
+"t",
+"Приносим извинения за доставленные неудобства.",
+"We apologise for the inconvenience.|We apologise for any inconvenience caused.|We apologize for the inconvenience.|We apologise for the inconvenience caused.|Please accept our apologies for the inconvenience.|We apologize for any inconvenience caused.",
+"<b>We apologise for</b> the inconvenience."
+],
+[
+"b",
+"I would appreciate it if you could resolve this promptly.",
+"Буду признателен, если вы быстро решите этот вопрос.",
+"<b>I would appreciate it if</b> you could…"
+]
+]
+},
+"d": {
+"t": "Жалоба по телефону",
+"l": [
+[
+"A",
+"Customer service, how can I help?",
+"Служба поддержки, чем могу помочь?"
+],
+[
+"B",
+"I'm calling to complain about my order. The laptop arrived faulty.",
+"Звоню пожаловаться на заказ. Ноутбук пришёл неисправным."
+],
+[
+"A",
+"I'm very sorry to hear that. Could you give me the order number?",
+"Очень жаль это слышать. Назовите, пожалуйста, номер заказа."
+],
+[
+"B",
+"It's 4572. This is the second time it's happened, which is unacceptable.",
+"4572. Это уже второй раз, и это неприемлемо."
+],
+[
+"A",
+"I completely understand. We can offer a replacement or a full refund.",
+"Полностью понимаю. Мы можем предложить замену или полный возврат денег."
+],
+[
+"B",
+"I'd prefer a refund, please. And I'd appreciate it if this were resolved promptly.",
+"Я бы предпочёл возврат. И буду признателен, если это решат быстро."
+]
+],
+"q": [
+[
+"Что не так с заказом?",
+"Ноутбук пришёл неисправным|Ноутбук не пришёл|Пришёл не тот цвет",
+0,
+"The laptop arrived faulty."
+],
+[
+"Какой номер заказа?",
+"4572|4752|7542",
+0,
+"It's 4572."
+],
+[
+"Что выбирает B?",
+"Возврат денег|Замену|Скидку на следующий заказ",
+0,
+"I'd prefer a refund, please."
+]
+]
+},
+"s": [
+[
+"Please accept our apologies.",
+"Пожалуйста, примите наши извинения.",
+"Please accept our apology."
+],
+[
+"The item was damaged in transit.",
+"Товар повредили при доставке.",
+"The item was damaged during delivery."
+],
+[
+"I look forward to your prompt reply.",
+"Жду вашего скорого ответа.",
+"I look forward to hearing from you soon."
+]
+],
+"speak": [
+[
+"Complain on the phone about a late delivery.",
+"Пожалуйтесь по телефону на задержку доставки.",
+"I'm calling to complain about my order. It was due to arrive last week, and it still hasn't been delivered."
+],
+[
+"Reply to an angry customer as a manager.",
+"Ответьте недовольному клиенту как менеджер.",
+"I'm very sorry for the inconvenience. We will resolve this as quickly as possible and offer you a 20% discount."
+]
+],
+"writeTask": "Напишите официальную жалобу (6–8 предложений) на некачественный товар или услугу: что случилось, почему это неприемлемо, чего вы хотите, I would appreciate it if…, I look forward to…"
+},
+{
+"id": 1026,
+"world": "c1",
+"en": "What line of work are you in?",
+"ru": "Нетворкинг и светская беседа",
+"topic": "Знакомства по работе",
+"goal": "Знакомиться и поддерживать беседу: косвенные вопросы, разделительные вопросы, уточняющие вопросы",
+"task": "Познакомиться на конференции и договориться оставаться на связи",
+"can": [
+"Задаю косвенные вопросы с прямым порядком слов: Could you tell me what you do?",
+"Начинаю разговор разделительным вопросом: Great talk, wasn't it?",
+"Поддерживаю беседу уточняющими вопросами и вежливо её завершаю"
+],
+"w": [
+[
+"networking",
+"ˈnetwɜːkɪŋ",
+"ˈnetwɝːkɪŋ",
+"налаживание деловых связей",
+"Networking helps you find jobs.",
+"Деловые связи помогают найти работу."
+],
+[
+"small talk",
+"ˈsmɔːl tɔːk",
+"ˈsmɔːl tɑːk",
+"светская беседа",
+"I'm not very good at small talk.",
+"Я не очень умею вести светские беседы."
+],
+[
+"line of work",
+"ˌlaɪn əv ˈwɜːk",
+"ˌlaɪn əv ˈwɝːk",
+"сфера деятельности",
+"What line of work are you in?",
+"Чем вы занимаетесь?"
+],
+[
+"colleague",
+"ˈkɒliːɡ",
+"ˈkɑːliːɡ",
+"коллега",
+"This is my colleague, Aliya.",
+"Это моя коллега Алия."
+],
+[
+"get into",
+"ˌɡet ˈɪntuː",
+"",
+"начать заниматься (профессией)",
+"How did you get into marketing?",
+"Как вы пришли в маркетинг?"
+],
+[
+"keep in touch",
+"ˌkiːp ɪn ˈtʌtʃ",
+"",
+"оставаться на связи",
+"Let's keep in touch.",
+"Давайте оставаться на связи."
+],
+[
+"business card",
+"ˈbɪznəs kɑːd",
+"ˈbɪznəs kɑːrd",
+"визитка",
+"Here's my business card.",
+"Вот моя визитка."
+],
+[
+"follow up",
+"ˌfɒləʊ ˈʌp",
+"ˌfɑːloʊ ˈʌp",
+"написать / связаться после",
+"I'll follow up with an email.",
+"Я напишу вам письмо."
+],
+[
+"mutual",
+"ˈmjuːtʃuəl",
+"",
+"общий, взаимный",
+"We have a mutual friend.",
+"У нас есть общий друг."
+],
+[
+"icebreaker",
+"ˈaɪsbreɪkə",
+"ˈaɪsbreɪkər",
+"фраза для начала разговора",
+"The weather is a classic icebreaker.",
+"Погода — классический способ начать разговор."
+]
+],
+"p": {
+"t": "Интонация разделительных вопросов, звуки /tʃ/ и /ʃ/",
+"ipa": "↘ ↗",
+"html": "<p>В разделительном вопросе интонация меняет смысл. <b>Падение</b> — «ведь правда?», ждём согласия: <i>Great talk, ↘ wasn't it?</i> <b>Подъём</b> — настоящий вопрос: <i>You've met before, ↗ haven't you?</i></p><p><button class='btn sm teal' type='button' data-say=\"Great conference, isn't it? You've been here before, haven't you?\">▶ Great conference, isn't it? You've been here before, haven't you?</button></p><p><b>/tʃ/</b> (cheap, touch) и <b>/ʃ/</b> (sheep, wash) различают слова.</p>",
+"ukus": "colleague: UK /ˈkɒliːɡ/, US /ˈkɑːliːɡ/; business card US /ˈbɪznəs kɑːrd/.",
+"pairs": [
+[
+"chip",
+"ship"
+],
+[
+"cheap",
+"sheep"
+],
+[
+"watch",
+"wash"
+]
+],
+"drill": [
+"networking",
+"colleague",
+"keep in touch",
+"Great conference, isn't it?",
+"Could you tell me what you do?"
+]
+},
+"g": {
+"t": "Косвенные и разделительные вопросы",
+"html": "<p>В светской и деловой беседе вопросы задают мягко.</p><table><tr><th>Тип</th><th>Как строится</th><th>Пример</th></tr><tr><td><b>Косвенный вопрос</b></td><td>Could you tell me / Do you know + <b>вопросительное слово + подлежащее + глагол</b></td><td><i>Could you tell me what <b>you do</b>?</i> (не <i>what do you do</i>)</td></tr><tr><td></td><td>да/нет → <b>if / whether</b></td><td><i>Do you know if the talk has started?</i></td></tr><tr><td><b>Разделительный вопрос</b></td><td>утверждение + <b>вспомогательный глагол наоборот</b></td><td><i>Great venue, <b>isn't it</b>? You've been here before, <b>haven't you</b>?</i></td></tr><tr><td><b>Уточняющий</b></td><td>реакция + вопрос</td><td><i>That sounds interesting — how long have you been doing that?</i></td></tr></table><div class='why'><b>Главная ошибка:</b> в косвенном вопросе нет обратного порядка и нет do: <i>Do you know where the coffee <b>is</b>?</i>, а не <i>where is the coffee</i>.</div><p class='brk'>Завершить разговор: <i>It's been a pleasure talking to you. Here's my card — let's keep in touch. I'll follow up with an email.</i></p>",
+"tasks": [
+[
+"c",
+"Could you tell me what ___?",
+"you do|do you do|you are do",
+0,
+"Косвенный вопрос → прямой порядок: <b>what you do</b>."
+],
+[
+"c",
+"Do you know where the coffee ___?",
+"is|is it|it is",
+0,
+"Косвенный вопрос: where the coffee <b>is</b>."
+],
+[
+"c",
+"Great conference, ___ it?",
+"isn't|is|doesn't",
+0,
+"Утверждение с is → хвостик <b>isn't it</b>."
+],
+[
+"c",
+"You've been here before, ___ you?",
+"haven't|have|didn't",
+0,
+"have been → <b>haven't you</b>."
+],
+[
+"c",
+"So how did you ___ into marketing?",
+"get|go|make",
+0,
+"<b>get into</b> — прийти в профессию."
+],
+[
+"c",
+"Let's keep in ___.",
+"touch|contact on|connection",
+0,
+"<b>keep in touch</b>."
+],
+[
+"c",
+"I'll follow ___ with an email next week.",
+"up|on|after",
+0,
+"<b>follow up</b> — связаться после."
+],
+[
+"c",
+"Which reply keeps small talk going?",
+"That sounds interesting — how long have you been doing that?|OK.|I see. Bye.",
+0,
+"Реакция + <b>уточняющий вопрос</b>."
+],
+[
+"t",
+"Не подскажете, где проходит презентация?",
+"Could you tell me where the presentation is?|Do you know where the presentation is?|Could you tell me where the presentation is taking place?|Do you know where the presentation is taking place?",
+"Косвенный вопрос: where the presentation <b>is</b>."
+],
+[
+"t",
+"Давайте оставаться на связи.",
+"Let's keep in touch.|Let's stay in touch.",
+"<b>Let's keep in touch.</b>"
+],
+[
+"b",
+"We have a mutual friend, don't we?",
+"У нас есть общий друг, не так ли?",
+"have → хвостик <b>don't we</b>."
+]
+]
+},
+"d": {
+"t": "На конференции",
+"l": [
+[
+"A",
+"Great conference, isn't it?",
+"Отличная конференция, правда?"
+],
+[
+"B",
+"Yes, the talks have been really interesting. I'm Dana, by the way.",
+"Да, доклады очень интересные. Кстати, я Дана."
+],
+[
+"A",
+"Nice to meet you, Dana. I'm Tom. What line of work are you in?",
+"Приятно познакомиться, Дана. Я Том. Чем вы занимаетесь?"
+],
+[
+"B",
+"I'm a data analyst at a bank. How about you?",
+"Я аналитик данных в банке. А вы?"
+],
+[
+"A",
+"I run a small design studio. So how did you get into data analysis?",
+"У меня небольшая дизайн-студия. А как вы пришли в анализ данных?"
+],
+[
+"B",
+"By accident, actually — I studied maths. Here's my card; let's keep in touch.",
+"Вообще-то случайно — я изучала математику. Вот моя визитка, давайте оставаться на связи."
+]
+],
+"q": [
+[
+"Кем работает Дана?",
+"Аналитиком данных в банке|Дизайнером|Преподавателем математики",
+0,
+"I'm a data analyst at a bank."
+],
+[
+"Чем занимается Том?",
+"Руководит небольшой дизайн-студией|Работает в банке|Организует конференции",
+0,
+"I run a small design studio."
+],
+[
+"Как Дана пришла в профессию?",
+"Случайно, после математики|Через онлайн-курсы|По совету друга",
+0,
+"By accident, actually — I studied maths."
+]
+]
+},
+"s": [
+[
+"It's been a pleasure talking to you.",
+"Было приятно с вами поговорить.",
+"It was a pleasure talking to you."
+],
+[
+"Do you know what time it starts?",
+"Вы не знаете, во сколько начало?",
+"Do you know when it starts?"
+],
+[
+"Here's my business card.",
+"Вот моя визитка.",
+"This is my business card."
+]
+],
+"speak": [
+[
+"Start a conversation with a stranger at a conference.",
+"Начните разговор с незнакомцем на конференции.",
+"Hi, great talk, wasn't it? I'm Ali, by the way. What line of work are you in?"
+],
+[
+"End a networking conversation politely.",
+"Вежливо завершите деловое знакомство.",
+"It's been a pleasure talking to you. Here's my card — let's keep in touch."
+]
+],
+"writeTask": "Напишите короткое follow-up письмо человеку, с которым познакомились на мероприятии (5–6 предложений): напомните о встрече и предложите продолжить общение."
+},
+{
+"id": 1027,
+"world": "c1",
+"en": "It would be even better if…",
+"ru": "Обратная связь: мягко и честно",
+"topic": "Отзыв о работе",
+"goal": "Давать конструктивную обратную связь: You might want to…, It might be worth -ing, It would be even better if…",
+"task": "Дать коллеге отзыв о презентации по методу «сэндвича»",
+"can": [
+"Начинаю и заканчиваю сильными сторонами («сэндвич»)",
+"Советую мягко: You might want to…, It might be worth -ing, Have you thought about -ing?",
+"Использую It would be even better if + прошедшее"
+],
+"w": [
+[
+"feedback",
+"ˈfiːdbæk",
+"",
+"обратная связь, отзыв",
+"Thanks for the feedback.",
+"Спасибо за отзыв."
+],
+[
+"constructive",
+"kənˈstrʌktɪv",
+"",
+"конструктивный",
+"I appreciate constructive criticism.",
+"Я ценю конструктивную критику."
+],
+[
+"strength",
+"streŋθ",
+"",
+"сильная сторона",
+"Your main strength is clarity.",
+"Ваша главная сильная сторона — ясность."
+],
+[
+"weakness",
+"ˈwiːknəs",
+"",
+"слабое место",
+"Every plan has weaknesses.",
+"У любого плана есть слабые места."
+],
+[
+"improve",
+"ɪmˈpruːv",
+"",
+"улучшать",
+"How can I improve my writing?",
+"Как мне улучшить письмо?"
+],
+[
+"worth considering",
+"ˌwɜːθ kənˈsɪdərɪŋ",
+"ˌwɝːθ kənˈsɪdərɪŋ",
+"стоит рассмотреть",
+"It's an idea worth considering.",
+"Эту идею стоит рассмотреть."
+],
+[
+"well done",
+"ˌwel ˈdʌn",
+"",
+"молодец, отлично сделано",
+"Well done on the report!",
+"Отличная работа над отчётом!"
+],
+[
+"criticism",
+"ˈkrɪtɪsɪzəm",
+"",
+"критика",
+"She takes criticism well.",
+"Она хорошо воспринимает критику."
+],
+[
+"on the whole",
+"ˌɒn ðə ˈhəʊl",
+"ˌɑːn ðə ˈhoʊl",
+"в целом",
+"On the whole, it was great.",
+"В целом было отлично."
+],
+[
+"room for improvement",
+"ˌruːm fər ɪmˈpruːvmənt",
+"",
+"есть что улучшить",
+"There's still room for improvement.",
+"Ещё есть что улучшить."
+]
+],
+"p": {
+"t": "Звук /θ/ и /f/: strength, worth",
+"ipa": "/θ/",
+"html": "<p>В <i>strength, worth, thanks</i> — <b>/θ/</b>: кончик языка между зубами. Носители русского часто заменяют его на /f/ или /s/: <i>three</i> → «фри». Но <i>three ≠ free</i>!</p><p><button class='btn sm teal' type='button' data-say=\"Your main strength is clarity. It might be worth adding more examples.\">▶ Your main strength is clarity. It might be worth adding more examples.</button></p><p>Отзыв звучит дружелюбно, если голос мягко поднимается на совете: <i>You <b>might</b> want to ↗ slow down a little.</i></p>",
+"ukus": "worth: UK /wɜːθ/, US /wɝːθ/; on the whole US /ˌɑːn ðə ˈhoʊl/.",
+"pairs": [
+[
+"three",
+"free"
+],
+[
+"thought",
+"fought"
+],
+[
+"thirst",
+"first"
+]
+],
+"drill": [
+"strength",
+"worth considering",
+"constructive",
+"It might be worth adding more examples.",
+"It would be even better if you spoke more slowly."
+]
+},
+"g": {
+"t": "Конструктивная обратная связь",
+"html": "<p>Метод <b>«сэндвича»</b>: похвала → совет → похвала или итог. Советы формулируют мягко.</p><table><tr><th>Конструкция</th><th>Пример</th></tr><tr><td><b>You might want to</b> + глагол</td><td><i>You might want to shorten the introduction.</i></td></tr><tr><td><b>It might be worth</b> + -ing</td><td><i>It might be worth adding more examples.</i></td></tr><tr><td><b>Have you thought about</b> + -ing?</td><td><i>Have you thought about using a chart?</i></td></tr><tr><td><b>One thing you could try is</b> + -ing</td><td><i>One thing you could try is pausing more.</i></td></tr><tr><td><b>It would be even better if</b> + прошедшее</td><td><i>It would be even better if you spoke more slowly.</i></td></tr><tr><td><b>I wonder whether</b>…</td><td><i>I wonder whether the ending could be stronger.</i></td></tr></table><div class='why'><b>Формы глагола:</b> want <b>to</b> + глагол, worth + <b>-ing</b>, about + <b>-ing</b>, It would be even better if + <b>Past Simple</b> (нереальное условие).</div><p class='brk'>Хвалите конкретно (<i>Your slides were clear</i>), а не общо (<i>Good job</i>). <i>Even better if</i> звучит лучше, чем <i>but</i>: <i>Good structure — even better if…</i></p>",
+"tasks": [
+[
+"c",
+"You might want ___ the introduction.",
+"to shorten|shortening|shorten",
+0,
+"want <b>to</b> + глагол."
+],
+[
+"c",
+"It might be worth ___ more examples.",
+"adding|to add|add",
+0,
+"worth + <b>-ing</b>."
+],
+[
+"c",
+"Have you thought about ___ a chart?",
+"using|to use|use",
+0,
+"about + <b>-ing</b>."
+],
+[
+"c",
+"It would be even better if you ___ more slowly.",
+"spoke|speak|will speak",
+0,
+"It would be… if + <b>Past Simple</b>."
+],
+[
+"c",
+"Which is constructive feedback?",
+"The structure is clear; one thing to improve is the timing.|It's bad.|Everything is perfect, don't change anything.",
+0,
+"Конкретная похвала + конкретный совет."
+],
+[
+"c",
+"There's still some room ___ improvement.",
+"for|of|to",
+0,
+"<b>room for improvement</b>."
+],
+[
+"c",
+"___ the whole, it was a great presentation.",
+"On|In|At",
+0,
+"<b>On the whole</b> — в целом."
+],
+[
+"c",
+"I wonder ___ the ending could be stronger.",
+"whether|that|what",
+0,
+"<b>I wonder whether</b>… — мягкий совет."
+],
+[
+"t",
+"Возможно, стоит добавить больше примеров.",
+"It might be worth adding more examples.|You might want to add more examples.|It may be worth adding more examples.|It might be worth adding some more examples.",
+"<b>It might be worth adding</b>…"
+],
+[
+"t",
+"В целом, отличная работа!",
+"On the whole, great work!|Overall, great work!|On the whole, it's great work!|Overall, well done!|On the whole, well done!|On the whole, great job!|Overall, great job!",
+"<b>On the whole</b> / <b>Overall</b>, …"
+],
+[
+"b",
+"One thing you could try is pausing after each point.",
+"Одно, что можно попробовать, — делать паузу после каждого пункта.",
+"<b>One thing you could try is</b> + -ing."
+]
+]
+},
+"d": {
+"t": "Отзыв о презентации",
+"l": [
+[
+"A",
+"So, what did you think of my presentation?",
+"Ну как тебе моя презентация?"
+],
+[
+"B",
+"On the whole, it was really good. Your slides were clear and well organised.",
+"В целом очень хорошо. Слайды понятные и хорошо организованы."
+],
+[
+"A",
+"Thanks! Anything I should improve?",
+"Спасибо! Что стоит улучшить?"
+],
+[
+"B",
+"It might be worth slowing down a little — you spoke quite fast at the start.",
+"Может, стоит говорить чуть медленнее — в начале ты говорил довольно быстро."
+],
+[
+"A",
+"Fair point. Anything else?",
+"Справедливо. Что-нибудь ещё?"
+],
+[
+"B",
+"Have you thought about ending with a question? It would be even better if the audience could join in.",
+"А ты не думал закончить вопросом? Было бы ещё лучше, если бы аудитория могла включиться."
+]
+],
+"q": [
+[
+"Что понравилось B?",
+"Понятные и хорошо организованные слайды|Шутки|Длина выступления",
+0,
+"Your slides were clear and well organised."
+],
+[
+"Что B советует улучшить сначала?",
+"Говорить чуть медленнее|Добавить слайдов|Говорить громче",
+0,
+"It might be worth slowing down a little"
+],
+[
+"Как B предлагает закончить выступление?",
+"Вопросом к аудитории|Видео|Благодарностью",
+0,
+"Have you thought about ending with a question?"
+]
+]
+},
+"s": [
+[
+"Your strengths are clear.",
+"Ваши сильные стороны очевидны.",
+"Your strengths are obvious."
+],
+[
+"There's room for improvement.",
+"Есть что улучшить.",
+"There is room for improvement."
+],
+[
+"Well done on the report!",
+"Отличная работа над отчётом!",
+"Well done on your report!"
+]
+],
+"speak": [
+[
+"Give feedback on a friend's essay using the sandwich method.",
+"Дайте отзыв на эссе друга по методу «сэндвича».",
+"Your ideas are really original. It might be worth adding a few examples. On the whole, it's a great essay."
+],
+[
+"Suggest an improvement without sounding rude.",
+"Предложите улучшение, не звуча грубо.",
+"Have you thought about using a chart? It would be even better if the numbers were easier to see."
+]
+],
+"writeTask": "Напишите отзыв коллеге на его работу (5–6 предложений) по методу «сэндвича»: похвала, два мягких совета (might want to, it might be worth), итог."
+},
+{
+"id": 1028,
+"world": "c1",
+"en": "That's a good question",
+"ru": "Ответы на вопросы аудитории",
+"topic": "Вопросы из зала",
+"goal": "Отвечать на трудные вопросы: уточнить, выиграть время, честно сказать «не знаю» и пообещать вернуться",
+"task": "Ответить на три трудных вопроса после доклада",
+"can": [
+"Уточняю вопрос: If I understand you correctly, you're asking whether…",
+"Выигрываю время и отвечаю по памяти: That's a good question. Off the top of my head…",
+"Вежливо откладываю ответ: I'll have to get back to you on that"
+],
+"w": [
+[
+"rephrase",
+"ˌriːˈfreɪz",
+"",
+"перефразировать",
+"Could you rephrase the question?",
+"Не могли бы вы переформулировать вопрос?"
+],
+[
+"get back to",
+"ˌɡet ˈbæk tə",
+"",
+"вернуться к (с ответом)",
+"I'll get back to you on that.",
+"Я вернусь к вам с ответом."
+],
+[
+"outside my area",
+"ˌaʊtsaɪd maɪ ˈeəriə",
+"ˌaʊtsaɪd maɪ ˈeriə",
+"не моя область",
+"I'm afraid that's outside my area.",
+"Боюсь, это не моя область."
+],
+[
+"follow-up question",
+"ˈfɒləʊ ʌp ˌkwestʃən",
+"ˈfɑːloʊ ʌp ˌkwestʃən",
+"дополнительный вопрос",
+"Can I ask a follow-up question?",
+"Можно уточняющий вопрос?"
+],
+[
+"off the top of my head",
+"ˌɒf ðə ˌtɒp əv maɪ ˈhed",
+"ˌɔːf ðə ˌtɑːp əv maɪ ˈhed",
+"навскидку, по памяти",
+"Off the top of my head, about 200.",
+"Навскидку — около 200."
+],
+[
+"to be honest",
+"tə bi ˈɒnɪst",
+"tə bi ˈɑːnɪst",
+"честно говоря",
+"To be honest, I'm not sure.",
+"Честно говоря, я не уверен."
+],
+[
+"specifically",
+"spəˈsɪfɪkli",
+"",
+"конкретно",
+"What specifically would you like to know?",
+"Что конкретно вы хотели бы узнать?"
+],
+[
+"relevant",
+"ˈreləvənt",
+"",
+"относящийся к делу",
+"That's a very relevant question.",
+"Это очень уместный вопрос."
+],
+[
+"address",
+"əˈdres",
+"",
+"рассматривать, отвечать на",
+"Let me address that question.",
+"Позвольте ответить на этот вопрос."
+],
+[
+"hypothetical",
+"ˌhaɪpəˈθetɪkl",
+"",
+"гипотетический",
+"That's a hypothetical question.",
+"Это гипотетический вопрос."
+]
+],
+"p": {
+"t": "Звук /h/ и немая h",
+"ipa": "/h/",
+"html": "<p>Английский <b>/h/</b> — лёгкий выдох, без хрипа, не русское «х»: <i>head, hypothetical</i>. А в <i>honest, hour, honour</i> h <b>не произносится</b>: /ˈɒnɪst/.</p><p><button class='btn sm teal' type='button' data-say=\"To be honest, off the top of my head, about an hour.\">▶ To be honest, off the top of my head, about an hour.</button></p><p>Перед словом с немой h ставят <b>an</b>: <i>an honest answer, an hour</i>.</p>",
+"ukus": "honest: UK /ˈɒnɪst/, US /ˈɑːnɪst/; off: UK /ɒf/, US /ɔːf/.",
+"pairs": [
+[
+"heat",
+"eat"
+],
+[
+"hair",
+"air"
+],
+[
+"hold",
+"old"
+]
+],
+"drill": [
+"honest",
+"hypothetical",
+"off the top of my head",
+"That's a good question.",
+"I'll have to get back to you on that."
+]
+},
+"g": {
+"t": "Как отвечать на вопросы аудитории",
+"html": "<p>Вопросы после доклада — самая непредсказуемая часть. Помогают готовые стратегии.</p><table><tr><th>Стратегия</th><th>Фразы</th></tr><tr><td>выиграть время</td><td><i>That's a good question. / Let me think about that for a moment.</i></td></tr><tr><td>уточнить</td><td><i>If I understand you correctly, you're asking <b>whether</b>… / Could you <b>rephrase</b> that?</i></td></tr><tr><td>ответить по памяти</td><td><i><b>Off the top of my head</b>, I'd say about…</i></td></tr><tr><td>не знаю</td><td><i>I don't have the figures with me, but <b>I'll get back to you on that</b>.</i></td></tr><tr><td>не моя тема</td><td><i>I'm afraid that's <b>outside my area</b>.</i></td></tr></table><div class='why'><b>Косвенные вопросы в пересказе:</b> <i>You're asking <b>whether / if</b> it's scalable.</i> <i>You asked <b>what the price was</b>.</i> — прямой порядок слов, без do / did.</div><p class='brk'>Никогда не говорите <i>That's a stupid question</i> или просто <i>I don't know. Next.</i> Честное «не знаю» с обещанием вернуться звучит профессионально.</p>",
+"tasks": [
+[
+"c",
+"If I understand you correctly, you're asking ___ we can deliver by May.",
+"whether|that|what",
+0,
+"Вопрос да/нет в пересказе → <b>whether</b>."
+],
+[
+"c",
+"You asked what the price ___.",
+"was|is it|was it",
+0,
+"Косвенный вопрос — прямой порядок: what the price <b>was</b>."
+],
+[
+"c",
+"I'll have to get back to you ___ that.",
+"on|for|about of",
+0,
+"get back to you <b>on</b> that."
+],
+[
+"c",
+"I'm afraid that's ___ my area of expertise.",
+"outside|out|without",
+0,
+"<b>outside my area</b>."
+],
+[
+"c",
+"Could you ___ the question, please?",
+"rephrase|rephrasing|phrase again",
+0,
+"<b>rephrase</b> — переформулировать."
+],
+[
+"c",
+"Off the top of my ___, I'd say about 200.",
+"head|mind|brain",
+0,
+"<b>off the top of my head</b>."
+],
+[
+"c",
+"She asked ___ the project was finished.",
+"if|that|did",
+0,
+"Вопрос да/нет в косвенной речи → <b>if</b>."
+],
+[
+"c",
+"Which is the best response to a question you can't answer?",
+"I don't have the figures with me, but I'll email them to you.|I don't know. Next question.|That's a stupid question.",
+0,
+"Честно + обещание вернуться."
+],
+[
+"t",
+"Я уточню и вернусь к вам с ответом.",
+"I'll check and get back to you.|I will check and get back to you.|Let me check and get back to you.|I'll find out and get back to you.|I'll check and get back to you on that.",
+"<b>get back to you</b>."
+],
+[
+"t",
+"Если я правильно понял, вы спрашиваете о цене.",
+"If I understand correctly, you're asking about the price.|If I understand you correctly, you are asking about the price.|If I understood correctly, you're asking about the price.|If I understand you correctly, you're asking about the price.|If I understood you correctly, you're asking about the price.",
+"<b>If I understand you correctly</b>, you're asking…"
+],
+[
+"b",
+"That's a good question, and I'm glad you asked.",
+"Хороший вопрос, и я рад, что вы его задали.",
+"<b>That's a good question</b> — выигрываем время."
+]
+]
+},
+"d": {
+"t": "После доклада",
+"l": [
+[
+"A",
+"Thank you for the talk. Could you say how much the project cost?",
+"Спасибо за доклад. Можете сказать, сколько стоил проект?"
+],
+[
+"B",
+"That's a good question. Off the top of my head, around two million tenge.",
+"Хороший вопрос. Навскидку — около двух миллионов тенге."
+],
+[
+"A",
+"And do you think it could work in other cities?",
+"А как вы думаете, это сработает в других городах?"
+],
+[
+"B",
+"If I understand you correctly, you're asking whether it's scalable?",
+"Если я правильно понял, вы спрашиваете, можно ли это масштабировать?"
+],
+[
+"A",
+"Exactly.",
+"Именно."
+],
+[
+"B",
+"To be honest, that's outside my area. I'll check with our engineers and get back to you.",
+"Честно говоря, это не моя область. Уточню у наших инженеров и вернусь к вам с ответом."
+]
+],
+"q": [
+[
+"Сколько примерно стоил проект?",
+"Около двух миллионов тенге|Около двадцати миллионов тенге|Около двухсот тысяч тенге",
+0,
+"around two million tenge"
+],
+[
+"Что уточняет докладчик?",
+"Спрашивают ли, можно ли масштабировать проект|Кто автор проекта|Когда проект закончат",
+0,
+"you're asking whether it's scalable?"
+],
+[
+"Как докладчик отвечает на второй вопрос?",
+"Обещает узнать у инженеров и вернуться с ответом|Отвечает сразу|Отказывается отвечать",
+0,
+"I'll check with our engineers and get back to you."
+]
+]
+},
+"s": [
+[
+"Could you be more specific?",
+"Не могли бы вы уточнить?",
+"Could you be a bit more specific?"
+],
+[
+"That's not really relevant.",
+"Это не совсем по теме.",
+"That isn't really relevant."
+],
+[
+"Let me address that question.",
+"Позвольте ответить на этот вопрос.",
+"Let me answer that question."
+]
+],
+"speak": [
+[
+"Someone asks a question you can't answer. Respond professionally.",
+"Вам задали вопрос, на который вы не знаете ответа. Ответьте профессионально.",
+"That's a great question. I don't have the exact figures with me, but I'll get back to you by email."
+],
+[
+"Check that you understood a question by rephrasing it.",
+"Уточните, правильно ли вы поняли вопрос, перефразировав его.",
+"If I understand you correctly, you're asking whether the course is suitable for beginners?"
+]
+],
+"writeTask": "Напишите ответы на три «трудных» вопроса после вашей презентации (6 предложений): уточнение, ответ по памяти и вежливый отказ с обещанием вернуться."
+},
+{
+"id": 1029,
+"world": "c1",
+"en": "Correct me if I'm wrong",
+"ru": "Межкультурное общение",
+"topic": "Разные культуры",
+"goal": "Говорить о культурах без стереотипов: tend to, generally speaking; be / get used to; вежливо уточнять и извиняться",
+"task": "Объяснить иностранцу местные обычаи и не обидеть его",
+"can": [
+"Обобщаю осторожно: tend to, generally speaking, in many cases",
+"Различаю used to, be used to и get used to",
+"Уточняю и извиняюсь: Correct me if I'm wrong, but…, I didn't mean to…"
+],
+"w": [
+[
+"cultural",
+"ˈkʌltʃərəl",
+"",
+"культурный (о культуре)",
+"There are many cultural differences.",
+"Есть много культурных различий."
+],
+[
+"stereotype",
+"ˈsteriətaɪp",
+"",
+"стереотип",
+"Try to avoid stereotypes.",
+"Старайтесь избегать стереотипов."
+],
+[
+"indirect",
+"ˌɪndəˈrekt",
+"ˌɪndaɪˈrekt",
+"непрямой",
+"People here are quite indirect.",
+"Здесь люди говорят довольно непрямо."
+],
+[
+"etiquette",
+"ˈetɪket",
+"",
+"этикет",
+"Business etiquette differs between countries.",
+"Деловой этикет в разных странах разный."
+],
+[
+"misunderstanding",
+"ˌmɪsʌndəˈstændɪŋ",
+"ˌmɪsʌndərˈstændɪŋ",
+"недоразумение",
+"It was just a misunderstanding.",
+"Это было просто недоразумение."
+],
+[
+"offend",
+"əˈfend",
+"",
+"обидеть",
+"I didn't mean to offend you.",
+"Я не хотел вас обидеть."
+],
+[
+"custom",
+"ˈkʌstəm",
+"",
+"обычай",
+"It's a local custom.",
+"Это местный обычай."
+],
+[
+"punctual",
+"ˈpʌŋktʃuəl",
+"",
+"пунктуальный",
+"Germans are often described as punctual.",
+"Немцев часто описывают как пунктуальных."
+],
+[
+"hierarchy",
+"ˈhaɪərɑːki",
+"ˈhaɪərɑːrki",
+"иерархия",
+"Some companies have a strict hierarchy.",
+"В некоторых компаниях строгая иерархия."
+],
+[
+"generalise",
+"ˈdʒenrəlaɪz",
+"",
+"обобщать",
+"It's dangerous to generalise.",
+"Обобщать опасно."
+]
+],
+"p": {
+"t": "Звук /j/ и произношение used to",
+"ipa": "/j/",
+"html": "<p><b>/j/</b> — как «й» в начале: <i>year, yes, used</i>. Без него <i>year</i> превращается в <i>ear</i> (ухо).</p><p>В <b>used to</b> /ˈjuːst tə/ звучит <b>s</b>, а не z, и два t сливаются в одно: «юста».</p><p><button class='btn sm teal' type='button' data-say=\"I used to live in Almaty. I'm used to the cold.\">▶ I used to live in Almaty. I'm used to the cold.</button></p><p>Сравните глагол <i>use</i> /juːz/ — со звонким z.</p>",
+"ukus": "generalise в американском — generalize; indirect в США часто /ˌɪndaɪˈrekt/.",
+"pairs": [
+[
+"year",
+"ear"
+],
+[
+"yet",
+"jet"
+],
+[
+"yolk",
+"joke"
+]
+],
+"drill": [
+"used to",
+"stereotype",
+"misunderstanding",
+"Correct me if I'm wrong, but…",
+"I'm getting used to the food."
+]
+},
+"g": {
+"t": "Осторожные обобщения и used to",
+"html": "<p>Говоря о культурах, избегайте стереотипов (<i>All Kazakhs…, Everyone in Britain…</i>) и обобщайте осторожно.</p><table><tr><th>Средство</th><th>Пример</th></tr><tr><td><b>tend to</b> + глагол</td><td><i>People here tend to be very hospitable.</i></td></tr><tr><td><b>generally speaking / on the whole / in many cases</b></td><td><i>Generally speaking, meetings start on time.</i></td></tr><tr><td><b>many / some</b> + people I've met</td><td><i>Many people I've met here are very direct.</i></td></tr></table><table><tr><th>Форма</th><th>Значение</th><th>Пример</th></tr><tr><td><b>used to</b> + глагол</td><td>раньше (больше нет)</td><td><i>I <b>used to live</b> in Almaty.</i></td></tr><tr><td><b>be used to</b> + -ing / сущ.</td><td>привык</td><td><i>I'm <b>used to getting up</b> early.</i></td></tr><tr><td><b>get used to</b> + -ing / сущ.</td><td>привыкаю, привыкнуть</td><td><i>I'm <b>getting used to driving</b> on the left.</i></td></tr></table><div class='why'><b>Ловушка:</b> после <i>be / get used to</i> to — предлог, поэтому дальше <b>-ing</b>: <i>I'm used to <b>working</b></i>, а не <i>to work</i>.</div><p class='brk'>Вежливо уточнить: <i>Correct me if I'm wrong, but…</i> Извиниться за неловкость: <i>I didn't mean to offend you. / I hope I didn't offend you.</i></p>",
+"tasks": [
+[
+"c",
+"Generally ___, people here are very punctual.",
+"speaking|spoken|speak",
+0,
+"<b>Generally speaking</b> — вообще говоря."
+],
+[
+"c",
+"In Japan, people ___ to avoid saying “no” directly.",
+"tend|tends|are tend",
+0,
+"people <b>tend to</b> + глагол."
+],
+[
+"c",
+"I'm not used to ___ dinner so late.",
+"having|have|had",
+0,
+"be used to + <b>-ing</b>."
+],
+[
+"c",
+"It took me a while to get used to ___ on the left.",
+"driving|drive|drove",
+0,
+"get used to + <b>-ing</b>."
+],
+[
+"c",
+"I ___ live in Almaty, but now I live in Astana.",
+"used to|am used to|get used to",
+0,
+"Раньше, а теперь нет → <b>used to</b> + глагол."
+],
+[
+"c",
+"Correct me if I'm ___, but isn't it rude to be late here?",
+"wrong|wrongly|mistake",
+0,
+"<b>Correct me if I'm wrong</b>, but…"
+],
+[
+"c",
+"I hope I didn't ___ you.",
+"offend|offence|offensive",
+0,
+"Глагол <b>offend</b> — обидеть."
+],
+[
+"c",
+"Which statement avoids a stereotype?",
+"Many people I've met here are very hospitable.|All Kazakhs love horses.|Everyone in Britain drinks tea.",
+0,
+"Обобщение из своего опыта: <b>Many people I've met</b>…"
+],
+[
+"t",
+"Я привык рано вставать.",
+"I'm used to getting up early.|I am used to getting up early.|I'm used to waking up early.|I am used to waking up early.",
+"be used to + <b>-ing</b>."
+],
+[
+"t",
+"Поправьте меня, если я ошибаюсь.",
+"Correct me if I'm wrong.|Correct me if I am wrong.",
+"<b>Correct me if I'm wrong.</b>"
+],
+[
+"b",
+"I didn't mean to be rude.",
+"Я не хотел быть грубым.",
+"<b>I didn't mean to</b> + глагол."
+]
+]
+},
+"d": {
+"t": "Новый коллега из-за границы",
+"l": [
+[
+"A",
+"How are you finding life in Almaty?",
+"Как тебе жизнь в Алматы?"
+],
+[
+"B",
+"I love it, but I'm still getting used to the hospitality — people keep inviting me for tea!",
+"Нравится, но я всё ещё привыкаю к гостеприимству — меня постоянно зовут на чай!"
+],
+[
+"A",
+"Ha, yes. Generally speaking, guests are treated very warmly here.",
+"Ха, да. Вообще у нас к гостям относятся очень тепло."
+],
+[
+"B",
+"Correct me if I'm wrong, but is it rude to refuse?",
+"Поправь меня, если я ошибаюсь: отказываться невежливо?"
+],
+[
+"A",
+"It can seem a bit cold. People tend to insist a little, so accepting at least one cup is polite.",
+"Это может показаться холодным. Обычно немного настаивают, так что выпить хотя бы одну чашку — вежливо."
+],
+[
+"B",
+"Good to know. I didn't mean to offend anyone last week!",
+"Буду знать. Надеюсь, я никого не обидел на прошлой неделе!"
+]
+],
+"q": [
+[
+"К чему B ещё привыкает?",
+"К гостеприимству|К погоде|К еде",
+0,
+"I'm still getting used to the hospitality"
+],
+[
+"Что спрашивает B?",
+"Невежливо ли отказываться|Сколько стоит чай|Где купить чай",
+0,
+"is it rude to refuse?"
+],
+[
+"Что советует A?",
+"Выпить хотя бы одну чашку|Всегда отказываться|Приносить свой чай",
+0,
+"accepting at least one cup is polite"
+]
+]
+},
+"s": [
+[
+"People tend to be very direct here.",
+"Здесь люди обычно очень прямолинейны.",
+"People here tend to be very direct."
+],
+[
+"I'm getting used to the cold.",
+"Я привыкаю к холоду.",
+"I am getting used to the cold."
+],
+[
+"It's a common misunderstanding.",
+"Это частое недоразумение.",
+"That's a common misunderstanding."
+]
+],
+"speak": [
+[
+"Describe a custom in your country to a foreigner without stereotyping.",
+"Опишите иностранцу обычай вашей страны без стереотипов.",
+"Generally speaking, guests are offered tea as soon as they arrive, and it's polite to accept."
+],
+[
+"Tell me about something you had to get used to.",
+"Расскажите, к чему вам пришлось привыкать.",
+"When I moved to a new city, I had to get used to taking the metro every day."
+]
+],
+"writeTask": "Напишите советы иностранцу о правилах поведения в вашей стране (6–8 предложений), избегая стереотипов: tend to, generally speaking, get used to."
+},
+{
+"id": 1030,
+"world": "c1",
+"en": "Tell me about yourself",
+"ru": "Собеседование: итог модуля",
+"topic": "Собеседование",
+"goal": "Проходить собеседование: рассказ о себе, опыт (Present Perfect), достижение по STAR, слабые стороны",
+"task": "Ответить на главные вопросы собеседования и описать достижение по STAR",
+"can": [
+"Рассказываю об опыте: Present Perfect (Continuous) для «до сих пор», Past Simple для конкретного прошлого",
+"Описываю достижение по STAR: ситуация, задача, действия, результат",
+"Говорю о слабой стороне честно и с выводом"
+],
+"w": [
+[
+"interview",
+"ˈɪntəvjuː",
+"ˈɪntərvjuː",
+"собеседование",
+"I have a job interview tomorrow.",
+"Завтра у меня собеседование."
+],
+[
+"candidate",
+"ˈkændɪdət",
+"",
+"кандидат",
+"She is the strongest candidate.",
+"Она самый сильный кандидат."
+],
+[
+"track record",
+"ˈtræk ˌrekɔːd",
+"ˈtræk ˌrekərd",
+"послужной список, опыт успехов",
+"He has a proven track record in sales.",
+"У него подтверждённый опыт успешных продаж."
+],
+[
+"CV",
+"ˌsiː ˈviː",
+"",
+"резюме",
+"Please send us your CV.",
+"Пришлите нам ваше резюме."
+],
+[
+"qualifications",
+"ˌkwɒlɪfɪˈkeɪʃnz",
+"ˌkwɑːlɪfɪˈkeɪʃnz",
+"квалификация, дипломы",
+"What qualifications do you have?",
+"Какая у вас квалификация?"
+],
+[
+"achievement",
+"əˈtʃiːvmənt",
+"",
+"достижение",
+"What is your greatest achievement?",
+"Каково ваше главное достижение?"
+],
+[
+"challenge",
+"ˈtʃælɪndʒ",
+"",
+"сложная задача, вызов",
+"I enjoy a challenge.",
+"Мне нравятся сложные задачи."
+],
+[
+"thrive",
+"θraɪv",
+"",
+"процветать, отлично себя чувствовать",
+"I thrive in a fast-paced environment.",
+"Я отлично работаю в динамичной обстановке."
+],
+[
+"proactive",
+"ˌprəʊˈæktɪv",
+"ˌproʊˈæktɪv",
+"инициативный",
+"We're looking for a proactive person.",
+"Мы ищем инициативного человека."
+],
+[
+"responsible for",
+"rɪˈspɒnsəbl fə",
+"rɪˈspɑːnsəbl fər",
+"ответственный за",
+"I was responsible for the budget.",
+"Я отвечал за бюджет."
+]
+],
+"p": {
+"t": "Звуки /r/ и /l/: track record, role",
+"ipa": "/r/ /l/",
+"html": "<p>Английский <b>/r/</b> не вибрирует: кончик языка не касается нёба, губы чуть округлены: <i>right, record</i>. <b>/l/</b> в конце слова «тёмный»: <i>role, responsible</i>.</p><p><button class='btn sm teal' type='button' data-say=\"I was responsible for the role. I have a strong track record.\">▶ I was responsible for the role. I have a strong track record.</button></p><p>На собеседовании говорите в среднем темпе, с уверенным понижением голоса в конце фраз — так ответ звучит законченным.</p>",
+"ukus": "CV — британское слово; в США говорят résumé /ˈrezəmeɪ/.",
+"pairs": [
+[
+"right",
+"light"
+],
+[
+"rock",
+"lock"
+],
+[
+"road",
+"load"
+]
+],
+"drill": [
+"interview",
+"achievement",
+"qualifications",
+"I've been working in IT for four years.",
+"I was responsible for a team of six."
+]
+},
+"g": {
+"t": "Собеседование: опыт и метод STAR",
+"html": "<p>Рассказ об опыте опирается на правильное время.</p><table><tr><th>Что говорим</th><th>Время</th><th>Пример</th></tr><tr><td>опыт до сих пор</td><td>Present Perfect</td><td><i>I <b>have worked</b> in sales for three years.</i></td></tr><tr><td>длится до сих пор</td><td>Present Perfect Continuous</td><td><i>I <b>have been studying</b> English since I was ten.</i></td></tr><tr><td>конкретное прошлое</td><td>Past Simple</td><td><i>In 2022 I <b>led</b> a team of five.</i></td></tr></table><div class='why'><b>STAR</b> — рассказ о достижении: <b>S</b>ituation (ситуация) → <b>T</b>ask (задача) → <b>A</b>ction (что сделал <b>я</b>) → <b>R</b>esult (результат, лучше в цифрах).</div><p class='brk'>Полезные фразы: <i>I'd describe <b>myself</b> as… / I work well <b>under</b> pressure. / I thrive in… / I was responsible <b>for</b>… / My greatest achievement was…</i> О слабости: честно + что делаете: <i>I used to take on too much, but I've learnt to delegate.</i></p>",
+"tasks": [
+[
+"c",
+"I ___ in marketing for three years (and I still do).",
+"have worked|worked|work",
+0,
+"Опыт до сих пор → <b>have worked</b>."
+],
+[
+"c",
+"In 2022 I ___ a team of five.",
+"led|have led|lead",
+0,
+"Конкретный год → <b>Past Simple</b>: led."
+],
+[
+"c",
+"I ___ English since I was ten.",
+"have been studying|study|am studying",
+0,
+"since + до сих пор → <b>have been studying</b>."
+],
+[
+"c",
+"I'd describe ___ as hard-working.",
+"myself|me|I",
+0,
+"<b>describe myself</b> as…"
+],
+[
+"c",
+"I work well ___ pressure.",
+"under|on|with",
+0,
+"<b>under pressure</b>."
+],
+[
+"c",
+"STAR stands for Situation, Task, Action and…",
+"Result|Reason|Role",
+0,
+"S-T-A-<b>R</b>: Result."
+],
+[
+"c",
+"What is your greatest ___?",
+"achievement|achieve|achieved",
+0,
+"Существительное <b>achievement</b>."
+],
+[
+"c",
+"Which answer to “What's your weakness?” is the best?",
+"I sometimes take on too much, so I've learnt to prioritise.|I don't have any weaknesses.|I'm lazy.",
+0,
+"Честно + что вы с этим делаете."
+],
+[
+"t",
+"Я работаю учителем уже пять лет.",
+"I have been working as a teacher for five years.|I've been working as a teacher for five years.|I have worked as a teacher for five years.|I've worked as a teacher for five years.|I have been a teacher for five years.|I've been a teacher for five years.",
+"<b>have been working</b> … for five years."
+],
+[
+"t",
+"Я отвечал за работу с клиентами.",
+"I was responsible for customer relations.|I was responsible for working with clients.|I was responsible for customer service.|I was responsible for dealing with clients.|I was responsible for working with customers.",
+"<b>I was responsible for</b>…"
+],
+[
+"b",
+"I have a proven track record in sales.",
+"У меня подтверждённый опыт успешных продаж.",
+"<b>proven track record</b>."
+]
+]
+},
+"d": {
+"t": "Собеседование",
+"l": [
+[
+"A",
+"So, tell me a little about yourself.",
+"Итак, расскажите немного о себе."
+],
+[
+"B",
+"I'm a project manager. I've been working in IT for four years, and I'm responsible for a team of six.",
+"Я руководитель проектов. Работаю в IT четыре года, отвечаю за команду из шести человек."
+],
+[
+"A",
+"What would you say is your greatest achievement?",
+"Что бы вы назвали своим главным достижением?"
+],
+[
+"B",
+"Last year a client was about to cancel our contract. I organised weekly calls, and we kept the client — and doubled the budget.",
+"В прошлом году клиент собирался расторгнуть контракт. Я организовал еженедельные созвоны — и мы сохранили клиента и удвоили бюджет."
+],
+[
+"A",
+"Impressive. And your main weakness?",
+"Впечатляет. А ваша главная слабость?"
+],
+[
+"B",
+"I used to take on too much myself, but I've learnt to delegate.",
+"Раньше я брал слишком много на себя, но научился делегировать."
+]
+],
+"q": [
+[
+"Сколько B работает в IT?",
+"Четыре года|Шесть лет|Один год",
+0,
+"I've been working in IT for four years"
+],
+[
+"Что было главным достижением B?",
+"Удержал клиента и удвоил бюджет|Получил повышение|Нанял шесть человек",
+0,
+"we kept the client — and doubled the budget"
+],
+[
+"Какую слабость называет B?",
+"Раньше брал слишком много на себя|Часто опаздывает|Плохо говорит по-английски",
+0,
+"I used to take on too much myself"
+]
+]
+},
+"s": [
+[
+"I'm a quick learner.",
+"Я быстро учусь.",
+"I learn quickly."
+],
+[
+"I've been working here since 2021.",
+"Я работаю здесь с 2021 года.",
+"I have been working here since 2021."
+],
+[
+"I was responsible for the budget.",
+"Я отвечал за бюджет.",
+"I was in charge of the budget."
+]
+],
+"speak": [
+[
+"Answer: “Tell me about yourself.”",
+"Ответьте на вопрос «Tell me about yourself».",
+"I'm a final-year economics student. I've been working part-time in a bank for a year, and I'm responsible for customer support."
+],
+[
+"Describe an achievement using the STAR method.",
+"Опишите достижение по методу STAR.",
+"Our team was behind schedule. My task was to plan the work. I split it into weekly goals, and we finished a week early."
+]
+],
+"writeTask": "Напишите сопроводительное письмо (cover letter) на вакансию (6–8 предложений): опыт (Present Perfect), достижение по STAR, сильные стороны и мотивация."
 }
 ];
