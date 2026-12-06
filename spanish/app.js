@@ -409,6 +409,9 @@
     c4.appendChild(el("p", "dash-day", prog.xp + " XP · уровень " + l.lv)); c4.appendChild(meter(l.into, "xp"));
     c4.appendChild(el("p", "notice-small", "Награда за выполненные задания: блок уровня, босс-тест, ДЗ, тренировка. От серии не зависят и не сгорают. До уровня " + (l.lv + 1) + " — " + (100 - l.into) + " XP."));
     g.appendChild(c4);
+    // Задания на сегодня, освоенные слова, работа над ошибками, анимации и звук (assets/platform.js)
+    var dz = el("div", "ldc-home"); g.appendChild(dz);
+    if (window.LDC && LDC.homeCards && window.LDCCourse) LDC.homeCards(dz, window.LDCCourse);
     var c5 = card("Быстрый доступ"), q = el("div", "qlinks");
     [["#map", "Карта уровней"], ["#words", "Словарь"], ["#cards", "Карточки"], ["#practice", "Практика"], ["#grammar", "Грамматика"], ["#hw", "ДЗ"]].forEach(function (x) { q.appendChild(aBtn(x[0], x[1], "small")); });
     c5.appendChild(q); g.appendChild(c5);
@@ -607,6 +610,11 @@
     var bar = el("div", "sess-bar"), fill = el("div"); fill.style.width = Math.round(overallPct() * 100) + "%"; bar.appendChild(fill);
     top.appendChild(x); top.appendChild(bar);
     top.appendChild(el("span", "sess-count", Math.min(S.pos + 1, S.queue.length) + " / " + S.queue.length));
+    // ⚑ — сообщить об ошибке в этом задании (общий модуль в assets/platform.js)
+    if (window.LDC && LDC.reportBtn) top.appendChild(LDC.reportBtn(function () {
+      return { where: (S.kind === "level" ? lvName(S.id) + ", блок " + (S.bi + 1) + " «" + BLOCK_NAMES[blk.id] + "»" : S.title) + ", задание " + (S.pos + 1) + " из " + S.queue.length,
+        task: LDC.clip(body.innerText, 400), answer: LDC.clip(fb.innerText, 200) };
+    }));
     view.appendChild(top);
     var body = el("div", "sess-body");
     body.appendChild(el("span", "blk", S.kind === "level" ? lvName(S.id) + " · блок " + (S.bi + 1) + " из " + S.blocks.length + " · " + BLOCK_NAMES[blk.id] : S.title));
@@ -1605,6 +1613,21 @@
   if (window.LDCPlace && LDCPlace.setup) LDCPlace.setup("es_v1_place", { unit: "уровень", total: EN.courseTotal || TOTAL, lessonMin: EN.lessonMin || 35, totalLabel: EN.totalLabel,
     titles: EN.goalTitles || LESSONS.map(function (L) { return [L.id, L.en + " — " + L.ru, L.topic + " " + L.ru + " " + L.en]; }),
     ready: function (id) { return !!LESSONS[id - 1]; }, done: function () { return prog.done; }, goals: EN.goals, order: EN.goalOrder });
+  // Для «пути новичка» (assets/platform.js): знакомство с программой, пробный урок, первые очки
+  window.LDCCourse = {
+    id: K.prog.slice(0, 2), name: document.title.split(" — ")[0],
+    program: ["Курс с нуля: " + TOTAL + " уровней, они открываются по порядку." + (EN.c1lessons && EN.c1lessons.length ? " После них — продвинутый курс C1." : ""),
+      "Один уровень — около " + (EN.lessonMin || 35) + " минут: слова с произношением, правило с заданиями, диалог на слух, практика и тест.",
+      "Ошибки попадают в «Работу над ошибками», а после каждого уровня есть домашнее задание.",
+      "Если вы уже немного знаете язык, тест на уровень подскажет, с какого уровня начать."],
+    start: function () { location.hash = prog.done >= 1 ? "#map" : "#level-1"; },
+    place: function () { location.hash = "#test"; },
+    done: function () { return prog.done || 0; }, points: function () { return prog.xp || 0; },
+    words: function () { var seen = 0, learned = 0; ALLW.forEach(function (w) { var s = srs[w.en]; if (s) { seen++; if (s.b >= 3) learned++; } }); return { total: ALLW.length, seen: seen, learned: learned }; },
+    mistakes: function () { return { n: Object.keys(miss).filter(function (k) { return miss[k] > 0; }).length, go: function () { location.hash = "#practice"; } }; },
+    bonus: function (n) { addXp(n); saveAll(); var hx = document.getElementById("hudXp"); if (hx) hx.textContent = prog.xp; },
+    calm: function () { var h = location.hash.slice(1) || "home"; return (!EN.dialects || !!settings.dialect) && ["home", "map", "c1"].indexOf(h) >= 0; }
+  };
   streakBoot();
   route();
   if (LDC.arrive) LDC.arrive();

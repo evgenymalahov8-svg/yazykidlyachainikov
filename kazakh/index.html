@@ -6,12 +6,12 @@
 <title>Казахский для чайников — Языки для чайников</title>
 <meta name="google-site-verification" content="9FLcp8ronQXt1HrMMBbQ4hMsTtxATs3dVO6RfaXjYgo" />
 <meta name="kz-build" content="1794761608" />
-<meta name="description" content="Казахский для чайников: бесплатный курс казахского языка с нуля за 30 дней. Алфавит, слова, фразы для дороги, магазина, аэропорта и простого разговора. Сайт сделала студентка, у которой нет денег на языковые курсы, но есть на ИИшку. Некоммерческий проект: только для развлечения и познавательных целей.">
+<meta name="description" content="Казахский для чайников: бесплатный курс казахского языка с нуля: 30 дней основного курса и продолжение до A2. Алфавит, слова, фразы для дороги, магазина, аэропорта и простого разговора. Сайт сделала студентка, у которой нет денег на языковые курсы, но есть на ИИшку. Некоммерческий проект: только для развлечения и познавательных целей.">
 <meta name="keywords" content="казахский для чайников, казахский язык с нуля, выучить казахский, казахский за 30 дней, казахский для начинающих">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Казахский для чайников">
-<meta property="og:description" content="Бесплатный курс казахского с нуля за 30 дней. Некоммерческий студенческий проект для развлечения и познавательных целей.">
+<meta property="og:description" content="Бесплатный курс казахского с нуля: 30 дней основного курса и продолжение до A2. Некоммерческий студенческий проект для развлечения и познавательных целей.">
 <meta property="og:locale" content="ru_RU">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -753,10 +753,10 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612061620">
-<script src="../assets/tools.js?v=202612061620"></script>
-<script src="../assets/firebase-config.js?v=202612061620"></script>
-<script src="../assets/account.js?v=202612061620"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612061800">
+<script src="../assets/tools.js?v=202612061800"></script>
+<script src="../assets/firebase-config.js?v=202612061800"></script>
+<script src="../assets/account.js?v=202612061800"></script>
 </head>
 <body>
 
@@ -804,6 +804,7 @@ window.PLACE_KZ = {
       <button class="icon-btn" id="sessExit" type="button" aria-label="Выйти из урока" data-ia="a_exit">✕</button>
       <div class="sess-bar" aria-hidden="true"><div id="sessBar"></div></div>
       <div class="sess-count" id="sessCount"></div>
+      <span id="sessFlag"></span>
     </div>
     <div class="sess-body" id="sessBody"></div>
     <div class="sess-foot">
@@ -3899,8 +3900,7 @@ window.PLACE_KZ = {
   let sched = load(K.sched, { days: [2, 4, 6], time: "19:00" });
   let prof = load(K.prof, { name: "" });
   let S = null; // текущий урок или тренировка
-  const navLang = typeof navigator !== "undefined" && navigator.language ? String(navigator.language).toLowerCase() : "ru";
-  setLang(load(K.lang, null) || (navLang.indexOf("en") === 0 ? "en" : "ru"));
+  setLang(load(K.lang, null) || "ru"); // интерфейс по умолчанию русский, как у других курсов; английский — только по кнопке EN
   // Игровые показатели хранятся отдельно от серии: потеря серии их не трогает
   let game = Object.assign(gameNew(), load(K.game, {}) || {});
   if (!game.log || typeof game.log !== "object") game.log = {};
@@ -4928,6 +4928,9 @@ window.PLACE_KZ = {
     c3b.appendChild(meter(lv.into, "xp"));
     c3b.appendChild(el("p", "notice-small", T("Награда за выполненные задания: блок урока, тест, ДЗ, тренировка. От серии не зависят и не сгорают.", "A reward for completed tasks: a lesson block, a test, homework, a training. They do not depend on the streak and are never lost.")));
     g.appendChild(c3b);
+    // Задания на сегодня, освоенные слова, работа над ошибками, анимации и звук (assets/platform.js)
+    const dz = el("div", "ldc-home"); g.appendChild(dz);
+    if (window.LDC && LDC.homeCards && window.LDCCourse) LDC.homeCards(dz, window.LDCCourse);
     const due = cardStats(DICT.map((e) => e.id)).due;
     const c4 = card(T("Быстрый доступ", "Quick access"));
     const q = el("div", "qlinks");
@@ -6423,6 +6426,18 @@ window.PLACE_KZ = {
     c.appendChild(r);
     box.appendChild(c);
   }
+  // Для «пути новичка» (assets/platform.js): знакомство с программой, пробный урок, первые очки
+  if (typeof window !== "undefined") window.LDCCourse = {
+    id: "kz", name: "Казахский для чайников",
+    program: ["Основной курс — 30 дней с нуля (A0 → A1+), дальше продолжение до A2: дни 31–60.", "Один урок в день, 75–90 минут: повторение → слова → грамматика → чтение и аудирование → разговор → письмо → тест.", "Ошибки попадают в «Работу над ошибками», а слова — в повторение по карточкам.", "Если вы уже немного знаете казахский, тест на уровень подскажет, с какого дня начать."],
+    start: () => { if (prog.done >= 1) location.hash = "#plan"; else startLesson(1); },
+    place: () => { location.hash = "#test"; },
+    done: () => prog.done || 0, points: () => game.xp || 0, session: () => S,
+    words: () => { const all = uniqWords(1, TOTAL); let seen = 0, learned = 0; all.forEach((w) => { const s = srs[w.kk]; if (s) { seen++; if (s.i >= 7) learned++; } }); return { total: all.length, seen: seen, learned: learned }; },
+    mistakes: () => ({ n: uniqWords(1, TOTAL).filter((w) => miss[w.kk] > 0).length, go: () => { location.hash = "#mistakes"; } }),
+    bonus: (n) => { game.xp += n; save(K.game, game); updateHeader(); },
+    calm: () => ["", "home", "plan", "next"].indexOf(location.hash.slice(1)) >= 0
+  };
   if (typeof window !== "undefined" && window.KZ_TEST) window.__kz = { S: () => S, startLesson, startHW, startPractice, switchLang, startTest, lessonPhases, speak, render: () => renderSession() };
 
   // ---------- Язык интерфейса ----------
@@ -6430,7 +6445,7 @@ window.PLACE_KZ = {
   function applyUI() {
     const en = LANG === "en";
     if (document.documentElement) document.documentElement.lang = LANG;
-    document.title = T("Казахский для чайников", "Kazakh for Beginners");
+    document.title = "Казахский для чайников — Языки для чайников";
     $$("[data-i]").forEach((n) => { if (n.dataset.ru == null) n.dataset.ru = n.innerHTML; n.innerHTML = en && UI_EN[n.dataset.i] ? UI_EN[n.dataset.i] : n.dataset.ru; });
     $$("[data-ip]").forEach((n) => { if (n.dataset.ruP == null) n.dataset.ruP = n.getAttribute("placeholder") || ""; n.setAttribute("placeholder", en && UI_EN[n.dataset.ip] ? UI_EN[n.dataset.ip] : n.dataset.ruP); });
     $$("[data-ia]").forEach((n) => { if (n.dataset.ruA == null) n.dataset.ruA = n.getAttribute("aria-label") || ""; n.setAttribute("aria-label", en && UI_EN[n.dataset.ia] ? UI_EN[n.dataset.ia] : n.dataset.ruA); });
@@ -6485,8 +6500,21 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612061620"></script>
+<script src="../assets/platform.js?v=202612061800"></script>
 <script>window.LDC && window.LDC.arrive();</script>
+<script>
+  // ⚑ — сообщить об ошибке в текущем задании урока, ДЗ или теста
+  (function () {
+    var slot = document.getElementById("sessFlag"); if (!slot || !window.LDC || !LDC.reportBtn) return;
+    var MODES = { lesson: "урок", hw: "ДЗ", test: "тест", practice: "практика", review: "повторение", miss: "работа над ошибками" };
+    slot.appendChild(LDC.reportBtn(function () {
+      var S = window.LDCCourse && LDCCourse.session ? LDCCourse.session() : null;
+      var where = S ? ((S.day ? "день " + S.day : "") + (S.mode ? " · " + (MODES[S.mode] || S.mode) : "") + (S.pos != null ? ", задание " + (S.pos + 1) : "")) : "";
+      var body = document.getElementById("sessBody"), fb = document.getElementById("sessFb");
+      return { where: where || "урок", task: LDC.clip(body && body.innerText, 400), answer: LDC.clip(fb && fb.innerText, 200) };
+    }));
+  })();
+</script>
 <script>if (window.LDCCheck) LDCCheck.card(document.getElementById("kzCheck"));</script>
 </body>
 </html>

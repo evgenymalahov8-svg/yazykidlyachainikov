@@ -14,6 +14,10 @@
   var path = location.pathname, SUB = /\/(kazakh|english|spanish|german|profile|dictor|support|languages)\//.exec(path);
   var ROOT = SUB ? "../" : "", PAGE = SUB ? SUB[1] : "home";
   var PROTECTED = /^(kazakh|english|spanish|german|profile|dictor)$/.test(PAGE);
+  // Гостевой режим: учиться без аккаунта; прогресс хранится только в этом браузере. Страница профиля всегда предлагает вход.
+  var GUEST = "ldc_guest";
+  function isGuest() { try { return window.localStorage.getItem(GUEST) === "1"; } catch (e) { return false; } }
+  var GATED = PROTECTED && !(PAGE !== "profile" && isGuest());
   var SYNC = /^(kz_v3|en_v1|es_v1|de_v1|ldc)_/;
   var SKIP = /(_probe|_broken|_acc|_rec)$|^ldc_arrive$|^ldcCheck|^ldc_sync/;
   var META = "ldc_sync_meta", LASTUID = "ldc_sync_uid", PUSH_MS = 8000;
@@ -172,7 +176,7 @@
     "#ldc-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483001;background:#141414;color:#fff;padding:12px 14px;max-width:92vw;font:600 14px/1.4 Manrope,system-ui,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:4px 4px 0 #ffcc1a}" +
     "#ldc-toast button{background:#ffcc1a;color:#141414;border:0;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}";
   var st = document.createElement("style"); st.textContent = css; (document.head || document.documentElement).appendChild(st);
-  if (PROTECTED) document.documentElement.classList.add("ldc-gate");
+  if (GATED) document.documentElement.classList.add("ldc-gate");
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function onReady(f) { if (document.body) f(); else document.addEventListener("DOMContentLoaded", f); }
@@ -230,6 +234,13 @@
       var priv = el("p", "lg-small"); priv.style.marginTop = "14px";
       priv.textContent = "Мы храним только вашу почту и прогресс обучения. Данные никому не передаются и не используются для рекламы. Аккаунт и все данные можно удалить в профиле.";
       c.appendChild(priv);
+      if (PAGE !== "profile") {
+        c.appendChild(el("div", "lg-or", "или"));
+        var gb = el("button", "lg-btn", "Учиться без регистрации (гость)"); gb.type = "button";
+        gb.onclick = function () { try { nSet.call(LS, GUEST, "1"); } catch (e) {} unlock(); renderHeaderLink(); };
+        c.appendChild(gb);
+        c.appendChild(el("p", "lg-small", "Гостевой режим: всё бесплатно и без аккаунта, но прогресс хранится только в этом браузере. Войти и сохранить его можно в любой момент."));
+      }
       var home = el("a", "lg-link", "← На главную"); home.href = ROOT + "index.html"; c.appendChild(home);
       function setMode(m) {
         mode = m; tIn.setAttribute("aria-pressed", m === "in"); tUp.setAttribute("aria-pressed", m === "up");
@@ -278,6 +289,10 @@
         var o = el("button", "lg-btn", "Учиться без синхронизации"); o.type = "button"; c.appendChild(o);
         c.appendChild(el("p", "lg-small", "Прогресс сохранится на этом устройстве и отправится в аккаунт, когда появится интернет."));
         o.onclick = unlock;
+      } else if (PAGE !== "profile") {
+        var gb = el("button", "lg-btn", "Учиться без регистрации (гость)"); gb.type = "button"; c.appendChild(gb);
+        c.appendChild(el("p", "lg-small", "Гостевой режим: прогресс хранится только в этом браузере."));
+        gb.onclick = function () { try { nSet.call(LS, GUEST, "1"); } catch (e) {} unlock(); renderHeaderLink(); };
       }
     });
   }
@@ -315,7 +330,8 @@
       var a = nav.querySelector(".ldc-acc-link");
       if (!a) { a = el("a", "ldc-acc-link"); nav.appendChild(a); }
       a.href = ROOT + "profile/index.html#account";
-      a.textContent = user ? "Аккаунт" : "Войти";
+      a.textContent = user ? "Аккаунт" : isGuest() ? "Гость · войти" : "Войти";
+      a.title = user ? "" : isGuest() ? "Гостевой режим: прогресс хранится только в этом браузере. Войдите, чтобы сохранить его в аккаунте." : "";
     });
   }
   function renderProfileCard() {
@@ -347,19 +363,19 @@
   }
 
   // ---------- запуск ----------
-  if (PROTECTED) showLoading("Проверяем вход…");
+  if (GATED) showLoading("Проверяем вход…");
   loadFirebase().then(function () {
     F.A.onAuthStateChanged(F.auth, function (u) {
       if (!u) {
         user = null; pulled = false; renderHeaderLink();
-        if (PROTECTED) showLogin(); return;
+        if (GATED) showLogin(); return;
       }
       var first = !user; user = u;
       if (!first) return;
       var prevUid = nGet.call(LS, LASTUID);
       if (prevUid && prevUid !== u.uid) { clearLocal(); }   // на устройстве был другой аккаунт
       try { nSet.call(LS, LASTUID, u.uid); } catch (e) {}
-      if (PROTECTED) showLoading();
+      if (GATED) showLoading();
       (prevUid ? Promise.resolve("remote") : chooseOnFirstLogin().catch(function () { return "remote"; })).then(function (choice) {
         if (choice === "local") markLocalNewest();
         return pull();
@@ -372,7 +388,7 @@
       }, function () { pulled = true; unlock(); renderHeaderLink(); renderProfileCard(); setStatus("error"); });
     });
   }, function () {
-    if (PROTECTED) showOffline(); else renderHeaderLink();
+    if (GATED) showOffline(); else renderHeaderLink();
   });
 
   // при уходе со страницы — отправить сразу; при возвращении — проверить, не было ли занятий на другом устройстве
