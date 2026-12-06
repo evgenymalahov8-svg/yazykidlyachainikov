@@ -120,4 +120,42 @@ input[type="range"] { -webkit-appearance: auto; appearance: auto; }
 .fx-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
 .fx-rate > span { width: 100%; font-weight: 700; }
 html.ldc-noanim *, html.ldc-noanim *::before, html.ldc-noanim *::after { animation: none !important; transition: none !important; }
-html.ldc-noanim .fx-layer { display: none; }
+/* Занятие: оставшееся время, «Сохранено», перерыв */
+.ldc-eta { flex: none; font: 9px/1.4 "Press Start 2P", "Courier New", monospace; color: #1f7a5a; white-space: nowrap; }
+.ldc-saved { position: fixed; right: 12px; bottom: 12px; z-index: 950; background: #3dbe4a; color: #fff; border: 3px solid #111; box-shadow: 3px 3px 0 #111; padding: 6px 10px; font: 9px/1.4 "Press Start 2P", "Courier New", monospace; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s steps(2), transform .2s steps(2); }
+.ldc-saved.on { opacity: 1; transform: none; }
+.ob-break { background: #eefbf0; }
+@media (max-width: 420px) { .ldc-eta { font-size: 8px; } }
+/* Разбор ошибки: перевод вашего и правильного ответа */
+.why-tr { border-left: 4px solid #ffcc1a; padding-left: 8px; }
+/* Похожие звуки и слова */
+.sim-sub { margin: 0 0 12px; }
+.sim-h { font-family: "Press Start 2P", "Courier New", monospace; font-size: 12px; line-height: 1.6; margin: 18px 0 8px; text-transform: uppercase; }
+.sim-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.sim-card { background: #fff; border: 3px solid #111; box-shadow: 4px 4px 0 #111; padding: 10px 12px; color: #111; }
+.sim-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 16px; }
+.sim-row b { font-size: 18px; }
+.sim-play { flex: none; width: 34px; height: 34px; border: 2px solid #111; background: #ffcc1a; color: #111; cursor: pointer; font: inherit; }
+.sim-tip { margin: 8px 0 0; font-size: 14px; color: #333; border-top: 2px dashed #ccc; padding-top: 6px; }
+.sim-quiz { margin: 20px 0 8px; }
+.sim-quiz .ob-btn { margin: 6px 8px 6px 0; }
+.sim-opts { display: flex; flex-wrap: wrap; }
+.sim-opts .ob-btn { min-width: 130px; font-size: 17px; }
+.sim-q { font-weight: 700; margin: 0 0 8px; }
+.sim-ok { background: #3dbe4a !important; color: #fff !important; }
+.sim-bad { background: #ff7a8a !important; }
+.sim-fb { margin: 8px 0; }
+.sim-opts .ob-btn, .sim-quiz .ob-btn[lang] { font: 700 18px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; text-transform: none; }
+/* Бытовые диалоги */
+.dlg-card { background: #fff; color: #111; border: 3px solid #111; box-shadow: 4px 4px 0 #111; padding: 10px 14px; margin: 0 0 14px; }
+.dlg-card summary { cursor: pointer; font-weight: 800; font-size: 18px; padding: 4px 0; }
+.dlg-lines { margin: 8px 0; }
+.dlg-line { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-top: 1px dashed #ccc; }
+.dlg-line.dlg-b { padding-left: 22px; }
+.dlg-line b, .dlg-cue b { display: block; font-size: 17px; }
+.dlg-ru { display: block; color: #555; font-size: 14px; }
+.dlg-cue .dlg-ru { display: inline; }
+.dlg-hide .dlg-lines .dlg-ru { display: none; }
+.dlg-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.dlg-opts { display: grid; gap: 8px; }
+.dlg-opts .ob-btn { font: 600 16px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; text-transform: none; text-align: left; }

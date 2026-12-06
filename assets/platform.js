@@ -70,13 +70,13 @@
       hello: "Сәлем!", lvl: "С нуля до A2 · 60 дней", note: "алфавит и звуки, словарь, сленг, ситуации",
       progress: { key: "kz_v3_progress", field: "done", total: 60 }, theme: "#6fc6f2" },
     { id: "en", name: "Английский", course: "Английский для чайников", path: "english/index.html", status: "open",
-      hello: "Hello!", lvl: "С нуля до B1 · 50 уровней + C1", note: "IPA, британский и американский, сленг, IELTS",
+      hello: "Hello!", lvl: "С нуля до B1 · 50 уровней + курс C1", note: "IPA, британский и американский, сленг, IELTS",
       progress: { key: "en_v1_progress", field: "done", total: 50 }, theme: "#1b1f4b" },
     { id: "de", name: "Немецкий", course: "Немецкий для чайников", path: "german/index.html", status: "open",
-      hello: "Hallo!", lvl: "С нуля до B1 · 30 уровней", note: "по DaF kompakt: Германия и Австрия, артикли, du и Sie, Goethe",
+      hello: "Hallo!", lvl: "С нуля до B1 · готово 10 из 30 уровней", note: "по DaF kompakt: Германия и Австрия, артикли, du и Sie, Goethe",
       progress: { key: "de_v1_progress", field: "done", total: 30 }, theme: "#dd0000" },
     { id: "es", name: "Испанский", course: "Испанский для чайников", path: "spanish/index.html", status: "open",
-      hello: "¡Hola!", lvl: "С нуля · 30 уровней", note: "Испания и Латинская Америка, tú и usted, сленг, DELE",
+      hello: "¡Hola!", lvl: "С нуля · готово 10 из 30 уровней", note: "Испания и Латинская Америка, tú и usted, сленг, DELE",
       progress: { key: "es_v1_progress", field: "done", total: 30 }, theme: "#aa151b" },
     { id: "ja", name: "Японский", course: "Японский для чайников", path: "", status: "soon", hello: "こんにちは", theme: "#bc002d" },
     { id: "more", name: "Новый язык", course: "", path: "", status: "soon", hello: "…", theme: "#a77bff" }
@@ -395,6 +395,142 @@
     box.appendChild(grid);
   }
 
+  // ---------- Похожие звуки и слова: сравнение и мини-тест ----------
+  // [слово 1, значение, слово 2, значение, подсказка]
+  var SIMILAR = {
+    kz: { voice: "kk-KZ", sounds: [
+      ["қол", "рука", "көл", "озеро", "Қ — глубокий звук у самого горла, к — почти русское «к». Вместе с согласной меняется и гласная: о — ө."],
+      ["ұн", "мука", "үн", "голос", "Ұ — короткое твёрдое «у», ү — мягкое, как немецкое ü: губы вперёд, язык вперёд."],
+      ["өт", "проходи; желчь", "от", "огонь", "Ө — мягкое «о», как немецкое ö. О — обычное русское «о»."],
+      ["мең", "родинка", "мен", "я", "Ң — носовой звук, как в английском sing: язык не касается зубов."],
+      ["әр", "каждый", "ар", "совесть, честь", "Ә — широкое мягкое «э», почти как в английском cat. А — обычное «а»."]],
+    words: [
+      ["ет", "мясо", "ит", "собака", "Одна буква — и совсем другое слово."],
+      ["қыз", "девушка, дочь", "қыс", "зима", "З звонкое, с глухое: на конце слова их легко перепутать на слух."],
+      ["кеше", "вчера", "кешке", "вечером", "Кешке — это кеш (вечер) + окончание -ке."],
+      ["жол", "дорога", "жыл", "год", "О и ы: «Жаңа жыл» — Новый год, «Жолың болсын!» — счастливого пути."],
+      ["көп", "много", "көк", "синий; зелень", "П и к на конце: көп адам — много людей, көк аспан — синее небо."],
+      ["бас", "голова", "бес", "пять", "Твёрдое а и мягкое е меняют и смысл, и окончания: басым, бесеу."],
+      ["тіл", "язык", "тіс", "зуб", "Тілім — мой язык, тісім ауырады — у меня болит зуб."]] },
+    en: { voice: "en-GB", sounds: [
+      ["ship", "корабль", "sheep", "овца", "/ɪ/ — короткий и расслабленный, /iː/ — долгий и напряжённый, губы в улыбке."],
+      ["bad", "плохой", "bed", "кровать", "/æ/ — рот широко открыт, почти «э-а»; /e/ — обычное «э»."],
+      ["full", "полный", "fool", "дурак", "/ʊ/ — короткий, /uː/ — долгий, губы вперёд."],
+      ["think", "думать", "sink", "раковина; тонуть", "/θ/ — кончик языка между зубами; /s/ — обычное «с»."],
+      ["west", "запад", "vest", "майка (UK), жилет (US)", "/w/ — губы трубочкой, зубы не касаются губы; /v/ — верхние зубы на нижней губе."]],
+    words: [
+      ["then", "потом", "than", "чем", "Bigger than me — больше, чем я. First…, then… — сначала…, потом…"],
+      ["quite", "довольно, вполне", "quiet", "тихий", "Quiet — два слога: qui-et."],
+      ["lose", "терять, проигрывать", "loose", "свободный, болтающийся", "Lose с одной o и звуком /z/, loose — с двумя o и звуком /s/."],
+      ["its", "его, её (о предмете)", "it's", "это (= it is)", "Апостроф = пропущенная буква: it's = it is. Its — как his и her."],
+      ["thirteen", "тринадцать", "thirty", "тридцать", "-teen — ударение на конце (thir-TEEN), -ty — в начале (THIR-ty)."],
+      ["borrow", "брать взаймы", "lend", "давать взаймы", "Can I borrow your pen? — Можно взять твою ручку? Can you lend me…? — Одолжишь мне…?"],
+      ["say", "сказать (что-то)", "tell", "сказать (кому-то), рассказать", "Say something, tell somebody: She told me… / She said that…"]] },
+    es: { voice: "es-ES", sounds: [
+      ["pero", "но", "perro", "собака", "Одно r между гласными — один удар языка, rr — раскатистое."],
+      ["caro", "дорогой", "carro", "машина (Лат. Америка), тележка", "То же правило r / rr."],
+      ["casa", "дом", "caza", "охота", "В Испании z звучит как английское th, в Латинской Америке — как «с», и слова звучат одинаково."],
+      ["papa", "картофель (Лат. Америка); Папа Римский", "papá", "папа", "Ударение показывает знак ´: PA-pa — pa-PÁ."]],
+    words: [
+      ["cansado", "уставший", "casado", "женатый", "Одна буква n: Estoy cansado — я устал. Estoy casado — я женат."],
+      ["hombre", "мужчина, человек", "hambre", "голод", "Tengo hambre — я голоден (дословно «имею голод»)."],
+      ["si", "если", "sí", "да", "Знак ´ различает слова: Si quieres… — Если хочешь… Sí, claro — Да, конечно."],
+      ["tu", "твой", "tú", "ты", "Tu casa — твой дом. Tú eres… — ты…"],
+      ["el", "(артикль)", "él", "он", "El libro — книга. Él es mi amigo — он мой друг."],
+      ["éxito", "успех", "salida", "выход", "Ложный друг: éxito похож на английское exit, но значит «успех»."]] },
+    de: { voice: "de-DE", sounds: [
+      ["schon", "уже", "schön", "красивый", "Ö — как «ё» без «й» в начале: губы трубочкой, язык как для «э»."],
+      ["Kuchen", "пирог", "Küche", "кухня", "U и ü, а ещё ch: после u — «х» в горле, после ü — мягкое «хь»."],
+      ["Stadt", "город", "Staat", "государство", "В Stadt короткое а, в Staat долгое."],
+      ["Tier", "животное", "Tür", "дверь", "I — обычное «и», ü — «и» с губами трубочкой."],
+      ["Rat", "совет", "Rad", "колесо", "Звучат одинаково: на конце слова d оглушается в «т». Различаем по смыслу и написанию."]],
+    words: [
+      ["wer", "кто", "wo", "где", "Ловушка: wer похоже на английское where, но значит «кто»."],
+      ["zahlen", "платить", "zählen", "считать", "Zahlen, bitte! — Счёт, пожалуйста! Ich zähle bis zehn — я считаю до десяти."],
+      ["lesen", "читать", "lösen", "решать (задачу)", "E и ö: ein Problem lösen — решить проблему."],
+      ["bekommen", "получать", "werden", "становиться", "Ложный друг: bekommen похоже на английское become, но значит «получать»."],
+      ["Gift", "яд", "Geschenk", "подарок", "Ложный друг: английское gift — подарок, немецкое Gift — яд."]] }
+  };
+  function simSay(t, lang) {
+    try { var ss = window.speechSynthesis; if (!ss) return; ss.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = lang; u.rate = 0.8;
+      var v = ss.getVoices().filter(function (x) { return String(x.lang).toLowerCase().replace("_", "-").indexOf(lang.slice(0, 2).toLowerCase()) === 0; })[0]; if (v) u.voice = v; ss.speak(u); } catch (e) {}
+  }
+  function similar(box, id) {
+    var D = SIMILAR[id]; if (!box || !D) return;
+    var lang = id === "kz" ? "kk" : id;
+    box.innerHTML = "";
+    var h = obEl("div", "sim");
+    h.appendChild(obEl("p", "sim-sub", "Пары, которые легко перепутать на слух или на письме. Нажмите ▶, чтобы послушать, и сравните. В конце — мини-тест из 10 вопросов."));
+    [["Похожие звуки", D.sounds], ["Похожие слова и ложные друзья", D.words]].forEach(function (sec) {
+      h.appendChild(obEl("h3", "sim-h", sec[0]));
+      var list = obEl("div", "sim-list");
+      sec[1].forEach(function (r) {
+        var c = obEl("div", "sim-card");
+        [[r[0], r[1]], [r[2], r[3]]].forEach(function (x) {
+          var row = obEl("div", "sim-row"), b = obEl("button", "sim-play", "▶"); b.type = "button"; b.setAttribute("aria-label", "Послушать: " + x[0]);
+          b.addEventListener("click", function () { simSay(x[0], D.voice); });
+          row.appendChild(b); var w = obEl("b", null, obEsc(x[0])); w.lang = lang; row.appendChild(w); row.appendChild(obEl("span", null, "— " + obEsc(x[1])));
+          c.appendChild(row);
+        });
+        c.appendChild(obEl("p", "sim-tip", obEsc(r[4])));
+        list.appendChild(c);
+      });
+      h.appendChild(list);
+    });
+    var qz = obEl("div", "sim-quiz"), start = obEl("button", "ob-btn primary", "► Мини-тест: 10 вопросов"); start.type = "button";
+    start.addEventListener("click", function () { simQuiz(qz, D, lang); });
+    qz.appendChild(start); h.appendChild(qz);
+    box.appendChild(h);
+  }
+  function simQuiz(qz, D, lang) {
+    var all = D.sounds.concat(D.words), qs = [];
+    for (var i = 0; i < 10; i++) { var r = all[Math.floor(Math.random() * all.length)], k = Math.random() < 0.5 ? 0 : 2; qs.push({ r: r, k: k, listen: D.sounds.indexOf(r) >= 0 && Math.random() < 0.5 }); }
+    var pos = 0, ok = 0;
+    function show() {
+      qz.innerHTML = "";
+      if (pos >= qs.length) {
+        qz.appendChild(obEl("p", "sim-res", "Правильно: <b>" + ok + " из " + qs.length + "</b>. " + (ok >= 8 ? "Отлично — пары не путаются!" : "Послушайте пары ещё раз и пройдите тест снова: вопросы каждый раз новые.")));
+        var again = obEl("button", "ob-btn primary", "► Ещё раз"); again.type = "button"; again.addEventListener("click", function () { simQuiz(qz, D, lang); }); qz.appendChild(again);
+        return;
+      }
+      var q = qs[pos], r = q.r, right = r[q.k];
+      qz.appendChild(obEl("p", "sim-q", "Вопрос " + (pos + 1) + " из " + qs.length + ": " + (q.listen ? "какое слово прозвучало?" : "как сказать «" + obEsc(r[q.k + 1]) + "»?")));
+      if (q.listen) { var pl = obEl("button", "ob-btn", "▶ Послушать ещё раз"); pl.type = "button"; pl.addEventListener("click", function () { simSay(right, D.voice); }); qz.appendChild(pl); setTimeout(function () { simSay(right, D.voice); }, 200); }
+      var row = obEl("div", "sim-opts"), fb = obEl("p", "sim-fb"); fb.setAttribute("aria-live", "polite");
+      [r[0], r[2]].sort(function () { return Math.random() - 0.5; }).forEach(function (o) {
+        var b = obEl("button", "ob-btn", obEsc(o)); b.type = "button"; b.lang = lang;
+        b.addEventListener("click", function () {
+          row.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+          var good = o === right; if (good) ok++;
+          b.classList.add(good ? "sim-ok" : "sim-bad");
+          fb.innerHTML = (good ? "Верно! " : "Не то: правильно <b>" + obEsc(right) + "</b>. ") + obEsc(r[0]) + " — " + obEsc(r[1]) + ", " + obEsc(r[2]) + " — " + obEsc(r[3]) + ".";
+          var nx = obEl("button", "ob-btn primary", "Дальше"); nx.type = "button"; nx.addEventListener("click", function () { pos++; show(); }); qz.appendChild(nx); nx.focus();
+        });
+        row.appendChild(b);
+      });
+      qz.appendChild(row); qz.appendChild(fb);
+    }
+    show();
+  }
+
+  // ---------- Что сейчас в разработке ----------
+  var DEV = [
+    ["de", "Немецкий", "Готово 10 из 30 уровней основного курса (A0 → A1). Следующие — уровни 11–30, затем продолжение до B1."],
+    ["es", "Испанский", "Готово 10 из 30 уровней основного курса (A0 → A1). Следующие — уровни 11–30, затем продолжение до B1."],
+    ["en", "Английский · курс C1", "Основной курс до B1 готов целиком. Для C1 готово 40 из 60 уроков (модули 1–4), сейчас пишем модуль 5."],
+    ["kz", "Казахский", "Все 60 дней до A2 готовы. Следующие — дни 61–70 «Учёба», начало B1."],
+    ["ja", "Японский", "В планах: новый чайник на полке. Программа пока заваривается."]
+  ];
+  function renderDev(box) {
+    if (!box) return;
+    var h = '<h2 class="dev-h">Сейчас в разработке</h2><p class="dev-sub">Курсы растут: новые уровни появляются прямо на сайте, пройденный прогресс при этом не сбрасывается.</p><ul class="dev-list">';
+    DEV.forEach(function (d) {
+      var l = LANGS.filter(function (x) { return x.id === d[0]; })[0] || {};
+      h += '<li><span class="dev-flag" style="background:' + (l.theme || "#ffcc1a") + '"></span><b>' + d[1] + "</b><span>" + d[2] + "</span></li>";
+    });
+    box.innerHTML = h + "</ul>";
+  }
+
   // ---------- Путь новичка: 5 шагов ----------
   // 1 выбор языка → 2 знакомство с программой → 3 бесплатный пробный урок → 4 первые очки → 5 предложение сохранить прогресс.
   // Состояние в ldc_onboard: { step, lang, intro: {kz: true}, pts, done, guest, off }.
@@ -610,5 +746,50 @@
   }
   if (!document.getElementById || !/\/(kazakh|english|spanish|german)\//.test(location.pathname)) {} else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", courseInit); else setTimeout(courseInit, 0);
 
-  window.LDC = { fx: fxGet, fxSet: fxSet, fxPanel: fxPanel, homeCards: homeCards, report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
+  // ---------- Занятие: сколько осталось, перерыв через 25–30 минут, индикатор сохранения ----------
+  // Движок курса зовёт LDC.tick({ left: минут осталось }) на каждом новом шаге урока, ДЗ или теста — после того как шаг сохранён.
+  var STUDY = "ldc_study", BREAK_AFTER = 27 * 60 * 1000, IDLE = 4 * 60 * 1000;
+  function studyGet() { var o; try { o = JSON.parse(sessionStorage.getItem(STUDY) || "null"); } catch (e) {} return o || { t0: 0, last: 0, acc: 0, asked: 0 }; }
+  function studySet(o) { try { sessionStorage.setItem(STUDY, JSON.stringify(o)); } catch (e) {} }
+  function savedFlash() {
+    var b = document.querySelector(".ldc-saved");
+    if (!b) { b = obEl("div", "ldc-saved", "✓ Сохранено"); b.setAttribute("role", "status"); b.setAttribute("aria-live", "polite"); document.body.appendChild(b); }
+    b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+    clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove("on"); }, 1400);
+  }
+  function breakAsk(o) {
+    if (document.querySelector(".ob-layer")) return;
+    var mins = Math.round(o.acc / 60000);
+    obModal("Пора сделать перерыв", "<p>Ты занимаешься уже <b>" + mins + " минут</b> подряд. Короткий перерыв на 5 минут помогает лучше запомнить материал: встань, разомнись, попей воды, посмотри вдаль.</p><p class='ob-note'>Прогресс сохранён — урок продолжится с этого же задания.</p>",
+      [["Перерыв 5 минут", "primary", function () { breakTimer(5 * 60); }], ["Продолжить", "ghost", function () {}]], "ob-break");
+  }
+  function breakTimer(sec) {
+    var end = Date.now() + sec * 1000;
+    var lay = obModal("Перерыв", "<p class='ob-big ldc-bt'>5:00</p><p>Встань, потянись, посмотри в окно. Когда таймер закончится, можно продолжать.</p>", [["Вернуться к уроку", "primary", function () { clearInterval(iv); }]], "ob-break");
+    var out = lay.querySelector(".ldc-bt");
+    var iv = setInterval(function () {
+      var l = Math.max(0, Math.round((end - Date.now()) / 1000));
+      out.textContent = Math.floor(l / 60) + ":" + ("0" + l % 60).slice(-2);
+      if (!l) { clearInterval(iv); out.textContent = "Готово!"; }
+      if (!document.body.contains(lay)) clearInterval(iv);
+    }, 500);
+  }
+  function tick(info) {
+    info = info || {};
+    var now = Date.now(), o = studyGet();
+    if (!o.last || now - o.last > IDLE) { o.t0 = now; o.acc = 0; o.asked = 0; } else o.acc += now - o.last;
+    o.last = now; studySet(o);
+    savedFlash();
+    var cnt = document.querySelector(".sess-count, #sessCount");
+    if (cnt && cnt.parentNode) {
+      var eta = cnt.parentNode.querySelector(".ldc-eta");
+      if (!eta) { eta = obEl("span", "ldc-eta"); cnt.parentNode.insertBefore(eta, cnt.nextSibling); }
+      var left = info.left;
+      eta.textContent = left == null ? "" : left < 1 ? "⏱ < 1 мин" : "⏱ ~" + Math.round(left) + " мин";
+      eta.title = left == null ? "" : "Примерно столько осталось до конца";
+    }
+    if (o.acc >= BREAK_AFTER && !o.asked) { o.asked = 1; studySet(o); setTimeout(function () { breakAsk(o); }, 600); }
+  }
+
+  window.LDC = { tick: tick, renderDev: renderDev, similar: similar, fx: fxGet, fxSet: fxSet, fxPanel: fxPanel, homeCards: homeCards, report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
 })();

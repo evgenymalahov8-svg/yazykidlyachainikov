@@ -153,6 +153,9 @@
     "#ldc-gate .lg-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;margin:0 0 10px;border:3px solid #141414;background:#fff;color:#141414;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 #141414}" +
     "#ldc-gate .lg-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}" +
     "#ldc-gate .lg-btn.pri{background:#ffcc1a}" +
+    "#ldc-gate .lg-guest{background:#e9fbe9;border:3px dashed #1b7a32;padding:12px 12px 4px;margin:4px 0 6px}" +
+    "#ldc-gate .lg-btn.lg-gbtn{background:#3dbe4a;color:#fff;font-size:17px;min-height:54px}" +
+    "#ldc-gate .lg-btn.lg-gbtn:hover{background:#2fa83c}" +
     "#ldc-gate .lg-btn[disabled]{opacity:.55;cursor:default}" +
     "#ldc-gate .lg-or{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:#666;font-size:13px}" +
     "#ldc-gate .lg-or:before,#ldc-gate .lg-or:after{content:'';flex:1;border-top:2px dashed #bbb}" +
@@ -217,6 +220,17 @@
       var c = gate(), mode = "in";
       c.appendChild(el("h1", null, "Войдите, чтобы учиться"));
       c.appendChild(el("p", null, "Прогресс сохраняется в аккаунте — он одинаковый на телефоне, планшете и компьютере."));
+      // гостевой вход — первым и заметно: можно начать сразу, без почты и пароля
+      if (PAGE !== "profile") {
+        var gbox = el("div", "lg-guest");
+        var gb = el("button", "lg-btn lg-gbtn"); gb.type = "button";
+        gb.innerHTML = "<span aria-hidden='true'>►</span><span>Начать без регистрации</span>";
+        gb.onclick = function () { try { nSet.call(LS, GUEST, "1"); } catch (e) {} unlock(); renderHeaderLink(); };
+        gbox.appendChild(gb);
+        gbox.appendChild(el("p", "lg-small", "Гостевой режим: всё бесплатно и без аккаунта, прогресс хранится в этом браузере. Войти и перенести его в аккаунт можно в любой момент."));
+        c.appendChild(gbox);
+        c.appendChild(el("div", "lg-or", "или войдите, чтобы прогресс был на всех устройствах"));
+      }
       var g = el("button", "lg-btn pri"); g.type = "button";
       g.innerHTML = "<svg width='20' height='20' viewBox='0 0 48 48' aria-hidden='true'><path fill='#EA4335' d='M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z'/><path fill='#4285F4' d='M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z'/><path fill='#FBBC05' d='M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z'/><path fill='#34A853' d='M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z'/></svg><span>Войти через Google</span>";
       c.appendChild(g);
@@ -234,13 +248,6 @@
       var priv = el("p", "lg-small"); priv.style.marginTop = "14px";
       priv.textContent = "Мы храним только вашу почту и прогресс обучения. Данные никому не передаются и не используются для рекламы. Аккаунт и все данные можно удалить в профиле.";
       c.appendChild(priv);
-      if (PAGE !== "profile") {
-        c.appendChild(el("div", "lg-or", "или"));
-        var gb = el("button", "lg-btn", "Учиться без регистрации (гость)"); gb.type = "button";
-        gb.onclick = function () { try { nSet.call(LS, GUEST, "1"); } catch (e) {} unlock(); renderHeaderLink(); };
-        c.appendChild(gb);
-        c.appendChild(el("p", "lg-small", "Гостевой режим: всё бесплатно и без аккаунта, но прогресс хранится только в этом браузере. Войти и сохранить его можно в любой момент."));
-      }
       var home = el("a", "lg-link", "← На главную"); home.href = ROOT + "index.html"; c.appendChild(home);
       function setMode(m) {
         mode = m; tIn.setAttribute("aria-pressed", m === "in"); tUp.setAttribute("aria-pressed", m === "up");
@@ -290,7 +297,7 @@
         c.appendChild(el("p", "lg-small", "Прогресс сохранится на этом устройстве и отправится в аккаунт, когда появится интернет."));
         o.onclick = unlock;
       } else if (PAGE !== "profile") {
-        var gb = el("button", "lg-btn", "Учиться без регистрации (гость)"); gb.type = "button"; c.appendChild(gb);
+        var gb = el("button", "lg-btn lg-gbtn", "► Учиться без регистрации (гость)"); gb.type = "button"; c.appendChild(gb);
         c.appendChild(el("p", "lg-small", "Гостевой режим: прогресс хранится только в этом браузере."));
         gb.onclick = function () { try { nSet.call(LS, GUEST, "1"); } catch (e) {} unlock(); renderHeaderLink(); };
       }

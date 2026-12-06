@@ -74,7 +74,7 @@
       r.appendChild(btn(last ? "► Повторная проверка (другие задания)" : "► Начать тест", "primary", start));
       r.appendChild(btn("Я совсем с нуля — к уроку 1", "", function () { data = load(KEY) || data; data.zero = true; save(KEY, data); cfg.goLesson(1); }));
       c.appendChild(r); box.appendChild(c);
-      if (last) { box.appendChild(el("h2", "pl-h2", "Последний результат")); box.appendChild(resultCard(last, data.attempts[data.attempts.length - 2])); }
+      if (last) { box.appendChild(el("h2", "pl-h2", "Последний результат")); box.appendChild(resultCard(last, data.attempts[data.attempts.length - 2], "last")); }
     }
 
     function start() {
@@ -174,7 +174,7 @@
         var r = el("div", "row pl-row");
         if (rec > cfg.done() + 1) { r.appendChild(btn("► Проверить пропущенное и начать с " + UG1 + " " + rec, "primary", function () { skipCheck(rec); })); r.appendChild(btn("Начать с " + UG1 + " 1", "", function () { cfg.goLesson(1); })); }
         else r.appendChild(btn("► К " + (UN.dat || "уроку") + " " + Math.max(cfg.done() + 1, 1), "primary", function () { cfg.goLesson(Math.max(cfg.done() + 1, 1)); }));
-        r.appendChild(btn("Пройти ещё раз позже", "", intro));
+        if (actions !== "last") r.appendChild(btn("Пройти ещё раз позже", "", intro));
         c.appendChild(r);
       }
       return c;

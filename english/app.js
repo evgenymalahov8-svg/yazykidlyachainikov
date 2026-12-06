@@ -89,6 +89,61 @@
   function courseWordCount() { return Object.keys(WMAP).length; }
   function wordsOf(L) { return L.w.map(function (w) { return WMAP[w[0]].lesson === L.id ? WMAP[w[0]] : { en: w[0], uk: w[1], us: w[2] || w[1], ru: w[3], ex: w[4], exru: w[5], lesson: L.id }; }); }
   function ru1(w) { return w.ru.split(/[;,]/)[0].trim(); }
+  // Перевод для разбора ошибки: слово курса → русский, русский → слово курса
+  var RUMAP = {}; ALLW.forEach(function (w) { w.ru.split(/[;,]/).forEach(function (r) { r = r.trim().toLowerCase(); if (r && !RUMAP[r]) RUMAP[r] = w.en; }); });
+  function gloss(x) {
+    if (x == null) return "";
+    var k = String(x).trim().replace(/[.!?]+$/, ""), w = WMAP[k] || WMAP[k.toLowerCase()];
+    return w ? w.ru.split(";")[0].trim() : RUMAP[k.toLowerCase()] || "";
+  }
+  function editDist(a, b) {
+    a = String(a).toLowerCase(); b = String(b).toLowerCase();
+    if (Math.abs(a.length - b.length) > 3) return 9;
+    var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; }
+    return d[a.length][b.length];
+  }
+  // Проверка своего текста: оформление, слова не из курса и (в английском) частые ошибки согласования.
+  // Это подсказки: на баллы не влияют, потому что сайт знает не все слова и не все конструкции.
+  var IS_EN = !!window.EN && EN === window.EN, VOC = null;
+  function vocab() {
+    if (VOC) return VOC; VOC = {};
+    var add = function (t) { (String(t || "").toLowerCase().match(/[a-zà-ÿßñ']+/g) || []).forEach(function (w) { VOC[w] = 1; }); };
+    ALLW.forEach(function (w) { add(w.en); add(w.ex); });
+    LESSONS.forEach(function (L) { (L.s || []).forEach(function (x) { add(x[0]); }); if (L.d && L.d.l) L.d.l.forEach(function (x) { add(Array.isArray(x) ? x.join(" ") : x); }); (L.speak || []).forEach(function (x) { add(x[0]); add(x[2]); }); if (L.g && L.g.html) add(String(L.g.html).replace(/<[^>]+>/g, " ")); });
+    return VOC;
+  }
+  function writeHints(text) {
+    var t = String(text).trim(), out = [];
+    if (!t) return "";
+    if (t[0] !== t[0].toUpperCase()) out.push("Начинайте предложение с большой буквы.");
+    if (!/[.!?…]$/.test(t)) out.push("Ставьте в конце точку или вопросительный знак.");
+    if (IS_EN) {
+      var low = " " + t.toLowerCase().replace(/[’]/g, "'") + " ", G = [
+        [/\bi (is|are)\b/, "С I нужен am: I am."], [/\b(he|she|it) (are|am)\b/, "С he / she / it нужен is."], [/\b(we|they|you) (is|am)\b/, "С we / you / they нужен are."],
+        [/\b(he|she|it) (don't|have)\b/, "С he / she / it — doesn't и has: she doesn't, he has."], [/\b(i|we|they|you) (doesn't|has)\b/, "С I / you / we / they — don't и have."],
+        [{ test: function (x) { var m, re = /\b(does|doesn't|did|didn't) (\w+)(?: (\w+))?/g, subj = { he: 1, she: 1, it: 1, you: 1, they: 1, we: 1, i: 1 }, ok = { is: 1, was: 1, has: 1, this: 1, bus: 1, yes: 1, us: 1, always: 1, perhaps: 1, sometimes: 1, plus: 1, class: 1, glass: 1, miss: 1, kiss: 1, pass: 1, guess: 1, dress: 1, less: 1, across: 1, address: 1, business: 1, his: 1, its: 1, as: 1, focus: 1, discuss: 1, cross: 1, express: 1, possess: 1, process: 1, stress: 1, bless: 1, confess: 1, impress: 1, toss: 1, boss: 1 }; while ((m = re.exec(x))) { var v = subj[m[2]] ? m[3] || "" : m[2]; if (/s$/.test(v) && !ok[v]) return true; } return false; } }, "После does / did глагол без -s: Does she like…?"],
+        [/\b(don't|doesn't|didn't|never) (never|nothing|nobody|no)\b/, "В английском одно отрицание в предложении: I never drink, I don't drink anything."],
+        [/\bi (am|'m) (work|live|study|like|go|have)\b/, "Am не ставят перед обычным глаголом: I work (или I am working)."]];
+      G.forEach(function (g) { if (g[0].test(low) && out.indexOf(g[1]) < 0) out.push(g[1]); });
+    }
+    if (IS_EN) {
+      var V = vocab(), unk = [];
+      (t.toLowerCase().match(/[a-z']+/g) || []).forEach(function (w) { var b = w.replace(/'s$/, ""); if (b.length > 2 && !V[w] && !V[b] && !V[b.replace(/(es|s|ed|ing|ly)$/, "")] && !V[b.replace(/(ed|ing)$/, "e")] && unk.indexOf(w) < 0 && unk.length < 4) unk.push(w); });
+      if (unk.length) out.push("Этих слов нет в курсе — проверьте написание: " + unk.join(", ") + ".");
+    }
+    return out.length ? "<span class='why why-tr'>Подсказки: " + esc(out.join(" ")) + "</span>" : "";
+  }
+  // Короткий разбор ошибки: что значит ваш ответ и что значит правильный
+  function mistakeNote(st, right, given) {
+    if (given == null || given === "" || right == null || String(given).toLowerCase() === String(right).toLowerCase()) return "";
+    var g = gloss(given), r = gloss(right), t;
+    if (r && r.toLowerCase() === String(right).toLowerCase()) r = "";
+    if (g) t = "Ваш ответ «" + esc(given) + "»" + (g ? " — это «" + esc(g) + "»" : "") + ". Правильный «" + esc(right) + "»" + (r ? " — это «" + esc(r) + "»" : "") + ".";
+    else if (st.k === "type" && editDist(given, right) <= 2) t = "Почти: похоже на опечатку. Сравните по буквам: «" + esc(given) + "» → «" + esc(right) + "».";
+    else if (st.k === "build") t = "Сравните порядок слов: ваш вариант «" + esc(given) + "».";
+    else if (st.listen) t = "Нажмите «Медленнее» и послушайте ещё раз — сравните «" + esc(given) + "» и «" + esc(right) + "».";
+    return t ? "<span class='why why-tr'>" + t + "</span>" : "";
+  }
   function learnedWords() { return ALLW.filter(function (w) { return srs[w.en]; }); }
 
   // ---------- проверка ответов ----------
@@ -289,6 +344,9 @@
   ];
   var SERVICE = [["support", "Поддержка · Support"], ["studio", "Студия озвучки"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
   if (C1L.length) MENU.forEach(function (sec) { if (sec[0] === "Дополнительные курсы") sec[1].splice(1, 0, ["c1", "Продвинутый курс C1"]); });
+  // «Похожие звуки и слова» — общий модуль платформы (assets/platform.js)
+  var COURSE_ID = "en_v1_".slice(0, 2);
+  MENU.forEach(function (sec) { if (sec[0] === "Практика") { sec[1].push(["dialogs", "Бытовые диалоги"]); sec[1].push(["similar", "Похожие звуки и слова"]); } });
   var HEART_SVG = '<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="' + HEART.map(function (r, y) { return r.split("").map(function (c, x) { return c === "1" ? "M" + x + " " + y + "h1v1h-1z" : ""; }).join(""); }).join("") + '"/></svg>';
   var menuSecs = [], menuLinks = [];
   var menuBtn = $("#menuBtn"), drawer = $("#drawer"), scrim = $("#scrim");
@@ -324,6 +382,8 @@
   var S = null;
   var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: viewStudio, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
   if (C1L.length) ROUTES.c1 = function (v) { viewC1(v); };
+  ROUTES.dialogs = function (v) { pageHead(v, "Бытовые диалоги", "Кафе, магазин, дорога, аптека, такси и телефон: слушайте, читайте перевод и тренируйтесь отвечать."); var d = el("div"); v.appendChild(d); if (window.LDCDialogs) LDCDialogs.render(d, COURSE_ID); };
+  ROUTES.similar = function (v) { pageHead(v, "Похожие звуки и слова", "Пары, которые легко перепутать: звуки, слова с разницей в одну букву и ложные друзья."); var d = el("div"); v.appendChild(d); if (window.LDC && LDC.similar) LDC.similar(d, COURSE_ID); };
   function route() {
     var hs = location.hash.slice(1) || "home";
     if (synth) synth.cancel();
@@ -337,9 +397,11 @@
       var id = +m[1];
       if (!LES(id)) { location.replace(id > 1000 ? "#c1" : "#map"); return; }
       if (!isOpen(id)) { toast(lvName(id) + " откроется, когда вы пройдёте " + lvLow(id - 1) + "."); location.replace(id > 1000 ? "#c1" : "#map"); return; }
-      if (!S || S.kind !== "level" || S.id !== id) S = levelSession(id);
+      var gx = examGate(id);
+      if (gx) { if (!S || S.kind !== "exam" || S.gate !== id) S = examSession(gx, id); }
+      else if (!S || S.kind !== "level" || S.id !== id) S = levelSession(id);
       markMenu("map"); renderSession();
-    } else if (hs === "train" && S && (S.kind === "train" || S.kind === "hw")) {
+    } else if (hs === "train" && S && (S.kind === "train" || S.kind === "hw" || S.kind === "exam")) {
       renderSession();
     } else {
       if (hs !== "train") S = null; else if (!S) { location.replace("#map"); return; }
@@ -376,7 +438,7 @@
     var L0 = LESSONS[nx - 1];
     txt.appendChild(el("h3", null, allDone ? "Well done" + (name ? ", " + name : "") + "!" : prog.done === 0 && !Object.keys(prog.resume).length ? "Hello" + (name ? ", " + name : "") + "!" : "Welcome back" + (name ? ", " + name : "") + "!"));
     txt.appendChild(el("p", null, allDone ? "Все " + TOTAL + " уровней пройдены. Повторяйте карточки и тренируйтесь — так слова не забудутся." :
-      prog.done === 0 && !Object.keys(prog.resume).length ? "Я — чайник-путешественник. Пройдём английский с нуля: 30 уровней основного курса в 5 мирах, а потом продолжение до B1. В каждом уровне — слова, звуки, грамматика, аудирование, практика и босс-тест." :
+      prog.done === 0 && !Object.keys(prog.resume).length ? "Я — чайник-путешественник. Пройдём английский с нуля: 30 уровней основного курса в 5 мирах, а потом продолжение до B1. " + (C1L.length ? "Для тех, у кого уже B2, есть отдельный курс C1: 60 уроков в 6 модулях. " : "") + "В каждом уровне — слова, звуки, грамматика, аудирование, практика и босс-тест." :
       "Следующий уровень: " + nx + ". " + L0.en + " — " + L0.ru + "."));
     var r = el("div", "row");
     r.appendChild(aBtn("#level-" + nx, allDone ? "► Повторить уровень " + TOTAL : prog.done || prog.resume[nx] ? "► Продолжить" : "► Начать", "primary"));
@@ -424,12 +486,25 @@
   function viewMap(v) {
     var nx = nextLevel();
     var head = el("div", "city-head"); pageHead(head, "Карта уровней", "Уровни 1–30 — основной курс до A2. Дальше — продолжение до B1: модули 1–2 (уровни 31–50) уже открыты, остальные появятся по очереди."); v.appendChild(head);
+    if (C1L.length) v.appendChild(el("p", "notice-small", "Курс C1 не входит в эти уровни: это отдельный курс для тех, у кого уже B2, — 60 уроков в 6 модулях (готово " + C1L.length + "). Он в меню «Дополнительные курсы → Продвинутый курс C1»."));
     if (prog.gapLessons && prog.gapLessons.length) {
       var gc = card("Темы для повторения после теста");
       gc.appendChild(el("p", null, "Тест показал, что эти темы из пропущенных уровней стоит подтянуть. Задания по ним уже добавлены в «Тренировку → Работа над ошибками», а правило можно перечитать на уровне."));
       var gl = el("div", "row"); prog.gapLessons.forEach(function (id) { var L = LESSONS[id - 1]; if (L) gl.appendChild(aBtn("#level-" + id, "Уровень " + id + ": " + L.g.t, "small")); }); gc.appendChild(gl);
       var gr = el("div", "row"); gr.appendChild(btn("Всё повторил(а) — скрыть", "small", function () { prog.gapLessons = []; saveAll(); gc.remove(); })); gc.appendChild(gr);
       head.appendChild(gc);
+    }
+    if (EXAMS.length) {
+      var ec = card("Экзамены между ступенями");
+      ec.appendChild(el("p", "notice-small", "После каждой ступени — экзамен: 30 заданий без подсказок, нужно " + Math.round(EXAM_PASS * 100) + "%. Экзамен открывает первый уровень следующей ступени."));
+      var er = el("div", "row");
+      EXAMS.forEach(function (e) {
+        var best = (prog.exams || {})[e.id], can = CHECK() || !!prog.passed[e.to] || prog.placed > e.to;
+        var label = "Экзамен " + e.id + " · уровни " + e.from + "–" + e.to + (best != null ? " · " + best + "%" + (examOk(e) ? " ✓" : "") : "");
+        if (can) er.appendChild(btn(label, examOk(e) ? "small" : "primary small", function () { S = examSession(e, 0); location.hash = "#train"; }));
+        else { var lb = btn(label + " · после уровня " + e.to, "small"); lb.disabled = true; er.appendChild(lb); }
+      });
+      ec.appendChild(er); head.appendChild(ec);
     }
     GOAL_IDS = {}; if (window.LDCPlace && LDCPlace.goalLessons) LDCPlace.goalLessons("en_v1_place").forEach(function (t) { GOAL_IDS[t[0]] = 1; });
     EN.worlds.forEach(function (W, wi) {
@@ -447,8 +522,9 @@
         b.appendChild(el("span", "lbl", L.en));
         if (passed) b.appendChild(el("span", "stars", "★★★".slice(0, prog.passed[L.id]) + "☆☆☆".slice(prog.passed[L.id])));
         else if (st !== "locked" && prog.resume[L.id]) b.appendChild(el("span", "node-badge", "начат"));
+        if (st !== "locked" && !passed && examGate(L.id)) b.appendChild(el("span", "node-badge", "экзамен"));
         if (GOAL_IDS[L.id]) b.appendChild(el("span", "node-goal", "для цели"));
-        b.addEventListener("click", function () { if (st === "locked") toast("Уровень " + L.id + " откроется после уровня " + (L.id - 1) + "."); else location.hash = "#level-" + L.id; });
+        b.addEventListener("click", function () { if (st === "locked") toast("Уровень " + L.id + " откроется после уровня " + (L.id - 1) + ". Если вы уже знаете язык, пройдите «Тест на уровень»: после короткой проверки пропущенного он откроет уровни до рекомендованного.", 6000); else location.hash = "#level-" + L.id; });
         grid.appendChild(b);
       });
       u.appendChild(grid); v.appendChild(u);
@@ -480,6 +556,20 @@
     });
     return n ? out.slice(0, n) : out;
   }
+  // Новые слова в предложениях: пример слова с пропуском, варианты — слова той же пятёрки
+  function gapTasks(g) {
+    var out = [];
+    g.forEach(function (w) {
+      if (!w.ex || out.length >= 3) return;
+      var re = new RegExp("(^|[^A-Za-zÀ-ÿ'])(" + w.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?=[^A-Za-zÀ-ÿ']|$)", "i");
+      if (!re.test(w.ex)) return;
+      var others = shuffle(g.filter(function (x) { return x.en !== w.en && !re.test(" " + x.en + " "); })).slice(0, 3).map(function (x) { return x.en; });
+      if (others.length < 2) return;
+      var opts = shuffle([w.en].concat(others));
+      out.push({ k: "choice", kicker: "Вставьте новое слово" + (w.exru ? ": «" + w.exru + "»" : " в предложение"), q: w.ex.replace(re, "$1___"), opts: opts, a: opts.indexOf(w.en), wkey: w.en, why: w.ex + " — " + w.exru });
+    });
+    return out;
+  }
   function gramTask(t, L) {
     // [c, prompt, "a|b|c", idx, why] · [t, ru, "ans1|ans2", why] · [b, en, ru, why]
     if (t[0] === "c") { var o = t[2].split("|"), right = o[t[3]], sh = shuffle(o); return { k: "choice", kicker: "Выберите вариант", q: t[1], opts: sh, a: sh.indexOf(right), why: t[4], gkey: L.id + ":" + t[1], gid: L.id }; }
@@ -496,9 +586,11 @@
   }
   function reviewTasks(L, n) {
     var d = today();
-    var due = ALLW.filter(function (w) { return w.lesson < L.id && srs[w.en] && srs[w.en].due <= d; });
+    // сначала все слова, которым пора на повторение (самые давние — первыми), потом слова уровней 1, 3, 7, 14 и 30 назад
+    var due = ALLW.filter(function (w) { return w.lesson < L.id && srs[w.en] && srs[w.en].due <= d; }).sort(function (a, b) { return srs[a.en].due - srs[b.en].due; }).slice(0, n);
+    [1, 3, 7, 14, 30].forEach(function (k) { if (due.length >= n) return; var pw = ALLW.filter(function (w) { return w.lesson === L.id - k && due.indexOf(w) < 0; }); due = due.concat(pick(pw, 1)); });
     if (due.length < n) due = due.concat(pick(ALLW.filter(function (w) { return w.lesson < L.id && due.indexOf(w) < 0; }), n - due.length));
-    return wordTasks(pick(due, n), L).map(function (t) { t.kicker = "Повторение: " + t.kicker.toLowerCase(); return t; });
+    return wordTasks(shuffle(due.slice(0, n)), L).map(function (t) { t.kicker = "Повторение: " + t.kicker.toLowerCase(); return t; });
   }
 
   function levelSession(id) {
@@ -506,18 +598,20 @@
     var B = [];
     // 0. Разминка: повторение прошлых слов (интервалы 1-3-7-14 дней) и грамматики уровней id-1, id-3, id-7, id-14
     if (id > 1) {
-      var rsteps = [{ k: "info", kicker: "Разминка · 5 минут", title: "Сначала вспомним прошлое", html: "<p>Слова и правила из прошлых уровней возвращаются через 1, 3, 7 и 14 дней. Ошибочные — раньше, уверенные — реже. Отвечайте без подсказок.</p>" }];
-      rsteps = rsteps.concat(reviewTasks(L, 5));
-      [1, 3, 7, 14].forEach(function (d) { var P0 = LES(id - d); if (P0) { var t = gramTask(pick(P0.g.tasks, 1)[0], P0); if (t) { t.kicker = "Повторение · " + lvLow(P0.id); rsteps.push(t); } } });
+      var nDue = ALLW.filter(function (w) { return w.lesson < id && srs[w.en] && srs[w.en].due <= today(); }).length;
+      var rsteps = [{ k: "info", kicker: "Обязательное повторение", title: "Сначала вспомним прошлое", html: "<p>Каждое слово возвращается через 1, 3, 7, 14 и 30 дней. Ошибка — и слово вернётся завтра, правильный ответ — интервал растёт. Правила повторяем из уровней на 1, 3, 7, 14 и 30 назад.</p>" + (nDue ? "<p><b>Сегодня пора повторить слов: " + nDue + ".</b> Отвечайте без подсказок.</p>" : "<p>Отвечайте без подсказок.</p>") }];
+      rsteps = rsteps.concat(reviewTasks(L, Math.min(10, Math.max(5, nDue))));
+      [1, 3, 7, 14, 30].forEach(function (d) { var P0 = LES(id - d); if (P0) { var t = gramTask(pick(P0.g.tasks, 1)[0], P0); if (t) { t.kicker = "Повторение · " + lvLow(P0.id); rsteps.push(t); } } });
       var PV = LES(id - 1); if (PV && PV.speak) { var sq = pick(PV.speak, 1)[0]; rsteps.push({ k: "aloud", soft: true, kicker: "Повторение вслух · " + lvLow(PV.id), q: sq[0], ru: sq[1], sample: sq[2] }); }
       B.push({ id: "review", steps: rsteps });
     }
     // 1. Слова: знакомство по 5 слов → сразу практика
-    var wsteps = [{ k: "info", kicker: lvName(L.id) + " · " + (L.task ? "новые слова" : "цель"), title: L.task ? "Слова из диалога" : L.en + " — " + L.ru, html: (L.task ? "<p>Вы уже слышали эти слова в диалоге. Теперь разберём каждое.</p>" : "<p>" + L.goal + "</p>") + "<p class='muted'>10 слов: слушайте каждое сначала в вашем варианте, потом во втором, смотрите транскрипцию. После каждых пяти слов — практика.</p>" }];
+    var wsteps = [{ k: "info", kicker: lvName(L.id) + " · " + (L.task ? "новые слова" : "цель"), title: L.task ? "Слова из диалога" : L.en + " — " + L.ru, html: (L.task ? "<p>Вы уже слышали эти слова в диалоге. Теперь разберём каждое.</p>" : "<p>" + L.goal + "</p>") + "<p class='muted'>" + ws.length + " слов: слушайте каждое сначала в вашем варианте, потом во втором, смотрите транскрипцию. После каждых пяти слов — практика.</p>" }];
     [g1, g2].forEach(function (g) {
       g.forEach(function (w) { wsteps.push({ k: "word", w: w }); });
       if (g.length >= 3) wsteps.push({ k: "match", kicker: "Соедините пары", pairs: g.map(function (w) { return [w.en, ru1(w)]; }) });
       wsteps = wsteps.concat(wordTasks(shuffle(g), L));
+      wsteps = wsteps.concat(gapTasks(shuffle(g)));
     });
     B.push({ id: "words", steps: wsteps });
     // 2. Звуки
@@ -571,12 +665,47 @@
     var tb = B.filter(function (bl) { return bl.id !== "review"; })[0];
     if (tb) {
       var th = "<p><b>Цель уровня:</b> " + esc(L.task || L.goal || (L.en + " — " + L.ru)) + "</p><p>Прочитайте спокойно: дальше все задания — на эти слова и это правило. В заданиях на грамматику правило можно открыть кнопкой «📖 Правило».</p>";
-      th += "<h3>Новые слова</h3><table class='theory-words'>" + ws.map(function (w) { return "<tr><td lang='en'><b>" + esc(w.en) + "</b></td><td>" + esc(ru1(w)) + "</td></tr>"; }).join("") + "</table>";
+      th += "<h3>Новые слова (" + ws.length + ")</h3><table class='theory-words'>" + ws.map(function (w) { return "<tr><td lang='en'><b>" + esc(w.en) + "</b></td><td>" + esc(ru1(w)) + "</td></tr>"; }).join("") + "</table>";
       th += "<h3>Правило: " + L.g.t + "</h3>" + L.g.html;
       tb.steps.unshift({ k: "info", kicker: "Теория перед практикой", title: "Что будет в уровне " + L.id, html: th });
     }
     var startBlock = Math.min(prog.resume[id] || 0, B.length - 1);
     return { kind: "level", id: id, L: L, blocks: B, bi: startBlock, pos: 0, queue: B[startBlock].steps.slice(), first: {}, retried: {}, ok: 0, total: 0, bossOk: 0, bossTotal: 0, mistakes: [] };
+  }
+  // ---------- Промежуточные экзамены между уровнями (EN.exams: { id, from, to }) ----------
+  // Экзамен открывает первый уровень следующей ступени. 30 заданий без подсказок, нужно 75%.
+  var EXAMS = EN.exams || [], EXAM_PASS = 0.75;
+  function examBefore(id) { for (var i = 0; i < EXAMS.length; i++) if (EXAMS[i].to + 1 === id) return EXAMS[i]; return null; }
+  function examOk(e) { return ((prog.exams || {})[e.id] || 0) >= EXAM_PASS * 100; }
+  function examGate(id) { var e = examBefore(id); return e && LES(id) && !CHECK() && !prog.passed[id] && !(prog.placed >= id) && !examOk(e) ? e : null; }
+  function examSession(e, gate) {
+    var lv = []; for (var i = e.from; i <= e.to; i++) if (LES(i)) lv.push(LES(i));
+    var steps = [], ws = ALLW.filter(function (w) { return w.lesson >= e.from && w.lesson <= e.to && !w.pack; });
+    var Lx = LES(e.to);
+    steps = steps.concat(wordTasks(pick(ws, 10), Lx));
+    pick(lv, 12).forEach(function (L) { var g = gramTask(pick(L.g.tasks, 1)[0], L); if (g) { g.kicker = "Грамматика · " + lvLow(L.id); steps.push(g); } });
+    pick(lv, 8).forEach(function (L, i) { var s1 = pick(L.s, 1)[0]; if (s1) steps.push(i % 2 ? { k: "build", kicker: "Соберите предложение", ru: s1[1], en: s1[0] } : { k: "type", kicker: "Переведите", q: s1[1], answers: [s1[0]].concat(s1[2] ? s1[2].split("|") : []) }); });
+    steps = shuffle(steps); steps.forEach(function (x) { x.boss = true; });
+    steps.unshift({ k: "info", kicker: "Экзамен уровня " + e.id, title: "Экзамен " + e.id + " · уровни " + e.from + "–" + e.to, html: (gate ? "<p class='notice'>Уровни " + e.from + "–" + e.to + " пройдены — это ступень " + e.id + ". Перед уровнем " + gate + " сдайте экзамен: он проверяет, что база держится и можно идти дальше.</p>" : "") + "<p>" + (steps.length) + " заданий: слова, грамматика из разных уровней, перевод и сборка предложений. Без подсказок и повторов.</p><p>Нужно <b>" + Math.round(EXAM_PASS * 100) + "%</b>. Не получилось — повторите темы и пересдайте: вопросы каждый раз новые.</p>" });
+    return { kind: "exam", title: "Экзамен " + e.id + " · уровни " + e.from + "–" + e.to, back: "#map", exam: e, gate: gate || 0, blocks: [{ id: "exam", steps: steps }], bi: 0, pos: 0, queue: steps.slice(), first: {}, retried: {}, ok: 0, total: 0, bossOk: 0, bossTotal: 0, mistakes: [] };
+  }
+  function renderExamFinish() {
+    var e = S.exam, acc = S.bossTotal ? S.bossOk / S.bossTotal : 0, pct = Math.round(acc * 100), pass = acc >= EXAM_PASS;
+    prog.exams = prog.exams || {}; var first = !examOk(e);
+    prog.exams[e.id] = Math.max(prog.exams[e.id] || 0, pct);
+    if (pass && first) addXp(80);
+    touchStreak(); saveAll();
+    var v = finishShell(), c = card(null, "finish");
+    c.appendChild(el("h2", null, pass ? "Экзамен " + e.id + " сдан!" : "Экзамен пока не сдан"));
+    c.appendChild(el("p", null, pass ? (LES(e.to + 1) ? "Уровень " + (e.to + 1) + " открыт." : "Это итог ступени " + e.id + ".") : "Нужно " + Math.round(EXAM_PASS * 100) + "%. Повторите слова и правила уровней " + e.from + "–" + e.to + " и попробуйте снова — вопросы будут другие."));
+    c.appendChild(el("span", "stat", "Результат: " + pct + "%")); if (pass && first) c.appendChild(el("span", "stat", "+80 XP"));
+    var r = el("div", "row"); r.style.justifyContent = "center";
+    if (pass && LES(e.to + 1)) r.appendChild(btn("► Уровень " + (e.to + 1), "primary", function () { var h = "#level-" + (e.to + 1); if (location.hash === h) { S = levelSession(e.to + 1); renderSession(); } else location.hash = h; }));
+    else if (!pass) r.appendChild(btn("► Пересдать", "primary", function () { S = examSession(e, S.gate); renderSession(); }));
+    r.appendChild(aBtn("#map", "Карта")); c.appendChild(r);
+    v.appendChild(c);
+    if (S.mistakes.length) v.appendChild(mistakesCard(S.mistakes));
+    if (pass) confetti();
   }
   function trainSession(title, steps, back) {
     return { kind: "train", title: title, blocks: [{ id: "train", steps: steps }], bi: 0, pos: 0, queue: steps.slice(), first: {}, retried: {}, ok: 0, total: 0, mistakes: [], back: back || "#practice" };
@@ -606,6 +735,8 @@
         task: LDC.clip(body.innerText, 400), answer: LDC.clip(fb.innerText, 200) };
     }));
     view.appendChild(top);
+    // сколько примерно осталось: по плановому времени уровня (или 25 с на шаг в тренировках и ДЗ)
+    if (window.LDC && LDC.tick) setTimeout(function () { LDC.tick({ left: S.kind === "level" ? (EN.lessonMin || 35) * (1 - overallPct()) : Math.max(0, S.queue.length - S.pos) * 25 / 60 }); }, 0);
     var body = el("div", "sess-body");
     body.appendChild(el("span", "blk", S.kind === "level" ? lvName(S.id) + " · блок " + (S.bi + 1) + " из " + S.blocks.length + " · " + BLOCK_NAMES[blk.id] : S.title));
     view.appendChild(body);
@@ -640,7 +771,7 @@
       }
       fb.className = "fb " + (ok ? "ok" : "bad");
       fb.innerHTML = (ok ? pickOne(["Верно!", "Отлично!", "Так держать!", "Great!"]) : "Неверно." + (right ? " Правильно: <b>" + esc(right) + "</b>" : "")) +
-        (why ? "<span class='why'>" + why + "</span>" : "") + (!ok && !st.boss && !st.hw ? "<span class='why'>Похожее задание вернётся через пару вопросов.</span>" : "");
+        (why ? "<span class='why'>" + why + "</span>" : "") + (!ok ? mistakeNote(st, right, given) : "") + (!ok && !st.boss && !st.hw ? "<span class='why'>Похожее задание вернётся через пару вопросов.</span>" : "");
       setAct("Дальше", true, next);
       act.focus();
     }
@@ -799,7 +930,7 @@
         var r1 = stat(); ta.disabled = true;
         var part = st.pts * (Math.min(1, r1.words / st.minW) * 0.5 + Math.min(1, r1.used / st.minUse) * 0.5);
         var ok = r1.words >= st.minW && r1.used >= st.minUse;
-        result(ok, null, (ok ? "Требования выполнены. " : "Не хватает: " + (r1.words < st.minW ? "слов (" + r1.words + "/" + st.minW + ") " : "") + (r1.used < st.minUse ? "слов урока (" + r1.used + "/" + st.minUse + ")" : "") + ". ") + "Пример: <i lang='en'>" + esc(st.model) + "</i>", Math.round(part * 10) / 10);
+        result(ok, null, (ok ? "Требования выполнены. " : "Не хватает: " + (r1.words < st.minW ? "слов (" + r1.words + "/" + st.minW + ") " : "") + (r1.used < st.minUse ? "слов урока (" + r1.used + "/" + st.minUse + ")" : "") + ". ") + "Пример: <i lang='en'>" + esc(st.model) + "</i>" + writeHints(ta.value), Math.round(part * 10) / 10);
       });
     } else if (st.k === "aloud") {
       var qh = el("h2", null, esc(st.q)); qh.lang = "en"; body.appendChild(qh);
@@ -837,6 +968,7 @@
     var blk = S.blocks[S.bi];
     if (S.kind === "train") { renderTrainFinish(); return; }
     if (S.kind === "hw") { renderHwFinish(); return; }
+    if (S.kind === "exam") { renderExamFinish(); return; }
     var id = S.id;
     touchStreak();
     if (blk.id !== "boss") {
@@ -914,7 +1046,8 @@
   }
 
   // ---------- интервальное повторение (оценки как в казахском) ----------
-  var IVL = [0, 1, 3, 7, 14, 30, 60];
+  // Интервалы повторения: 1, 3, 7, 14 и 30 дней (дальше — раз в 30 дней)
+  var IVL = [0, 1, 3, 7, 14, 30];
   function srsAdd(en) { if (!srs[en]) { srs[en] = { b: 0, due: today() }; save(K.srs, srs); } }
   function srsTouch(en, ok) { var s = srs[en] || { b: 0, due: today() }; s.b = ok ? Math.min(s.b + 1, IVL.length - 1) : 0; s.due = today() + IVL[s.b]; srs[en] = s; }
   function srsGrade(en, g) {
@@ -1215,7 +1348,7 @@
     r.appendChild(btn("▶ Проверить голос", "", function () { var r0 = settings.rate; settings.rate = +rate.value; speak("Hello! Nice to meet you.", acc.value); settings.rate = r0; }));
     c.appendChild(r); c.appendChild(out); v.appendChild(c);
     var b = card("Резервная копия прогресса");
-    b.appendChild(el("p", null, "Прогресс сохраняется в аккаунте, отдельно для каждого курса, и синхронизируется между устройствами. Код — запасной вариант: скопируйте его и сохраните в заметках, на другом устройстве вставьте код и нажмите «Загрузить»."));
+    b.appendChild(el("p", null, "Сайт сохраняет каждый шаг: прерванный уровень или ДЗ продолжится с того же задания. В аккаунте прогресс хранится отдельно для каждого курса и синхронизируется между устройствами. Код — запасной вариант: скопируйте его и сохраните в заметках, на другом устройстве вставьте код и нажмите «Загрузить»."));
     var ta = el("textarea", "pg-field"); ta.rows = 4; ta.setAttribute("aria-label", "Код прогресса"); b.appendChild(ta);
     var out2 = el("p", "notice-small"), ask = el("div");
     var r2 = el("div", "row");
@@ -1429,7 +1562,7 @@
   }
   // Продвинутый курс C1: модули, готовые уроки и домашние задания
   function viewC1(v) {
-    pageHead(v, "Продвинутый курс C1", "Для тех, у кого уже B2: 6 модулей по 10 уроков. Продвинутая грамматика, академический и деловой английский, живая речь, критическое мышление и подготовка к IELTS 7+ и CAE.");
+    pageHead(v, "Продвинутый курс C1", "Отдельный курс для тех, у кого уже B2: 60 уроков в 6 модулях по 10. Он не входит в 50 уровней основного курса и проходится после них или вместо них, если ваш уровень уже B2. Продвинутая грамматика, академический и деловой английский, живая речь, критическое мышление и подготовка к IELTS 7+ и CAE.");
     var nd = C1L.filter(function (L) { return prog.passed[L.id]; }).length;
     var s0 = el("div", "soon-box"); s0.appendChild(el("p", null, "Готовы уроки 1–" + C1L.length + " (" + (C1L.length > 10 ? "модули 1–" + Math.ceil(C1L.length / 10) : "модуль 1") + "). Остальные модули пишутся и будут открываться по очереди. Тексты курса ещё не проверил носитель языка: если заметите ошибку, напишите в поддержку.")); v.appendChild(s0);
     var c0 = card("Ваш прогресс в курсе C1"); c0.appendChild(statGrid([[nd + " / " + C1L.length, "уроков пройдено"], [C1L.reduce(function (a, L) { return a + (prog.passed[L.id] || 0); }, 0) + " ★", "звёзд"]])); c0.appendChild(meter(nd / Math.max(1, C1L.length) * 100));
@@ -1486,7 +1619,8 @@
     var L = LES(id), ws = wordsOf(L), steps = [];
     pick(ws, 5).forEach(function (w) { steps.push({ k: "type", hw: true, kicker: "ДЗ · лексика: напишите по-английски", q: w.ru, answers: [w.en], wkey: w.en, pts: 6, why: w.en + " " + w.uk }); });
     var gt = L.g.tasks.filter(function (t) { return t[0] === "t"; }).map(function (t) { return { k: "type", hw: true, kicker: "ДЗ · грамматика: переведите", q: t[1], answers: t[2].split("|"), why: t[3], pts: 6 }; });
-    var gc = L.g.tasks.filter(function (t) { return t[0] === "c" && t[1].indexOf("___") >= 0; }).map(function (t) { var o = t[2].split("|"); return { k: "type", hw: true, kicker: "ДЗ · грамматика: впишите пропущенное", q: t[1], answers: [t[1].replace("___", o[t[3]])], why: t[4], pts: 6, gapWord: o[t[3]] }; });
+    // ДЗ «впишите пропущенное»: засчитываем и само слово, и всё предложение целиком
+    var gc = L.g.tasks.filter(function (t) { return t[0] === "c" && t[1].indexOf("___") >= 0; }).map(function (t) { var o = t[2].split("|"); return { k: "type", hw: true, kicker: "ДЗ · грамматика: впишите пропущенное", q: t[1], answers: [o[t[3]], t[1].replace("___", o[t[3]])], why: t[4], pts: 6, gapWord: o[t[3]] }; });
     steps = steps.concat(pick(gt, 2), pick(gc, 5 - Math.min(2, gt.length)));
     var tr = L.s.map(function (s) { return { k: "type", hw: true, kicker: "ДЗ · перевод предложения", q: s[1], answers: [s[0]].concat(s[2] ? s[2].split("|") : []), why: "Образец: " + s[0], pts: 20 / L.s.length }; });
     steps = steps.concat(tr);
@@ -1647,10 +1781,12 @@
   if (window.LDCPlace && LDCPlace.setup) LDCPlace.setup("en_v1_place", { unit: "уровень", total: TOTAL, lessonMin: EN.lessonMin || 35, totalLabel: EN.totalLabel,
     titles: EN.goalTitles || LESSONS.map(function (L) { return [L.id, L.en + " — " + L.ru, L.topic + " " + L.ru + " " + L.en]; }),
     ready: function (id) { return !!LESSONS[id - 1]; }, done: function () { return prog.done; }, goals: EN.goals, order: EN.goalOrder });
+  // Сколько уровней задумано в курсе (у испанского и немецкого часть ещё пишется)
+  var PLANNED = Math.max(TOTAL, (EN.worlds || []).reduce(function (m, W) { return Math.max(m, (W.plan || []).reduce(function (a, x) { return Math.max(a, x[0] || 0); }, 0)); }, 0));
   // Для «пути новичка» (assets/platform.js): знакомство с программой, пробный урок, первые очки
   window.LDCCourse = {
     id: K.prog.slice(0, 2), name: document.title.split(" — ")[0],
-    program: ["Курс с нуля: " + TOTAL + " уровней, они открываются по порядку." + (EN.c1lessons && EN.c1lessons.length ? " После них — продвинутый курс C1." : ""),
+    program: ["Курс с нуля: " + (PLANNED > TOTAL ? "готово " + TOTAL + " из " + PLANNED + " уровней" : TOTAL + " уровней") + ", они открываются по порядку." + (C1L.length ? " После них — отдельный продвинутый курс C1: 60 уроков в 6 модулях." : ""),
       "Один уровень — около " + (EN.lessonMin || 35) + " минут: слова с произношением, правило с заданиями, диалог на слух, практика и тест.",
       "Ошибки попадают в «Работу над ошибками», а после каждого уровня есть домашнее задание.",
       "Если вы уже немного знаете язык, тест на уровень подскажет, с какого уровня начать."],
@@ -1665,5 +1801,5 @@
   streakBoot();
   route();
   if (LDC.arrive) LDC.arrive();
-  window.__EN = { cur: function () { return S && S.queue[S.pos]; }, LESSONS: LESSONS, ALLW: ALLW, norm: norm, checkTyped: checkTyped, levelSession: levelSession, gramTask: gramTask };
+  window.__EN = { cur: function () { return S && S.queue[S.pos]; }, LESSONS: LESSONS, ALLW: ALLW, norm: norm, checkTyped: checkTyped, levelSession: levelSession, gramTask: gramTask, writeHints: writeHints, vocab: vocab };
 })();

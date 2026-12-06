@@ -153,7 +153,7 @@ window.DE = window.DE || { lessons: [] };
         "<tr><td>ihr (вы, друзья)</td><td>seid</td><td>wohn<b>t</b></td><td>komm<b>t</b></td></tr>" +
         "<tr><td>sie, Sie (они; вы вежливо)</td><td>sind</td><td>wohn<b>en</b></td><td>komm<b>en</b></td></tr></table>" +
         "<div class='why'><b>Как образуются формы?</b> Отбросьте <b>-en</b> от словарной формы (wohn-en) и добавьте окончание лица. Глагол <b>sein</b> неправильный — его формы нужно просто запомнить, как русские «есть, был».</div>" +
-        "<h3>Глагол — на втором месте</h3><p>В утверждении и в вопросе с вопросительным словом спрягаемый глагол всегда <b>второй</b>: <i>Ich <b>komme</b> aus Almaty. Woher <b>kommst</b> du? Heute <b>wohne</b> ich in Berlin.</i></p>" +
+        "<h3>Глагол — на втором месте</h3><p>В утверждении и в вопросе с вопросительным словом спрягаемый глагол всегда <b>второй</b>: <i>Ich <b>komme</b> aus Almaty. Woher <b>kommst</b> du? Heute <b>wohne</b> ich in Berlin.</i> Союзы und, aber, oder, denn места не занимают: <i>Ich lerne Deutsch, <b>aber</b> ich <b>spreche</b> wenig.</i> В придаточных (с dass, weil) порядок другой — это будет на уровне A2.</p>" +
         "<div class='why'><b>Почему «Heute wohne ich», а не «Heute ich wohne»?</b> Второе место занимает глагол, а не подлежащее. Если первым стоит другое слово (heute — сегодня), подлежащее уходит за глагол.</div>" +
         "<h3>Вопрос «да/нет» — глагол первым</h3><p><i>Du wohnst in Wien.</i> → <i><b>Wohnst</b> du in Wien?</i> Ответ: <i>Ja. / Nein, ich wohne in Graz.</i></p>" +
         "<p class='brk'>Перед профессией и национальностью артикль не нужен: Ich bin Student. Woher? — aus + страна или город: aus Kasachstan, aus Wien.</p>",
