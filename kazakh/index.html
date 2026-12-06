@@ -753,10 +753,10 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612062130">
-<script src="../assets/tools.js?v=202612062130"></script>
-<script src="../assets/firebase-config.js?v=202612062130"></script>
-<script src="../assets/account.js?v=202612062130"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612062330">
+<script src="../assets/tools.js?v=202612062330"></script>
+<script src="../assets/firebase-config.js?v=202612062330"></script>
+<script src="../assets/account.js?v=202612062330"></script>
 </head>
 <body>
 
@@ -2516,7 +2516,10 @@ window.PLACE_KZ = {
     }
     return out;
   }
-  const TESTS = [["w1", 1, 7], ["w2", 8, 14], ["w3", 15, 21], ["w4", 22, 30], ["final", 1, 30], ["w5", 31, 40], ["fin2", 31, 40], ["w6", 41, 50], ["fin3", 41, 50], ["w7", 51, 60], ["fin4", 51, 60]];
+  const TESTS = [["w1", 1, 7], ["w2", 8, 14], ["w3", 15, 21], ["w4", 22, 30], ["final", 1, 30], ["exA1", 1, 30], ["w5", 31, 40], ["fin2", 31, 40], ["w6", 41, 50], ["fin3", 41, 50], ["w7", 51, 60], ["fin4", 51, 60], ["exA2", 31, 60]];
+  // Промежуточные экзамены между уровнями: A1+ (дни 1–30) открывает день 31, A2 (дни 31–60) — день 61. Проходной балл 75%.
+  const EXAMS = [["exA1", 1, 30, "A1+"], ["exA2", 31, 60, "A2"]], EXAM_PASS = 75;
+  const passMark = (id) => (id.indexOf("ex") === 0 ? EXAM_PASS : 80);
   function buildMistakes(miss, n) {
     const ws = uniqWords(1, TOTAL).filter((w) => miss[w.kk] > 0).sort((a, b) => miss[b.kk] - miss[a.kk]).slice(0, n);
     return buildQuiz(ws, Math.min(12, Math.max(ws.length, ws.length * 2)));
@@ -2610,7 +2613,16 @@ window.PLACE_KZ = {
   }
   function buildWeekTest(id) {
     const t = TESTS.find((x) => x[0] === id), out = [];
-    if (id === "final") {
+    if (id.indexOf("ex") === 0) {
+      // экзамен уровня: фразы в обе стороны и грамматика из 10 случайных дней + 10 слов со всего уровня
+      const days = shuffle(Array.from({ length: t[2] - t[1] + 1 }, (_, i) => t[1] + i)).slice(0, 10);
+      days.forEach((d, i) => {
+        out.push(i % 2 ? mkSent(LESSONS[d - 1].e, "ru") : mkSent(xsent(d, 0), "kk"));
+        const it = shuffle(gramPool(d).slice())[0];
+        if (it) out.push(gramTask(it, i % 2 ? "A" : "D", "test"));
+      });
+      shuffle(uniqWords(t[1], t[2])).slice(0, 10).forEach((w, i) => out.push(exOf(w, i % 3 === 0 ? "type" : "kk")));
+    } else if (id === "final") {
       shuffle(Array.from({ length: MAIN }, (_, i) => i + 1)).slice(0, 20).forEach((d) => out.push(mkSent(LESSONS[d - 1].e, "ru")));
     } else if (id.indexOf("fin") === 0) {
       // итоговый тест продолжения: по каждому дню фраза, грамматика (через день — без вариантов) и слово
@@ -3642,13 +3654,19 @@ window.PLACE_KZ = {
     const keys = {}, seen = {}, pick = [];
     lessonWords(day).forEach((w) => { keys[w.kk] = 1; });
     const prev = uniqWords(1, day - 1).filter((w) => !keys[w.kk]);
-    const due = prev.filter((w) => map[w.kk] && map[w.kk].d <= now).sort((a, b) => map[a.kk].d - map[b.kk].d).slice(0, 6);
-    due.concat(shuffle(prev.filter((w) => w.day >= day - 3)), shuffle(prev)).forEach((w) => { if (pick.length < 12 && !seen[w.kk]) { seen[w.kk] = 1; pick.push(w); } });
+    // обязательное повторение: слова, которым пора (интервалы 1, 3, 7, 14, 30 дней), затем по слову из уроков 1, 3, 7, 14 и 30 дней назад
+    const due = prev.filter((w) => map[w.kk] && map[w.kk].d <= now).sort((a, b) => map[a.kk].d - map[b.kk].d).slice(0, 8);
+    const back = [1, 3, 7, 14, 30].map((k) => shuffle(prev.filter((w) => w.day === day - k))[0]).filter(Boolean);
+    due.concat(back, shuffle(prev.filter((w) => w.day >= day - 3)), shuffle(prev)).forEach((w) => { if (pick.length < 14 && !seen[w.kk]) { seen[w.kk] = 1; pick.push(w); } });
     const ex = pick.map((w, i) => (i % 3 === 0 ? mkType(w) : mkChoice(w, i % 3 === 1 ? "ru" : "kk", learned(day - 1))));
     const sp = [];
     for (let d = Math.max(1, day - 3); d < day; d++) SYL[d - 1].t.forEach((s) => sp.push(sx(s)));
     shuffle(sp).slice(0, 4).forEach((s, i) => ex.push(mkSent2(s, i % 2 ? "kk" : "ru", day - 1)));
-    shuffle(gramPool(day - 1).filter((it) => canForm(it, "A"))).slice(0, 4).forEach((it) => ex.push(gramTask(it, "A")));
+    // правила: по заданию из тем 1, 3, 7, 14 и 30 дней назад, остальное — из всех пройденных
+    const gp = gramPool(day - 1).filter((it) => canForm(it, "A")), gsel = [];
+    [1, 3, 7, 14, 30].forEach((k) => { if (day - k < 1) return; const pool = gramPool(day - k).filter((it) => canForm(it, "A") && gsel.indexOf(it) < 0); const it = shuffle(pool)[0]; if (it) gsel.push(it); });
+    shuffle(gp).forEach((it) => { if (gsel.length < 5 && gsel.indexOf(it) < 0) gsel.push(it); });
+    gsel.forEach((it) => { const t = gramTask(it, "A"); if (t) ex.push(t); });
     const out = shuffle(ex), pi = day - 2;
     if (PAIRS[pi]) { out.push({ card: "pair", i: pi }); pairTasks(pi, !!(opts && opts.speech && opts.kkVoice)).forEach((t) => out.push(t)); out.push({ card: "pairsay", i: pi }); }
     return out;
@@ -3950,11 +3968,40 @@ window.PLACE_KZ = {
     a.onclick = fn || null;
   }
   function nextEx() { S.pos++; S.locked = false; renderSession(); }
+  // Разбор ошибки: перевод вашего ответа и правильного (казахский ↔ русский)
+  let GLO = null;
+  function gloss(x) {
+    if (!GLO) { GLO = { kk: {}, ru: {} }; ALL.forEach((w) => { const k = norm(w.kk); if (!GLO.kk[k]) GLO.kk[k] = w.ru; String(w.ru).split(/[;,]/).forEach((r) => { r = norm(r); if (r && !GLO.ru[r]) GLO.ru[r] = w.kk; }); }); }
+    const k = norm(String(x || "").replace(/[.!?]+$/, ""));
+    return GLO.kk[k] || GLO.ru[k] || "";
+  }
+  function editDist(a, b) {
+    a = norm(a); b = norm(b);
+    if (Math.abs(a.length - b.length) > 3) return 9;
+    const d = [];
+    for (let i = 0; i <= a.length; i++) { d[i] = [i]; for (let j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; }
+    return d[a.length][b.length];
+  }
+  function fbNote(ex, given, right) {
+    if (!given || !right || norm(given) === norm(right)) return;
+    const g = gloss(given), r0 = gloss(right), r = r0 && norm(r0) !== norm(right) ? r0 : "";
+    let t = "";
+    const plain = (x) => norm(x).replace(/[әғқңөұүіһ]/g, (c) => ({ ә: "а", ғ: "г", қ: "к", ң: "н", ө: "о", ұ: "у", ү: "у", і: "и", һ: "х" })[c]);
+    if (plain(given) === plain(right) && /[әғқңөұүіһ]/.test(norm(right))) t = T("Не хватает казахской буквы: «", "A Kazakh letter is missing: “") + given + T("» → «", "” → “") + right + T("». Буквы ә, ғ, қ, ң, ө, ұ, ү, і различают слова, поэтому без них ответ не засчитывается.", "”. Letters ә, ғ, қ, ң, ө, ұ, ү, і tell words apart.");
+    else if (g) t = T("Ваш ответ «", "Your answer “") + given + T("»", "”") + (g ? T(" — это «", " means “") + g + T("»", "”") : "") + T(". Правильный «", ". The right one “") + right + T("»", "”") + (r ? T(" — это «", " means “") + r + T("»", "”") : "") + ".";
+    else if (ex.k === "type" && editDist(given, right) <= 2) t = T("Почти: похоже на опечатку. Сравните по буквам: «", "Almost: looks like a typo. Compare letter by letter: “") + given + T("» → «", "” → “") + right + T("».", "”.");
+    else if (ex.k === "build") t = T("Сравните порядок слов: ваш вариант «", "Compare the word order: yours is “") + given + T("».", "”.");
+    if (!t) return;
+    const f = $("#sessFb"), sp = el("span", "why why-tr", t);
+    sp.style.display = "block"; sp.style.fontWeight = "600"; sp.style.fontSize = "14px"; sp.style.marginTop = "4px";
+    f.appendChild(sp);
+  }
 
 
   function renderIntro(body) {
     const it = S.intro[S.introPos];
     const BL = { pron: T("Произношение", "Pronunciation"), read: T("Читаем слова с новыми буквами", "Reading words with the new letters"), word: T("Лексика", "Vocabulary"), gram: T("Грамматика", "Grammar"), speak: T("Разговорная практика", "Speaking practice"), hwinfo: T("Домашнее задание", "Homework"), trinfo: T("Как читать подсказки", "How to read the hints") };
+    if (it.kind === "examinfo") return renderExamInfo(body, it);
     body.appendChild(el("span", "blk", BL[it.kind]));
     if (it.kind === "pron") return renderPron(body, it);
     if (it.kind === "read") return renderRead(body, it);
@@ -4127,6 +4174,7 @@ window.PLACE_KZ = {
           if (!ok) b.classList.add("wrong");
           grade(ex, ok, ex.opts[idx], ex.opts[ex.ans]);
           fbSet(ok, ok ? T("Верно!", "Correct!") : T("Правильно: ", "Correct answer: ") + ex.opts[ex.ans]);
+          if (!ok) fbNote(ex, ex.opts[idx], ex.opts[ex.ans]);
           if (ex.explain) addBreak(body, [ex.explain]);
           setAct(T("Продолжить", "Continue"), true, nextEx);
         });
@@ -4153,6 +4201,7 @@ window.PLACE_KZ = {
         const ok = typeOkLocal(input.value, ex.ans) || (!!ex.w && ALL.some((x) => x.kk === ex.w.kk && typeOkLocal(input.value, x.ru)));
         grade(ex, ok, input.value.trim(), ex.ans);
         fbSet(ok, ok ? T("Верно!", "Correct!") : T("Правильно: ", "Correct answer: ") + ex.ans);
+        if (!ok) fbNote(ex, input.value.trim(), ex.ans);
         setAct(T("Продолжить", "Continue"), true, nextEx);
       };
       input.addEventListener("input", () => { setAct(T("Проверить", "Check"), !!input.value.trim(), check); });
@@ -4192,6 +4241,7 @@ window.PLACE_KZ = {
         grade(ex, ok, got, ex.tokens.join(" "));
         body.querySelectorAll(".chip").forEach((b) => (b.disabled = true));
         fbSet(ok, ok ? T("Верно!", "Correct!") : T("Правильно: ", "Correct answer: ") + ex.tokens.join(" "));
+        if (!ok) fbNote(ex, got, ex.tokens.join(" "));
         setAct(T("Продолжить", "Continue"), true, nextEx);
       };
       body.appendChild(el("div", "q-label", T("Ваш ответ", "Your answer")));
@@ -4860,7 +4910,7 @@ window.PLACE_KZ = {
   const HEART_SVG = '<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="' + HEART.map((r, y) => r.split("").map((c, x) => (c === "1" ? "M" + x + " " + y + "h1v1h-1z" : "")).join("")).join("") + '"/></svg>';
   function regName(r) { return r === "i" ? T("неформально", "informal") : r === "p" ? T("вежливо", "polite") : T("нейтрально", "neutral"); }
   function hwDone() { return Object.keys(prog.hw).filter((d) => prog.hw[d] >= 60).length; }
-  function testsPassed() { return TESTS.filter((t) => (prog.tests[t[0]] || 0) >= 80).length; }
+  function testsPassed() { return TESTS.filter((t) => (prog.tests[t[0]] || 0) >= passMark(t[0])).length; }
   function cardStats(ids) {
     const t = today(); let st = 0, due = 0, hard = 0, known = 0;
     ids.forEach((id) => { const c = cards[id]; if (!c) return; st++; if (c.d <= t) due++; if (c.l >= 3) hard++; if (c.i >= 21) known++; });
@@ -4998,11 +5048,19 @@ window.PLACE_KZ = {
         return { title: T("Нужно переделать", "Needs redoing"), text: T("0–59 баллов: вернитесь к уроку и выполните задание заново.", "0–59 points: go back to the lesson and redo the homework.") };
       } });
   }
-  function startWeekTest(id) {
-    runSession({ mode: "test", list: buildWeekTest(id).map((e) => { e.blk = "test"; return e; }), noRetry: true, back: "#tests", backLabel: T("К тестам", "To tests"), again: () => startWeekTest(id),
+  function examName(ex) { return T("Экзамен ", "Exam ") + ex[3] + T(" · дни ", " · days ") + ex[1] + "–" + ex[2]; }
+  function startWeekTest(id, gateDay) {
+    const ex = EXAMS.find((x) => x[0] === id);
+    runSession({ mode: "test", list: buildWeekTest(id).map((e) => { e.blk = "test"; return e; }), noRetry: true, back: gateDay ? "#continue" : "#tests", backLabel: gateDay ? T("► К дню ", "► To day ") + gateDay : T("К тестам", "To tests"), again: () => startWeekTest(id, gateDay),
+      intro: ex ? [{ kind: "examinfo", ex: ex, gate: gateDay || 0 }] : [],
       onDone: (pct) => {
         prog.tests[id] = Math.max(prog.tests[id] || 0, pct);
         saveProg();
+        if (ex) {
+          if (pct < EXAM_PASS) return { title: T("Экзамен пока не сдан", "Exam not passed yet"), text: T("Нужно " + EXAM_PASS + "%. Повторите слова и правила дней " + ex[1] + "–" + ex[2] + " (карточки, «Разбор ошибок», ДЗ) и попробуйте снова — вопросы будут другие.", "You need " + EXAM_PASS + "%. Review days " + ex[1] + "–" + ex[2] + " and try again — the questions will change.") };
+          const xpE = activity("test:" + id, 50);
+          return { title: T("Экзамен " + ex[3] + " сдан!", "Exam " + ex[3] + " passed!"), text: (ex[2] < TOTAL ? T("День " + (ex[2] + 1) + " открыт. ", "Day " + (ex[2] + 1) + " is open. ") : T("Это итог уровня " + ex[3] + ". ", "This completes level " + ex[3] + ". ")) + (xpE ? "+" + xpE + " XP." : "") };
+        }
         if (pct < 80) return { title: T("Пока не сдан", "Not passed yet"), text: T("Нужно 80%. Повторите слова этих дней в карточках и попробуйте снова.", "You need 80%. Review these days’ words with cards and try again.") };
         const xp = activity("test:" + id, 30);
         return { title: T("Тест сдан", "Test passed"), text: xp ? "+" + xp + " XP." : "" };
@@ -5368,15 +5426,16 @@ window.PLACE_KZ = {
     box.appendChild(t);
   };
   PAGES.tests = (box) => {
-    pageHead(box, T("Тесты", "Tests"), T("Тесты проверяют только пройденное, без подсказок и повторов. Вопросы не совпадают с заданиями уроков и ДЗ. Нужно 80%. Сохраняется лучший результат.", "Tests only cover passed material, no hints or retries. Questions differ from lessons and homework. 80% needed. Best result is saved."));
+    pageHead(box, T("Тесты", "Tests"), T("Тесты проверяют только пройденное, без подсказок и повторов. Вопросы не совпадают с заданиями уроков и ДЗ. Нужно 80%. Сохраняется лучший результат. Экзамены уровня (A1+ и A2) обязательны: экзамен A1+ открывает день 31, проходной балл — 75%.", "Tests only cover passed material, no hints or retries. Questions differ from lessons and homework. 80% needed. Best result is saved."));
     const lt = Object.keys(prog.lt).filter((d) => prog.lt[d] >= 80).length;
     box.appendChild(el("p", null, T("Контрольные тесты уроков сданы: ", "Lesson control tests passed: ") + lt + " / " + TOTAL));
     const t = el("div", "tiles");
     TESTS.forEach(([id, a, b]) => {
-      const name = id === "final" ? T("Итоговый тест · дни 1–30", "Final test · days 1–30") : id.indexOf("fin") === 0 ? T("Итоговый тест · дни ", "Final test · days ") + a + "–" + b : T("Неделя ", "Week ") + id.slice(1) + T(" · дни ", " · days ") + a + "–" + b;
+      const exm = EXAMS.find((x) => x[0] === id);
+      const name = exm ? examName(exm) : id === "final" ? T("Итоговый тест · дни 1–30", "Final test · days 1–30") : id.indexOf("fin") === 0 ? T("Итоговый тест · дни ", "Final test · days ") + a + "–" + b : T("Неделя ", "Week ") + id.slice(1) + T(" · дни ", " · days ") + a + "–" + b;
       const best = prog.tests[id];
       if (prog.done < b && !CHECK()) t.appendChild(tileBtn(name, T("Откроется после дня ", "Opens after day ") + b, null, "locked"));
-      else t.appendChild(tileBtn(name, best != null ? T("Лучший результат: ", "Best: ") + best + "%" : T("Открыт", "Open"), () => startWeekTest(id), best >= 80 ? "passed" : ""));
+      else t.appendChild(tileBtn(name, (best != null ? T("Лучший результат: ", "Best: ") + best + "%" : T("Открыт", "Open")) + (exm ? T(" · нужно ", " · pass ") + EXAM_PASS + "%" : ""), () => startWeekTest(id), best >= passMark(id) ? "passed" : ""));
     });
     box.appendChild(t);
   };
@@ -5558,7 +5617,7 @@ window.PLACE_KZ = {
   function phaseInfo(id) {
     const M = {
       snd: [T("Звуки и буквы", "Sounds and letters"), T("Девять особых букв: как они читаются и чем отличаются от русских. Слушайте и повторяйте вслух.", "Nine special letters: how they sound and how they differ from Russian ones. Listen and repeat aloud.")],
-      rev: [T("Повторение", "Review"), T("Слова, фразы и правило прошлых дней. Задания с ошибками вернутся в конце блока.", "Words, phrases and the rule from previous days. Tasks you miss come back at the end of the block.")],
+      rev: [T("Обязательное повторение", "Required review"), T("Слова и правила возвращаются через 1, 3, 7, 14 и 30 дней: ошибка — слово вернётся завтра, верный ответ — интервал растёт. Задания с ошибками вернутся в конце блока.", "Words and rules come back after 1, 3, 7, 14 and 30 days: a mistake brings a word back tomorrow, a right answer makes the gap longer. Tasks you miss come back at the end of the block.")],
       lex: [T("Лексика", "Vocabulary"), T("Новые слова идут по четыре: сначала карточки, потом вы узнаёте слово, а в конце блока вспоминаете его по переводу.", "New words come in fours: cards first, then you recognise the word, and at the end you recall it from the translation.")],
       gram: [T("Грамматика", "Grammar"), T("Правило с разбором, потом практика: выбрать форму, написать форму самостоятельно, исправить ошибку.", "A rule with a breakdown, then practice: choose the form, type the form yourself, fix a mistake.")],
       read: [T("Чтение и аудирование", "Reading and listening"), T("Текст из пяти предложений, вопросы по нему, пропущенные слова, сборка фраз и задания на слух.", "A five-sentence text, questions about it, missing words, phrase building and listening tasks.")],
@@ -5633,6 +5692,8 @@ window.PLACE_KZ = {
   }
   function srsSnap() { const o = {}; Object.keys(srs || {}).forEach((k) => { if (srs[k] && srs[k].d != null) o[k] = { d: srs[k].d }; }); return o; }
   function startLesson(day, fresh) {
+    const gx = EXAMS.find((x) => day === x[2] + 1);
+    if (gx && !CHECK() && prog.done < day && !(prog.placed >= day) && (prog.tests[gx[0]] || 0) < EXAM_PASS) { startWeekTest(gx[0], day); return; }
     const gen = { seed: newSeed(), srs: srsSnap(), t0: today(), sp: !!window.speechSynthesis, kv: hasKkVoice() };
     const P = lessonPhases(day, gen);
     if (fresh) lessonDrop(day);
@@ -6191,6 +6252,16 @@ window.PLACE_KZ = {
       body.appendChild(el("p", "notice-small", T("Это задание сайт не проверяет. Грамматику своих фраз можно проверить в разделе «Практика → Диалоги» (ИИ работает на claude.ai) или у носителя языка.", "The site does not check this task. You can check your phrases in “Practice → Dialogues” (AI works on claude.ai) or with a native speaker.")));
     }
   }
+  function renderExamInfo(body, it) {
+    const ex = it.ex;
+    body.appendChild(el("span", "blk", T("Экзамен уровня", "Level exam")));
+    body.appendChild(goldHead("h2", examName(ex)));
+    if (it.gate) body.appendChild(el("p", "notice", T("Дни " + ex[1] + "–" + ex[2] + " пройдены — это уровень " + ex[3] + ". Перед днём " + it.gate + " сдайте экзамен: он проверяет, что база уровня держится и можно идти дальше.", "Days " + ex[1] + "–" + ex[2] + " are done — that is level " + ex[3] + ". Pass this exam before day " + it.gate + ".")));
+    [T("Около 30 заданий: фразы с казахского и на казахский, грамматика из разных дней, слова всего уровня.", "About 30 tasks: phrases both ways, grammar from different days, words from the whole level."),
+     T("Без подсказок и повторов. Нужно " + EXAM_PASS + "% — сохраняется лучший результат.", "No hints or retries. You need " + EXAM_PASS + "%; the best result is kept."),
+     T("Не сдали — не страшно: повторите темы и пересдайте, вопросы каждый раз новые.", "Didn’t pass? Review and retake — the questions change every time.")].forEach((t) => body.appendChild(el("p", null, "• " + t)));
+    setAct(T("Начать экзамен", "Start the exam"), true, () => { S.introPos++; renderSession(); });
+  }
   function renderHwInfo(body) {
     body.appendChild(el("div", "q-label", T("Это самое сложное задание дня", "This is the hardest task of the day")));
     [T("Почти всё пишется по-казахски: слова, формы по правилу и две фразы целиком.", "Almost everything is typed in Kazakh: words, forms by rule and two whole phrases."),
@@ -6240,6 +6311,7 @@ window.PLACE_KZ = {
       grade(ex, ok, input.value.trim(), ex.show || ex.ans[0]);
       const shown = ex.show || ex.ans[0];
       fbSet(ok, ok ? T("Верно!", "Correct!") : (ex.partVal > 0 ? T("Частично: ", "Partly: ") + Math.round(ex.partVal * 100) + "%. " : "") + T("Правильно: ", "Correct answer: ") + shown);
+      if (!ok) fbNote({ k: "type" }, input.value.trim(), shown);
       addBreak(body, ex.explain ? [ex.explain] : explainPhrase(ex.ans[0]));
       setAct(T("Продолжить", "Continue"), true, nextEx);
     };
@@ -6504,7 +6576,7 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612062130"></script>
+<script src="../assets/platform.js?v=202612062330"></script>
 <script>window.LDC && window.LDC.arrive();</script>
 <script>
   // ⚑ — сообщить об ошибке в текущем задании урока, ДЗ или теста

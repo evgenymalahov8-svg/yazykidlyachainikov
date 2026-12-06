@@ -90,6 +90,30 @@
   function courseWordCount() { return Object.keys(WMAP).length; }
   function wordsOf(L) { return L.w.map(function (w) { return WMAP[w[0]].lesson === L.id ? WMAP[w[0]] : { en: w[0], uk: w[1], us: w[2] || w[1], ru: w[3], ex: w[4], exru: w[5], lesson: L.id }; }); }
   function ru1(w) { return w.ru.split(/[;,]/)[0].trim(); }
+  // Перевод для разбора ошибки: слово курса → русский, русский → слово курса
+  var RUMAP = {}; ALLW.forEach(function (w) { w.ru.split(/[;,]/).forEach(function (r) { r = r.trim().toLowerCase(); if (r && !RUMAP[r]) RUMAP[r] = w.en; }); });
+  function gloss(x) {
+    if (x == null) return "";
+    var k = String(x).trim().replace(/[.!?]+$/, ""), w = WMAP[k] || WMAP[k.toLowerCase()];
+    return w ? w.ru.split(";")[0].trim() : RUMAP[k.toLowerCase()] || "";
+  }
+  function editDist(a, b) {
+    a = String(a).toLowerCase(); b = String(b).toLowerCase();
+    if (Math.abs(a.length - b.length) > 3) return 9;
+    var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; }
+    return d[a.length][b.length];
+  }
+  // Короткий разбор ошибки: что значит ваш ответ и что значит правильный
+  function mistakeNote(st, right, given) {
+    if (given == null || given === "" || right == null || String(given).toLowerCase() === String(right).toLowerCase()) return "";
+    var g = gloss(given), r = gloss(right), t;
+    if (r && r.toLowerCase() === String(right).toLowerCase()) r = "";
+    if (g) t = "Ваш ответ «" + esc(given) + "»" + (g ? " — это «" + esc(g) + "»" : "") + ". Правильный «" + esc(right) + "»" + (r ? " — это «" + esc(r) + "»" : "") + ".";
+    else if (st.k === "type" && editDist(given, right) <= 2) t = "Почти: похоже на опечатку. Сравните по буквам: «" + esc(given) + "» → «" + esc(right) + "».";
+    else if (st.k === "build") t = "Сравните порядок слов: ваш вариант «" + esc(given) + "».";
+    else if (st.listen) t = "Нажмите «Медленнее» и послушайте ещё раз — сравните «" + esc(given) + "» и «" + esc(right) + "».";
+    return t ? "<span class='why why-tr'>" + t + "</span>" : "";
+  }
   function learnedWords() { return ALLW.filter(function (w) { return srs[w.en]; }); }
 
   // ---------- проверка ответов ----------
@@ -340,9 +364,11 @@
       var id = +m[1];
       if (!LES(id)) { location.replace(id > 1000 ? "#c1" : "#map"); return; }
       if (!isOpen(id)) { toast(lvName(id) + " откроется, когда вы пройдёте " + lvLow(id - 1) + "."); location.replace(id > 1000 ? "#c1" : "#map"); return; }
-      if (!S || S.kind !== "level" || S.id !== id) S = levelSession(id);
+      var gx = examGate(id);
+      if (gx) { if (!S || S.kind !== "exam" || S.gate !== id) S = examSession(gx, id); }
+      else if (!S || S.kind !== "level" || S.id !== id) S = levelSession(id);
       markMenu("map"); renderSession();
-    } else if (hs === "train" && S && (S.kind === "train" || S.kind === "hw")) {
+    } else if (hs === "train" && S && (S.kind === "train" || S.kind === "hw" || S.kind === "exam")) {
       renderSession();
     } else {
       if (hs !== "train") S = null; else if (!S) { location.replace("#map"); return; }
@@ -435,6 +461,18 @@
       var gr = el("div", "row"); gr.appendChild(btn("Всё повторил(а) — скрыть", "small", function () { prog.gapLessons = []; saveAll(); gc.remove(); })); gc.appendChild(gr);
       head.appendChild(gc);
     }
+    if (EXAMS.length) {
+      var ec = card("Экзамены между ступенями");
+      ec.appendChild(el("p", "notice-small", "После каждой ступени — экзамен: 30 заданий без подсказок, нужно " + Math.round(EXAM_PASS * 100) + "%. Экзамен открывает первый уровень следующей ступени."));
+      var er = el("div", "row");
+      EXAMS.forEach(function (e) {
+        var best = (prog.exams || {})[e.id], can = CHECK() || !!prog.passed[e.to] || prog.placed > e.to;
+        var label = "Экзамен " + e.id + " · уровни " + e.from + "–" + e.to + (best != null ? " · " + best + "%" + (examOk(e) ? " ✓" : "") : "");
+        if (can) er.appendChild(btn(label, examOk(e) ? "small" : "primary small", function () { S = examSession(e, 0); location.hash = "#train"; }));
+        else { var lb = btn(label + " · после уровня " + e.to, "small"); lb.disabled = true; er.appendChild(lb); }
+      });
+      ec.appendChild(er); head.appendChild(ec);
+    }
     GOAL_IDS = {}; if (window.LDCPlace && LDCPlace.goalLessons) LDCPlace.goalLessons("de_v1_place").forEach(function (t) { GOAL_IDS[t[0]] = 1; });
     EN.worlds.forEach(function (W, wi) {
       var ls = LESSONS.filter(function (L) { return L.world === wi + 1; }), soon = (W.plan || []).filter(function (x) { return !LESSONS[x[0] - 1]; });
@@ -452,6 +490,7 @@
         b.appendChild(el("span", "lbl", L.en));
         if (passed) b.appendChild(el("span", "stars", "★★★".slice(0, prog.passed[L.id]) + "☆☆☆".slice(prog.passed[L.id])));
         else if (st !== "locked" && prog.resume[L.id]) b.appendChild(el("span", "node-badge", "начат"));
+        if (st !== "locked" && !passed && examGate(L.id)) b.appendChild(el("span", "node-badge", "экзамен"));
         if (GOAL_IDS[L.id]) b.appendChild(el("span", "node-goal", "для цели"));
         b.addEventListener("click", function () { if (st === "locked") toast("Уровень " + L.id + " откроется после уровня " + (L.id - 1) + ". Если вы уже знаете язык, пройдите «Тест на уровень»: после короткой проверки пропущенного он откроет уровни до рекомендованного.", 6000); else location.hash = "#level-" + L.id; });
         grid.appendChild(b);
@@ -507,9 +546,11 @@
   }
   function reviewTasks(L, n) {
     var d = today();
-    var due = ALLW.filter(function (w) { return w.lesson < L.id && srs[w.en] && srs[w.en].due <= d; });
+    // сначала все слова, которым пора на повторение (самые давние — первыми), потом слова уровней 1, 3, 7, 14 и 30 назад
+    var due = ALLW.filter(function (w) { return w.lesson < L.id && srs[w.en] && srs[w.en].due <= d; }).sort(function (a, b) { return srs[a.en].due - srs[b.en].due; }).slice(0, n);
+    [1, 3, 7, 14, 30].forEach(function (k) { if (due.length >= n) return; var pw = ALLW.filter(function (w) { return w.lesson === L.id - k && due.indexOf(w) < 0; }); due = due.concat(pick(pw, 1)); });
     if (due.length < n) due = due.concat(pick(ALLW.filter(function (w) { return w.lesson < L.id && due.indexOf(w) < 0; }), n - due.length));
-    return wordTasks(pick(due, n), L).map(function (t) { t.kicker = "Повторение: " + t.kicker.toLowerCase(); return t; });
+    return wordTasks(shuffle(due.slice(0, n)), L).map(function (t) { t.kicker = "Повторение: " + t.kicker.toLowerCase(); return t; });
   }
 
   function levelSession(id) {
@@ -517,9 +558,10 @@
     var B = [];
     // 0. Разминка: повторение прошлых слов (интервалы 1-3-7-14 дней) и грамматики уровней id-1, id-3, id-7, id-14
     if (id > 1) {
-      var rsteps = [{ k: "info", kicker: "Разминка · 5 минут", title: "Сначала вспомним прошлое", html: "<p>Слова и правила из прошлых уровней возвращаются через 1, 3, 7 и 14 дней. Ошибочные — раньше, уверенные — реже. Отвечайте без подсказок.</p>" }];
-      rsteps = rsteps.concat(reviewTasks(L, 5));
-      [1, 3, 7, 14].forEach(function (d) { var P0 = LES(id - d); if (P0) { var t = gramTask(pick(P0.g.tasks, 1)[0], P0); if (t) { t.kicker = "Повторение · " + lvLow(P0.id); rsteps.push(t); } } });
+      var nDue = ALLW.filter(function (w) { return w.lesson < id && srs[w.en] && srs[w.en].due <= today(); }).length;
+      var rsteps = [{ k: "info", kicker: "Обязательное повторение", title: "Сначала вспомним прошлое", html: "<p>Каждое слово возвращается через 1, 3, 7, 14 и 30 дней. Ошибка — и слово вернётся завтра, правильный ответ — интервал растёт. Правила повторяем из уровней на 1, 3, 7, 14 и 30 назад.</p>" + (nDue ? "<p><b>Сегодня пора повторить слов: " + nDue + ".</b> Отвечайте без подсказок.</p>" : "<p>Отвечайте без подсказок.</p>") }];
+      rsteps = rsteps.concat(reviewTasks(L, Math.min(10, Math.max(5, nDue))));
+      [1, 3, 7, 14, 30].forEach(function (d) { var P0 = LES(id - d); if (P0) { var t = gramTask(pick(P0.g.tasks, 1)[0], P0); if (t) { t.kicker = "Повторение · " + lvLow(P0.id); rsteps.push(t); } } });
       var PV = LES(id - 1); if (PV && PV.speak) { var sq = pick(PV.speak, 1)[0]; rsteps.push({ k: "aloud", soft: true, kicker: "Повторение вслух · " + lvLow(PV.id), q: sq[0], ru: sq[1], sample: sq[2] }); }
       B.push({ id: "review", steps: rsteps });
     }
@@ -589,6 +631,41 @@
     var startBlock = Math.min(prog.resume[id] || 0, B.length - 1);
     return { kind: "level", id: id, L: L, blocks: B, bi: startBlock, pos: 0, queue: B[startBlock].steps.slice(), first: {}, retried: {}, ok: 0, total: 0, bossOk: 0, bossTotal: 0, mistakes: [] };
   }
+  // ---------- Промежуточные экзамены между уровнями (EN.exams: { id, from, to }) ----------
+  // Экзамен открывает первый уровень следующей ступени. 30 заданий без подсказок, нужно 75%.
+  var EXAMS = EN.exams || [], EXAM_PASS = 0.75;
+  function examBefore(id) { for (var i = 0; i < EXAMS.length; i++) if (EXAMS[i].to + 1 === id) return EXAMS[i]; return null; }
+  function examOk(e) { return ((prog.exams || {})[e.id] || 0) >= EXAM_PASS * 100; }
+  function examGate(id) { var e = examBefore(id); return e && LES(id) && !CHECK() && !prog.passed[id] && !(prog.placed >= id) && !examOk(e) ? e : null; }
+  function examSession(e, gate) {
+    var lv = []; for (var i = e.from; i <= e.to; i++) if (LES(i)) lv.push(LES(i));
+    var steps = [], ws = ALLW.filter(function (w) { return w.lesson >= e.from && w.lesson <= e.to && !w.pack; });
+    var Lx = LES(e.to);
+    steps = steps.concat(wordTasks(pick(ws, 10), Lx));
+    pick(lv, 12).forEach(function (L) { var g = gramTask(pick(L.g.tasks, 1)[0], L); if (g) { g.kicker = "Грамматика · " + lvLow(L.id); steps.push(g); } });
+    pick(lv, 8).forEach(function (L, i) { var s1 = pick(L.s, 1)[0]; if (s1) steps.push(i % 2 ? { k: "build", kicker: "Соберите предложение", ru: s1[1], en: s1[0] } : { k: "type", kicker: "Переведите", q: s1[1], answers: [s1[0]].concat(s1[2] ? s1[2].split("|") : []) }); });
+    steps = shuffle(steps); steps.forEach(function (x) { x.boss = true; });
+    steps.unshift({ k: "info", kicker: "Экзамен уровня " + e.id, title: "Экзамен " + e.id + " · уровни " + e.from + "–" + e.to, html: (gate ? "<p class='notice'>Уровни " + e.from + "–" + e.to + " пройдены — это ступень " + e.id + ". Перед уровнем " + gate + " сдайте экзамен: он проверяет, что база держится и можно идти дальше.</p>" : "") + "<p>" + (steps.length) + " заданий: слова, грамматика из разных уровней, перевод и сборка предложений. Без подсказок и повторов.</p><p>Нужно <b>" + Math.round(EXAM_PASS * 100) + "%</b>. Не получилось — повторите темы и пересдайте: вопросы каждый раз новые.</p>" });
+    return { kind: "exam", title: "Экзамен " + e.id + " · уровни " + e.from + "–" + e.to, back: "#map", exam: e, gate: gate || 0, blocks: [{ id: "exam", steps: steps }], bi: 0, pos: 0, queue: steps.slice(), first: {}, retried: {}, ok: 0, total: 0, bossOk: 0, bossTotal: 0, mistakes: [] };
+  }
+  function renderExamFinish() {
+    var e = S.exam, acc = S.bossTotal ? S.bossOk / S.bossTotal : 0, pct = Math.round(acc * 100), pass = acc >= EXAM_PASS;
+    prog.exams = prog.exams || {}; var first = !examOk(e);
+    prog.exams[e.id] = Math.max(prog.exams[e.id] || 0, pct);
+    if (pass && first) addXp(80);
+    touchStreak(); saveAll();
+    var v = finishShell(), c = card(null, "finish");
+    c.appendChild(el("h2", null, pass ? "Экзамен " + e.id + " сдан!" : "Экзамен пока не сдан"));
+    c.appendChild(el("p", null, pass ? (LES(e.to + 1) ? "Уровень " + (e.to + 1) + " открыт." : "Это итог ступени " + e.id + ".") : "Нужно " + Math.round(EXAM_PASS * 100) + "%. Повторите слова и правила уровней " + e.from + "–" + e.to + " и попробуйте снова — вопросы будут другие."));
+    c.appendChild(el("span", "stat", "Результат: " + pct + "%")); if (pass && first) c.appendChild(el("span", "stat", "+80 XP"));
+    var r = el("div", "row"); r.style.justifyContent = "center";
+    if (pass && LES(e.to + 1)) r.appendChild(btn("► Уровень " + (e.to + 1), "primary", function () { var h = "#level-" + (e.to + 1); if (location.hash === h) { S = levelSession(e.to + 1); renderSession(); } else location.hash = h; }));
+    else if (!pass) r.appendChild(btn("► Пересдать", "primary", function () { S = examSession(e, S.gate); renderSession(); }));
+    r.appendChild(aBtn("#map", "Карта")); c.appendChild(r);
+    v.appendChild(c);
+    if (S.mistakes.length) v.appendChild(mistakesCard(S.mistakes));
+    if (pass) confetti();
+  }
   function trainSession(title, steps, back) {
     return { kind: "train", title: title, blocks: [{ id: "train", steps: steps }], bi: 0, pos: 0, queue: steps.slice(), first: {}, retried: {}, ok: 0, total: 0, mistakes: [], back: back || "#practice" };
   }
@@ -653,7 +730,7 @@
       }
       fb.className = "fb " + (ok ? "ok" : "bad");
       fb.innerHTML = (ok ? pickOne(["Верно!", "Отлично!", "Sehr gut!", "Super!"]) : "Неверно." + (right ? " Правильно: <b>" + esc(right) + "</b>" : "")) +
-        (why ? "<span class='why'>" + why + "</span>" : "") + (!ok && !st.boss && !st.hw ? "<span class='why'>Похожее задание вернётся через пару вопросов.</span>" : "");
+        (why ? "<span class='why'>" + why + "</span>" : "") + (!ok ? mistakeNote(st, right, given) : "") + (!ok && !st.boss && !st.hw ? "<span class='why'>Похожее задание вернётся через пару вопросов.</span>" : "");
       setAct("Дальше", true, next);
       act.focus();
     }
@@ -850,6 +927,7 @@
     var blk = S.blocks[S.bi];
     if (S.kind === "train") { renderTrainFinish(); return; }
     if (S.kind === "hw") { renderHwFinish(); return; }
+    if (S.kind === "exam") { renderExamFinish(); return; }
     var id = S.id;
     touchStreak();
     if (blk.id !== "boss") {
@@ -927,7 +1005,8 @@
   }
 
   // ---------- интервальное повторение (оценки как в казахском) ----------
-  var IVL = [0, 1, 3, 7, 14, 30, 60];
+  // Интервалы повторения: 1, 3, 7, 14 и 30 дней (дальше — раз в 30 дней)
+  var IVL = [0, 1, 3, 7, 14, 30];
   function srsAdd(en) { if (!srs[en]) { srs[en] = { b: 0, due: today() }; save(K.srs, srs); } }
   function srsTouch(en, ok) { var s = srs[en] || { b: 0, due: today() }; s.b = ok ? Math.min(s.b + 1, IVL.length - 1) : 0; s.due = today() + IVL[s.b]; srs[en] = s; }
   function srsGrade(en, g) {

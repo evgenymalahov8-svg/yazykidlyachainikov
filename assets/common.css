@@ -126,3 +126,5 @@ html.ldc-noanim *, html.ldc-noanim *::before, html.ldc-noanim *::after { animati
 .ldc-saved.on { opacity: 1; transform: none; }
 .ob-break { background: #eefbf0; }
 @media (max-width: 420px) { .ldc-eta { font-size: 8px; } }
+/* Разбор ошибки: перевод вашего и правильного ответа */
+.why-tr { border-left: 4px solid #ffcc1a; padding-left: 8px; }

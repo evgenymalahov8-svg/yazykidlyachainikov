@@ -3514,6 +3514,8 @@ EN.packs.forEach(function (p, i) { p.after = Math.min(30, 2 + Math.round(i * 28 
 /* ==== goals-en ==== */
 /* Цели обучения для личной программы: дополнительные разделы курса под каждую цель. */
 EN.lessonMin = 35;
+// Промежуточные экзамены между ступенями: A1 (уровни 1–20) открывает уровень 21, A2 (21–40) — уровень 41, B1 (41–50) — итог основного курса
+EN.exams = [{ id: "A1", from: 1, to: 20 }, { id: "A2", from: 21, to: 40 }, { id: "B1", from: 41, to: 50 }];
 EN.goalOrder = ["travel", "study", "work", "life", "people", "exam", "self"];
 EN.goals = {
   travel: { extra: [["#speech", "Разговорная речь и сленг"], ["#listen", "Аудирование"], ["#sounds", "Звуки и IPA"]] },
