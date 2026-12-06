@@ -21,11 +21,11 @@
 <meta property="og:locale" content="ru_RU">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/platform.css?v=202612061830">
-<link rel="stylesheet" href="assets/common.css?v=202612061830">
-<script src="assets/tools.js?v=202612061830"></script>
-<script src="assets/firebase-config.js?v=202612061830"></script>
-<script src="assets/account.js?v=202612061830"></script>
+<link rel="stylesheet" href="assets/platform.css?v=202612062130">
+<link rel="stylesheet" href="assets/common.css?v=202612062130">
+<script src="assets/tools.js?v=202612062130"></script>
+<script src="assets/firebase-config.js?v=202612062130"></script>
+<script src="assets/account.js?v=202612062130"></script>
 </head>
 <body>
 
@@ -72,6 +72,7 @@
       <h2 class="h-shelf" id="hello">Сәлем! Hello! Выбери свой чайник</h2>
       <p class="sub-shelf">У каждого языка свой чайник с флагом. Нажми на открытый — и портал перенесёт тебя в курс. Прогресс по каждому языку хранится отдельно.</p>
       <div class="cupboard"><div id="shelfBox"></div><span class="feet" aria-hidden="true"></span></div>
+      <section class="dev-box" id="devBox" aria-label="Сейчас в разработке"></section>
     </div>
 
     <div class="px-edge e-paper-night" aria-hidden="true"></div>
@@ -98,7 +99,7 @@
     <div class="band plain">
       <div class="info-list">
         <div><b>Курсы:</b> «Казахский для чайников», «Английский для чайников», «Испанский для чайников» и «Немецкий для чайников». Японский и другие языки появятся позже.</div>
-        <div><b>Прогресс:</b> сохраняется в твоём аккаунте, отдельно для каждого языка, и синхронизируется между устройствами: войди под тем же аккаунтом на телефоне и на ноутбуке. Платных разделов нет.</div>
+        <div><b>Прогресс:</b> сайт сохраняет каждый шаг — если закрыть урок посреди задания, он продолжится с того же места. В аккаунте прогресс хранится отдельно для каждого языка и синхронизируется между телефоном и ноутбуком; в гостевом режиме — только в этом браузере. Платных разделов нет.</div>
         <div><b>Кто сделал:</b> студентка, у которой нет денег на языковые курсы, но есть на ИИшку.</div>
       </div>
       <div style="text-align:center;margin-top:26px"><a class="btn start" href="#shelf"><span class="blink">►</span> Выбрать язык</a></div>
@@ -108,7 +109,7 @@
 <div class="orn-strip" aria-hidden="true"></div>
 <footer>Языки для чайников · Казахский, Английский, Испанский и Немецкий для чайников<br>© 2026 «Языки для чайников». Все права защищены. Не для коммерческого использования: только для развлекательных и познавательных целей.<br><a class="foot-link" href="dictor/index.html">Инструкция для дикторов</a></footer>
 
-<script src="assets/platform.js?v=202612061830"></script>
+<script src="assets/platform.js?v=202612062130"></script>
 <script>
 (function () {
   var L = window.LDC, open = L.LANGS.filter(function (l) { return l.status === "open"; });
@@ -118,6 +119,7 @@
   var name = (L.profile().name || "").trim();
   if (name) document.getElementById("hello").textContent = "Сәлем, " + name + "! Выбери свой чайник";
   L.renderShelf(document.getElementById("shelfBox"), "");
+  if (L.renderDev) L.renderDev(document.getElementById("devBox"));
   window.addEventListener("pageshow", function () { var x = document.querySelectorAll(".portal-layer"); for (var i = 0; i < x.length; i++) x[i].remove(); var h = document.querySelectorAll(".tp-hit"); for (var j = 0; j < h.length; j++) h[j].classList.remove("tp-hit"); });
   // меню
   var burger = document.getElementById("burger"), drawer = document.getElementById("menu"), scrim = document.getElementById("scrim");

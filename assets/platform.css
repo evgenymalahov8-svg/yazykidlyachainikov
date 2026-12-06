@@ -569,3 +569,11 @@ footer .foot-link { display: inline-block; margin-top: 10px; color: var(--ink); 
 /* Единое оформление описаний курсов: уровень и объём — плашкой, темы — строкой ниже */
 .plate small .plate-lvl { display: block; width: fit-content; margin: 0 auto 6px; padding: 3px 7px; border: 2px solid var(--ink); background: #ffe45c; color: var(--ink); font: 9px/1.5 var(--pixel); }
 @media (min-width: 700px) { .plate small .plate-lvl { font-size: 10px; } }
+/* Сейчас в разработке */
+.dev-box { max-width: 900px; margin: 28px auto 0; background: #fff; border: 3px solid #111; box-shadow: 5px 5px 0 #111; padding: 16px 18px 10px; text-align: left; }
+.dev-h { font-family: "Press Start 2P", "Courier New", monospace; font-size: 13px; line-height: 1.6; margin: 0 0 6px; }
+.dev-sub { margin: 0 0 10px; color: #444; font-size: 14px; }
+.dev-list { list-style: none; margin: 0; padding: 0; }
+.dev-list li { display: grid; grid-template-columns: 14px minmax(150px, 210px) 1fr; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 2px dashed #ccc; font-size: 15px; }
+.dev-flag { width: 12px; height: 12px; border: 2px solid #111; align-self: center; }
+@media (max-width: 560px) { .dev-list li { grid-template-columns: 14px 1fr; } .dev-list li span:last-child { grid-column: 2; } }

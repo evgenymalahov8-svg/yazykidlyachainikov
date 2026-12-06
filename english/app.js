@@ -376,7 +376,7 @@
     var L0 = LESSONS[nx - 1];
     txt.appendChild(el("h3", null, allDone ? "Well done" + (name ? ", " + name : "") + "!" : prog.done === 0 && !Object.keys(prog.resume).length ? "Hello" + (name ? ", " + name : "") + "!" : "Welcome back" + (name ? ", " + name : "") + "!"));
     txt.appendChild(el("p", null, allDone ? "Все " + TOTAL + " уровней пройдены. Повторяйте карточки и тренируйтесь — так слова не забудутся." :
-      prog.done === 0 && !Object.keys(prog.resume).length ? "Я — чайник-путешественник. Пройдём английский с нуля: 30 уровней основного курса в 5 мирах, а потом продолжение до B1. В каждом уровне — слова, звуки, грамматика, аудирование, практика и босс-тест." :
+      prog.done === 0 && !Object.keys(prog.resume).length ? "Я — чайник-путешественник. Пройдём английский с нуля: 30 уровней основного курса в 5 мирах, а потом продолжение до B1. " + (C1L.length ? "Для тех, у кого уже B2, есть отдельный курс C1: 60 уроков в 6 модулях. " : "") + "В каждом уровне — слова, звуки, грамматика, аудирование, практика и босс-тест." :
       "Следующий уровень: " + nx + ". " + L0.en + " — " + L0.ru + "."));
     var r = el("div", "row");
     r.appendChild(aBtn("#level-" + nx, allDone ? "► Повторить уровень " + TOTAL : prog.done || prog.resume[nx] ? "► Продолжить" : "► Начать", "primary"));
@@ -424,6 +424,7 @@
   function viewMap(v) {
     var nx = nextLevel();
     var head = el("div", "city-head"); pageHead(head, "Карта уровней", "Уровни 1–30 — основной курс до A2. Дальше — продолжение до B1: модули 1–2 (уровни 31–50) уже открыты, остальные появятся по очереди."); v.appendChild(head);
+    if (C1L.length) v.appendChild(el("p", "notice-small", "Курс C1 не входит в эти уровни: это отдельный курс для тех, у кого уже B2, — 60 уроков в 6 модулях (готово " + C1L.length + "). Он в меню «Дополнительные курсы → Продвинутый курс C1»."));
     if (prog.gapLessons && prog.gapLessons.length) {
       var gc = card("Темы для повторения после теста");
       gc.appendChild(el("p", null, "Тест показал, что эти темы из пропущенных уровней стоит подтянуть. Задания по ним уже добавлены в «Тренировку → Работа над ошибками», а правило можно перечитать на уровне."));
@@ -606,6 +607,8 @@
         task: LDC.clip(body.innerText, 400), answer: LDC.clip(fb.innerText, 200) };
     }));
     view.appendChild(top);
+    // сколько примерно осталось: по плановому времени уровня (или 25 с на шаг в тренировках и ДЗ)
+    if (window.LDC && LDC.tick) setTimeout(function () { LDC.tick({ left: S.kind === "level" ? (EN.lessonMin || 35) * (1 - overallPct()) : Math.max(0, S.queue.length - S.pos) * 25 / 60 }); }, 0);
     var body = el("div", "sess-body");
     body.appendChild(el("span", "blk", S.kind === "level" ? lvName(S.id) + " · блок " + (S.bi + 1) + " из " + S.blocks.length + " · " + BLOCK_NAMES[blk.id] : S.title));
     view.appendChild(body);
@@ -1215,7 +1218,7 @@
     r.appendChild(btn("▶ Проверить голос", "", function () { var r0 = settings.rate; settings.rate = +rate.value; speak("Hello! Nice to meet you.", acc.value); settings.rate = r0; }));
     c.appendChild(r); c.appendChild(out); v.appendChild(c);
     var b = card("Резервная копия прогресса");
-    b.appendChild(el("p", null, "Прогресс сохраняется в аккаунте, отдельно для каждого курса, и синхронизируется между устройствами. Код — запасной вариант: скопируйте его и сохраните в заметках, на другом устройстве вставьте код и нажмите «Загрузить»."));
+    b.appendChild(el("p", null, "Сайт сохраняет каждый шаг: прерванный уровень или ДЗ продолжится с того же задания. В аккаунте прогресс хранится отдельно для каждого курса и синхронизируется между устройствами. Код — запасной вариант: скопируйте его и сохраните в заметках, на другом устройстве вставьте код и нажмите «Загрузить»."));
     var ta = el("textarea", "pg-field"); ta.rows = 4; ta.setAttribute("aria-label", "Код прогресса"); b.appendChild(ta);
     var out2 = el("p", "notice-small"), ask = el("div");
     var r2 = el("div", "row");
@@ -1429,7 +1432,7 @@
   }
   // Продвинутый курс C1: модули, готовые уроки и домашние задания
   function viewC1(v) {
-    pageHead(v, "Продвинутый курс C1", "Для тех, у кого уже B2: 6 модулей по 10 уроков. Продвинутая грамматика, академический и деловой английский, живая речь, критическое мышление и подготовка к IELTS 7+ и CAE.");
+    pageHead(v, "Продвинутый курс C1", "Отдельный курс для тех, у кого уже B2: 60 уроков в 6 модулях по 10. Он не входит в 50 уровней основного курса и проходится после них или вместо них, если ваш уровень уже B2. Продвинутая грамматика, академический и деловой английский, живая речь, критическое мышление и подготовка к IELTS 7+ и CAE.");
     var nd = C1L.filter(function (L) { return prog.passed[L.id]; }).length;
     var s0 = el("div", "soon-box"); s0.appendChild(el("p", null, "Готовы уроки 1–" + C1L.length + " (" + (C1L.length > 10 ? "модули 1–" + Math.ceil(C1L.length / 10) : "модуль 1") + "). Остальные модули пишутся и будут открываться по очереди. Тексты курса ещё не проверил носитель языка: если заметите ошибку, напишите в поддержку.")); v.appendChild(s0);
     var c0 = card("Ваш прогресс в курсе C1"); c0.appendChild(statGrid([[nd + " / " + C1L.length, "уроков пройдено"], [C1L.reduce(function (a, L) { return a + (prog.passed[L.id] || 0); }, 0) + " ★", "звёзд"]])); c0.appendChild(meter(nd / Math.max(1, C1L.length) * 100));
@@ -1648,10 +1651,12 @@
   if (window.LDCPlace && LDCPlace.setup) LDCPlace.setup("en_v1_place", { unit: "уровень", total: TOTAL, lessonMin: EN.lessonMin || 35, totalLabel: EN.totalLabel,
     titles: EN.goalTitles || LESSONS.map(function (L) { return [L.id, L.en + " — " + L.ru, L.topic + " " + L.ru + " " + L.en]; }),
     ready: function (id) { return !!LESSONS[id - 1]; }, done: function () { return prog.done; }, goals: EN.goals, order: EN.goalOrder });
+  // Сколько уровней задумано в курсе (у испанского и немецкого часть ещё пишется)
+  var PLANNED = Math.max(TOTAL, (EN.worlds || []).reduce(function (m, W) { return Math.max(m, (W.plan || []).reduce(function (a, x) { return Math.max(a, x[0] || 0); }, 0)); }, 0));
   // Для «пути новичка» (assets/platform.js): знакомство с программой, пробный урок, первые очки
   window.LDCCourse = {
     id: K.prog.slice(0, 2), name: document.title.split(" — ")[0],
-    program: ["Курс с нуля: " + TOTAL + " уровней, они открываются по порядку." + (EN.c1lessons && EN.c1lessons.length ? " После них — продвинутый курс C1." : ""),
+    program: ["Курс с нуля: " + (PLANNED > TOTAL ? "готово " + TOTAL + " из " + PLANNED + " уровней" : TOTAL + " уровней") + ", они открываются по порядку." + (C1L.length ? " После них — отдельный продвинутый курс C1: 60 уроков в 6 модулях." : ""),
       "Один уровень — около " + (EN.lessonMin || 35) + " минут: слова с произношением, правило с заданиями, диалог на слух, практика и тест.",
       "Ошибки попадают в «Работу над ошибками», а после каждого уровня есть домашнее задание.",
       "Если вы уже немного знаете язык, тест на уровень подскажет, с какого уровня начать."],

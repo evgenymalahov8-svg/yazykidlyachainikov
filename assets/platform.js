@@ -70,13 +70,13 @@
       hello: "Сәлем!", lvl: "С нуля до A2 · 60 дней", note: "алфавит и звуки, словарь, сленг, ситуации",
       progress: { key: "kz_v3_progress", field: "done", total: 60 }, theme: "#6fc6f2" },
     { id: "en", name: "Английский", course: "Английский для чайников", path: "english/index.html", status: "open",
-      hello: "Hello!", lvl: "С нуля до B1 · 50 уровней + C1", note: "IPA, британский и американский, сленг, IELTS",
+      hello: "Hello!", lvl: "С нуля до B1 · 50 уровней + курс C1", note: "IPA, британский и американский, сленг, IELTS",
       progress: { key: "en_v1_progress", field: "done", total: 50 }, theme: "#1b1f4b" },
     { id: "de", name: "Немецкий", course: "Немецкий для чайников", path: "german/index.html", status: "open",
-      hello: "Hallo!", lvl: "С нуля до B1 · 30 уровней", note: "по DaF kompakt: Германия и Австрия, артикли, du и Sie, Goethe",
+      hello: "Hallo!", lvl: "С нуля до B1 · готово 10 из 30 уровней", note: "по DaF kompakt: Германия и Австрия, артикли, du и Sie, Goethe",
       progress: { key: "de_v1_progress", field: "done", total: 30 }, theme: "#dd0000" },
     { id: "es", name: "Испанский", course: "Испанский для чайников", path: "spanish/index.html", status: "open",
-      hello: "¡Hola!", lvl: "С нуля · 30 уровней", note: "Испания и Латинская Америка, tú и usted, сленг, DELE",
+      hello: "¡Hola!", lvl: "С нуля · готово 10 из 30 уровней", note: "Испания и Латинская Америка, tú и usted, сленг, DELE",
       progress: { key: "es_v1_progress", field: "done", total: 30 }, theme: "#aa151b" },
     { id: "ja", name: "Японский", course: "Японский для чайников", path: "", status: "soon", hello: "こんにちは", theme: "#bc002d" },
     { id: "more", name: "Новый язык", course: "", path: "", status: "soon", hello: "…", theme: "#a77bff" }
@@ -395,6 +395,24 @@
     box.appendChild(grid);
   }
 
+  // ---------- Что сейчас в разработке ----------
+  var DEV = [
+    ["de", "Немецкий", "Готово 10 из 30 уровней основного курса (A0 → A1). Следующие — уровни 11–30, затем продолжение до B1."],
+    ["es", "Испанский", "Готово 10 из 30 уровней основного курса (A0 → A1). Следующие — уровни 11–30, затем продолжение до B1."],
+    ["en", "Английский · курс C1", "Основной курс до B1 готов целиком. Для C1 готово 40 из 60 уроков (модули 1–4), сейчас пишем модуль 5."],
+    ["kz", "Казахский", "Все 60 дней до A2 готовы. Следующие — дни 61–70 «Учёба», начало B1."],
+    ["ja", "Японский", "В планах: новый чайник на полке. Программа пока заваривается."]
+  ];
+  function renderDev(box) {
+    if (!box) return;
+    var h = '<h2 class="dev-h">Сейчас в разработке</h2><p class="dev-sub">Курсы растут: новые уровни появляются прямо на сайте, пройденный прогресс при этом не сбрасывается.</p><ul class="dev-list">';
+    DEV.forEach(function (d) {
+      var l = LANGS.filter(function (x) { return x.id === d[0]; })[0] || {};
+      h += '<li><span class="dev-flag" style="background:' + (l.theme || "#ffcc1a") + '"></span><b>' + d[1] + "</b><span>" + d[2] + "</span></li>";
+    });
+    box.innerHTML = h + "</ul>";
+  }
+
   // ---------- Путь новичка: 5 шагов ----------
   // 1 выбор языка → 2 знакомство с программой → 3 бесплатный пробный урок → 4 первые очки → 5 предложение сохранить прогресс.
   // Состояние в ldc_onboard: { step, lang, intro: {kz: true}, pts, done, guest, off }.
@@ -610,5 +628,50 @@
   }
   if (!document.getElementById || !/\/(kazakh|english|spanish|german)\//.test(location.pathname)) {} else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", courseInit); else setTimeout(courseInit, 0);
 
-  window.LDC = { fx: fxGet, fxSet: fxSet, fxPanel: fxPanel, homeCards: homeCards, report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
+  // ---------- Занятие: сколько осталось, перерыв через 25–30 минут, индикатор сохранения ----------
+  // Движок курса зовёт LDC.tick({ left: минут осталось }) на каждом новом шаге урока, ДЗ или теста — после того как шаг сохранён.
+  var STUDY = "ldc_study", BREAK_AFTER = 27 * 60 * 1000, IDLE = 4 * 60 * 1000;
+  function studyGet() { var o; try { o = JSON.parse(sessionStorage.getItem(STUDY) || "null"); } catch (e) {} return o || { t0: 0, last: 0, acc: 0, asked: 0 }; }
+  function studySet(o) { try { sessionStorage.setItem(STUDY, JSON.stringify(o)); } catch (e) {} }
+  function savedFlash() {
+    var b = document.querySelector(".ldc-saved");
+    if (!b) { b = obEl("div", "ldc-saved", "✓ Сохранено"); b.setAttribute("role", "status"); b.setAttribute("aria-live", "polite"); document.body.appendChild(b); }
+    b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+    clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove("on"); }, 1400);
+  }
+  function breakAsk(o) {
+    if (document.querySelector(".ob-layer")) return;
+    var mins = Math.round(o.acc / 60000);
+    obModal("Пора сделать перерыв", "<p>Ты занимаешься уже <b>" + mins + " минут</b> подряд. Короткий перерыв на 5 минут помогает лучше запомнить материал: встань, разомнись, попей воды, посмотри вдаль.</p><p class='ob-note'>Прогресс сохранён — урок продолжится с этого же задания.</p>",
+      [["Перерыв 5 минут", "primary", function () { breakTimer(5 * 60); }], ["Продолжить", "ghost", function () {}]], "ob-break");
+  }
+  function breakTimer(sec) {
+    var end = Date.now() + sec * 1000;
+    var lay = obModal("Перерыв", "<p class='ob-big ldc-bt'>5:00</p><p>Встань, потянись, посмотри в окно. Когда таймер закончится, можно продолжать.</p>", [["Вернуться к уроку", "primary", function () { clearInterval(iv); }]], "ob-break");
+    var out = lay.querySelector(".ldc-bt");
+    var iv = setInterval(function () {
+      var l = Math.max(0, Math.round((end - Date.now()) / 1000));
+      out.textContent = Math.floor(l / 60) + ":" + ("0" + l % 60).slice(-2);
+      if (!l) { clearInterval(iv); out.textContent = "Готово!"; }
+      if (!document.body.contains(lay)) clearInterval(iv);
+    }, 500);
+  }
+  function tick(info) {
+    info = info || {};
+    var now = Date.now(), o = studyGet();
+    if (!o.last || now - o.last > IDLE) { o.t0 = now; o.acc = 0; o.asked = 0; } else o.acc += now - o.last;
+    o.last = now; studySet(o);
+    savedFlash();
+    var cnt = document.querySelector(".sess-count, #sessCount");
+    if (cnt && cnt.parentNode) {
+      var eta = cnt.parentNode.querySelector(".ldc-eta");
+      if (!eta) { eta = obEl("span", "ldc-eta"); cnt.parentNode.insertBefore(eta, cnt.nextSibling); }
+      var left = info.left;
+      eta.textContent = left == null ? "" : left < 1 ? "⏱ < 1 мин" : "⏱ ~" + Math.round(left) + " мин";
+      eta.title = left == null ? "" : "Примерно столько осталось до конца";
+    }
+    if (o.acc >= BREAK_AFTER && !o.asked) { o.asked = 1; studySet(o); setTimeout(function () { breakAsk(o); }, 600); }
+  }
+
+  window.LDC = { tick: tick, renderDev: renderDev, fx: fxGet, fxSet: fxSet, fxPanel: fxPanel, homeCards: homeCards, report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
 })();
