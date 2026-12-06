@@ -1420,7 +1420,7 @@
   function viewC1(v) {
     pageHead(v, "Продвинутый курс C1", "Для тех, у кого уже B2: 6 модулей по 10 уроков. Продвинутая грамматика, академический и деловой английский, живая речь, критическое мышление и подготовка к IELTS 7+ и CAE.");
     var nd = C1L.filter(function (L) { return prog.passed[L.id]; }).length;
-    var s0 = el("div", "soon-box"); s0.appendChild(el("p", null, "Готовы уроки 1–" + C1L.length + " (модуль 1). Остальные модули пишутся и будут открываться по очереди. Тексты курса ещё не проверил носитель языка: если заметите ошибку, напишите в поддержку.")); v.appendChild(s0);
+    var s0 = el("div", "soon-box"); s0.appendChild(el("p", null, "Готовы уроки 1–" + C1L.length + " (" + (C1L.length > 10 ? "модули 1–" + Math.ceil(C1L.length / 10) : "модуль 1") + "). Остальные модули пишутся и будут открываться по очереди. Тексты курса ещё не проверил носитель языка: если заметите ошибку, напишите в поддержку.")); v.appendChild(s0);
     var c0 = card("Ваш прогресс в курсе C1"); c0.appendChild(statGrid([[nd + " / " + C1L.length, "уроков пройдено"], [C1L.reduce(function (a, L) { return a + (prog.passed[L.id] || 0); }, 0) + " ★", "звёзд"]])); c0.appendChild(meter(nd / Math.max(1, C1L.length) * 100));
     var nx = C1L.filter(function (L) { return !prog.passed[L.id]; })[0];
     var r0 = el("div", "row"); r0.appendChild(nx ? aBtn("#level-" + nx.id, (prog.resume[nx.id] ? "► Продолжить: " : "► ") + lvName(nx.id), "primary") : aBtn("#level-" + C1L[0].id, "► Повторить урок 1", "primary")); c0.appendChild(r0); v.appendChild(c0);
