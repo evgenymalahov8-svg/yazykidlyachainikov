@@ -51,13 +51,22 @@
   function nextLevel() { for (var i = 1; i <= TOTAL; i++) if (!prog.passed[i]) return i; return TOTAL; }
   function levelOf(xp) { return { lv: Math.floor(xp / 100) + 1, into: xp % 100 }; }
   function addXp(n) { prog.xp += n; }
+  // Серия — как в казахском: +1 за каждый день с занятиями; если 24 часа не было ни одного занятия, сердечко разбивается
+  var DAY_MS = 86400000;
+  (function () { // старый формат: только номер дня — считаем, что занятие было в конце того дня
+    if (prog.streak > 0 && !prog.lastAct && prog.lastDay) {
+      prog.lastAct = (prog.lastDay + 1) * DAY_MS - 60000 + new Date().getTimezoneOffset() * 60000;
+      if (Date.now() - prog.lastAct > 2 * DAY_MS) prog.streak = 0;
+    }
+  })();
+  function streakCheck() { if (prog.streak > 0 && prog.lastAct && Date.now() - prog.lastAct > DAY_MS) { prog.lostAt = prog.lastAct + DAY_MS; prog.streak = 0; return true; } return false; }
   function touchStreak() {
-    var d = today();
-    if (prog.lastDay === d) return;
-    prog.streak = prog.lastDay === d - 1 ? prog.streak + 1 : 1;
-    prog.lastDay = d;
+    var d = today(); streakCheck();
+    if (!prog.streak) { prog.streak = 1; prog.lastDay = d; }
+    else if (prog.lastDay !== d) { prog.streak += 1; prog.lastDay = d; }
+    prog.lastAct = Date.now();
   }
-  function liveStreak() { var d = today(); return prog.lastDay === d || prog.lastDay === d - 1 ? prog.streak : 0; }
+  function liveStreak() { return prog.streak > 0 && prog.lastAct && Date.now() - prog.lastAct <= DAY_MS ? prog.streak : 0; }
   function totalStars() { var s = 0; for (var k in prog.passed) s += prog.passed[k] || 0; return s; }
 
   // ---------- слова ----------
@@ -228,30 +237,41 @@
   }
   // пиксельное сердце серии — собирается из квадратиков, как в казахском
   var HEART = ["011000110", "111101111", "111111111", "111111111", "011111110", "001111100", "000111000", "000010000"];
-  function heartFx() {
+  function heartFx(kind) {
     if (reduceMotion()) return;
     var box = el("div", "hfx"); box.setAttribute("aria-hidden", "true");
     var hh = el("div", "hfx-heart"); hh.style.width = "144px"; hh.style.height = "128px";
     HEART.forEach(function (r, y) { r.split("").forEach(function (c, x) {
       if (c !== "1") return;
-      var i = el("i"); i.style.left = x * 16 + "px"; i.style.top = y * 16 + "px";
+      var i = el("i", (x === 4 && y >= 1 && y <= 5) || (x === 3 && y === 3) || (x === 5 && y === 2) || (x === 2 && y === 2) ? "crack" : null); i.style.left = x * 16 + "px"; i.style.top = y * 16 + "px";
       var a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 100;
       i.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px"); i.style.setProperty("--dy", Math.round(Math.sin(a) * d + 30) + "px"); i.style.setProperty("--dl", (Math.random() * 0.14).toFixed(2) + "s");
       hh.appendChild(i);
     }); });
     hh.appendChild(el("div", "hfx-flash"));
     box.appendChild(hh); document.body.appendChild(box);
-    setTimeout(function () { box.classList.add("build"); }, 30);
+    setTimeout(function () { box.classList.add(kind || "build"); }, 30);
     setTimeout(function () { box.remove(); }, 1250);
   }
   function hud() {
     $("#hudXp").textContent = prog.xp;
     $("#hudStreak").textContent = liveStreak();
-    $("#hudHeart").className = "heart " + (prog.lastDay === today() ? "on" : "off");
+    $("#hudHeart").className = "heart " + (liveStreak() > 0 ? "on" : "off");
   }
   // серия: при первой активности дня сердце «собирается»
   var _touch = touchStreak;
-  touchStreak = function () { var was = prog.lastDay; _touch(); prog.best = Math.max(prog.best || 0, prog.streak); if (was !== prog.lastDay) setTimeout(heartFx, 200); };
+  touchStreak = function () { var was = liveStreak(); _touch(); prog.best = Math.max(prog.best || 0, prog.streak); if (!was) setTimeout(function () { heartFx("build"); }, 200); };
+  // при открытии сайта и при возвращении на вкладку: прошло больше 24 часов — сердечко разбивается
+  function streakBoot() {
+    if (streakCheck()) saveAll();
+    if (prog.lostAt && prog.lostSeen !== prog.lostAt) {
+      prog.lostSeen = prog.lostAt; saveAll();
+      setTimeout(function () { heartFx("break"); }, 400);
+      toast("Серия прервалась: больше 24 часов без занятий. Очки и пройденные уровни сохранены.", 6000);
+    }
+    hud();
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) streakBoot(); });
 
   // ---------- меню: разделы-аккордеоны, как в казахском ----------
   var MENU = [
@@ -262,7 +282,6 @@
     ["Дополнительные курсы", [["b2", "Углублённый курс B2"], ["ielts", "Подготовка к IELTS"]]]
   ];
   var SERVICE = [["support", "Поддержка · Support"], ["studio", "Студия озвучки"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
-  var HP_MAX = 5;
   var HEART_SVG = '<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="' + HEART.map(function (r, y) { return r.split("").map(function (c, x) { return c === "1" ? "M" + x + " " + y + "h1v1h-1z" : ""; }).join(""); }).join("") + '"/></svg>';
   var menuSecs = [], menuLinks = [];
   var menuBtn = $("#menuBtn"), drawer = $("#drawer"), scrim = $("#scrim");
@@ -543,7 +562,7 @@
       tb.steps.unshift({ k: "info", kicker: "Теория перед практикой", title: "Что будет в уровне " + L.id, html: th });
     }
     var startBlock = Math.min(prog.resume[id] || 0, B.length - 1);
-    return { kind: "level", id: id, L: L, blocks: B, bi: startBlock, pos: 0, queue: B[startBlock].steps.slice(), first: {}, retried: {}, ok: 0, total: 0, bossOk: 0, bossTotal: 0, mistakes: [], hp: HP_MAX };
+    return { kind: "level", id: id, L: L, blocks: B, bi: startBlock, pos: 0, queue: B[startBlock].steps.slice(), first: {}, retried: {}, ok: 0, total: 0, bossOk: 0, bossTotal: 0, mistakes: [] };
   }
   function trainSession(title, steps, back) {
     return { kind: "train", title: title, blocks: [{ id: "train", steps: steps }], bi: 0, pos: 0, queue: steps.slice(), first: {}, retried: {}, ok: 0, total: 0, mistakes: [], back: back || "#practice" };
@@ -567,7 +586,6 @@
     var bar = el("div", "sess-bar"), fill = el("div"); fill.style.width = Math.round(overallPct() * 100) + "%"; bar.appendChild(fill);
     top.appendChild(x); top.appendChild(bar);
     top.appendChild(el("span", "sess-count", Math.min(S.pos + 1, S.queue.length) + " / " + S.queue.length));
-    if (S.kind === "level") top.appendChild(heartsRow(S.hp, HP_MAX));
     view.appendChild(top);
     var body = el("div", "sess-body");
     body.appendChild(el("span", "blk", S.kind === "level" ? "Уровень " + S.id + " · блок " + (S.bi + 1) + " из " + S.blocks.length + " · " + BLOCK_NAMES[blk.id] : S.title));
@@ -601,19 +619,10 @@
         if (st.wkey && st.k !== "type" && WMAP[st.wkey]) again = { k: "type", kicker: "Ещё раз, без вариантов: напишите по-английски", q: ru1(WMAP[st.wkey]), answers: [st.wkey], wkey: st.wkey };
         S.queue.splice(Math.min(S.pos + 3, S.queue.length), 0, again);
       }
-      var hpOut = false;
-      if (!ok && S.kind === "level" && !st.soft) { S.hp = Math.max(0, S.hp - 1); hpOut = S.hp === 0; var hr = $(".sess-top .hp"); if (hr) hr.replaceWith(heartsRow(S.hp, HP_MAX)); }
       fb.className = "fb " + (ok ? "ok" : "bad");
       fb.innerHTML = (ok ? pickOne(["Верно!", "Отлично!", "Так держать!", "Great!"]) : "Неверно." + (right ? " Правильно: <b>" + esc(right) + "</b>" : "")) +
         (why ? "<span class='why'>" + why + "</span>" : "") + (!ok && !st.boss && !st.hw ? "<span class='why'>Похожее задание вернётся через пару вопросов.</span>" : "");
       setAct("Дальше", true, next);
-      if (hpOut) {
-        fb.innerHTML += "<span class='why'><b>ХП закончились.</b> " + (st.boss ? "Босс-тест не пройден — попробуйте ещё раз." : "Блок начнётся заново с полными сердцами.") + "</span>";
-        setAct(st.boss ? "К результатам" : "Начать блок заново", true, function () {
-          if (st.boss) { var bossN = S.blocks[S.bi].steps.filter(function (x) { return x.boss; }).length; S.bossTotal = bossN; prog.resume[S.id] = S.blocks.length - 1; saveAll(); renderLevelFinish(S.bossOk / bossN, false, 0, 0); }
-          else { S = levelSession(S.id); renderSession(); }
-        });
-      }
       act.focus();
     }
     if (st.kicker) body.appendChild(el("p", "q-label", st.kicker));
@@ -815,7 +824,7 @@
       var key = id + ":" + blk.id;
       if (!prog.blocksDone[key]) { prog.blocksDone[key] = 1; addXp(10); }
       prog.resume[id] = S.bi + 1; saveAll();
-      S.bi++; S.pos = 0; S.queue = S.blocks[S.bi].steps.slice(); S.hp = HP_MAX;
+      S.bi++; S.pos = 0; S.queue = S.blocks[S.bi].steps.slice();
       renderSession(); return;
     }
     var acc = S.bossTotal ? S.bossOk / S.bossTotal : 0, pass = acc >= 0.8;
@@ -1238,10 +1247,10 @@
   function viewAbout(v) { pageHead(v, "О курсе"); var c = card(null, "rule"); c.innerHTML = EN.about; v.appendChild(c); }
 
   // ======================================================================
-  // МОЙ ПРОГРЕСС: поинты (XP), уровень, серия, ХП — как в казахском
+  // МОЙ ПРОГРЕСС: поинты (XP), уровень, серия — как в казахском
   // ======================================================================
   var XP_RULES = [["Блок уровня (один раз)", "10"], ["Прохождение уровня", "50"], ["Каждая звезда за босс-тест", "10"], ["Домашнее задание от 60 баллов (один раз)", "20"], ["Верный ответ в тренировке", "2"], ["Сессия карточек от 10 слов", "5"]];
-  function heartsRow(n, max) { var s = el("span", "hp"); s.setAttribute("aria-label", "ХП: " + n + " из " + max); for (var i = 0; i < max; i++) { var h = el("span", "heart " + (i < n ? "on" : "off")); h.innerHTML = HEART_SVG; s.appendChild(h); } return s; }
+  function heartsRow(n, max) { var s = el("span", "hp"); s.setAttribute("aria-label", "Серия"); for (var i = 0; i < max; i++) { var h = el("span", "heart " + (i < n ? "on" : "off")); h.innerHTML = HEART_SVG; s.appendChild(h); } return s; }
   function viewProgress(v) {
     pageHead(v, "Мой прогресс");
     var hwN = Object.keys(prog.hw || {}).filter(function (k) { return prog.hw[k] >= 60; }).length;
@@ -1255,7 +1264,7 @@
     var c2 = card("Серия: дни подряд");
     c2.appendChild(statGrid([[liveStreak(), "дней подряд сейчас"], [prog.best || liveStreak(), "лучшая серия"]]));
     c2.appendChild(el("p", null, "Серия показывает, сколько дней подряд вы занимаетесь. За один день она растёт на один, сколько бы заданий вы ни сделали."));
-    c2.appendChild(el("p", "notice-small", "День засчитывается, когда вы прошли блок уровня, домашнее задание, тренировку или сессию карточек. Если пропустить день, серия начнётся заново, а XP и пройденные уровни сохранятся."));
+    c2.appendChild(el("p", "notice-small", "День засчитывается, когда вы прошли блок уровня, домашнее задание, тренировку или сессию карточек. Если 24 часа не было ни одного занятия, сердечко разбивается и серия начинается заново, а XP и пройденные уровни сохранятся."));
     v.appendChild(c2);
     var l = levelOf(prog.xp), c3 = card("Поинты (XP): награда за задания");
     c3.appendChild(statGrid([[prog.xp, "XP"], [l.lv, "уровень игрока"]]));
@@ -1264,11 +1273,6 @@
     var tb = el("table", "plain"), hd = el("tr"); ["За что", "XP"].forEach(function (x) { hd.appendChild(el("th", null, x)); }); tb.appendChild(hd);
     XP_RULES.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", null, r[0])); tr.appendChild(el("td", null, r[1])); tb.appendChild(tr); });
     c3.appendChild(tb); v.appendChild(c3);
-    var c4 = card("ХП: сердца в уроке");
-    c4.appendChild(heartsRow(HP_MAX, HP_MAX));
-    c4.appendChild(el("p", null, "В каждом блоке уровня у вас " + HP_MAX + " сердец (ХП). Ошибка снимает одно сердце. Если сердца закончились, блок начинается заново с полными ХП, а пройденные блоки сохраняются."));
-    c4.appendChild(el("p", "notice-small", "В тренировках, карточках и домашних заданиях ХП не тратятся: там можно спокойно ошибаться."));
-    v.appendChild(c4);
     var can = card("Что я умею");
     can.appendChild(el("p", "notice-small", "Умение засчитывается, когда пройден босс-тест уровня и выполнена задача урока. Прохождение страницы ещё не значит, что тема освоена — повторение вернёт слабые места."));
     var ul = el("ul", "can-list");
@@ -1543,7 +1547,7 @@
     { k: ["телефон", "устройств", "перенес", "phone", "device", "transfer"], ru: "Переносить ничего не нужно: войдите на новом устройстве под тем же аккаунтом, и прогресс подтянется сам. Код в «Профиле» — запасной вариант.", en: "No need to move anything: sign in on the new device with the same account and your progress will appear. The code in “Profile” is a spare backup." },
     { k: ["звук", "озвуч", "голос", "sound", "audio", "voice", "hear"], ru: "Озвучка идёт через голос браузера. Лучше всего — Chrome, Edge или Safari. Британский или американский голос выбирается в «Профиле».", en: "Audio uses your browser's voice. Chrome, Edge or Safari work best. Choose a British or American voice in “Profile”." },
     { k: ["микрофон", "произнош", "вслух", "microphone", "mic", "pronunciation", "speak"], ru: "Кнопка «Повторить вслух» работает там, где браузер распознаёт речь (Chrome, Edge). Разрешите доступ к микрофону.", en: "The “Say it aloud” button works where the browser supports speech recognition (Chrome, Edge). Allow microphone access." },
-    { k: ["хп", "сердц", "жизн", "hp", "heart", "lives"], ru: "В каждом блоке уровня 5 сердец (ХП). Ошибка снимает одно. Когда они кончаются, блок начинается заново.", en: "Each lesson block gives you 5 hearts (HP). A mistake costs one. When they run out, the block starts again." },
+    { k: ["серия", "сердц", "хп", "жизн", "streak", "heart"], ru: "Сердечко — это серия: сколько дней подряд вы занимаетесь. Если 24 часа не было ни одного занятия, сердечко разбивается и серия начинается заново. Очки (★) — награда за задания, они не сгорают.", en: "The heart is your streak: how many days in a row you study. If 24 hours pass without any study, the heart breaks and the streak starts again. Points (★) are a reward for tasks and never burn." },
     { k: ["xp", "очк", "поинт", "уровень игрока", "points", "level"], ru: "XP даются за блоки, уровни, звёзды, ДЗ, тренировки и карточки. Каждые 100 XP — новый уровень игрока. Подробно — в «Моём прогрессе».", en: "You get XP for blocks, levels, stars, homework, practice and flashcards. Every 100 XP is a new player level. See “My progress”." },
     { k: ["дз", "домашн", "homework"], ru: "Домашнее задание открывается после прохождения уровня. Там всё пишется самому: слова, грамматика, перевод и короткое письмо. 80+ — отлично.", en: "Homework opens after you pass a level. You type everything yourself: words, grammar, translation and a short text. 80+ is great." },
     { k: ["ielts", "айлс", "экзамен", "exam"], ru: "Раздел «Подготовка к IELTS» объясняет формат, баллы и даёт связки, вопросы Speaking и тест. Для самого экзамена обычно нужен уровень B1–C1.", en: "The “IELTS preparation” section explains the format and bands and gives linking words, Speaking questions and a quiz. The exam itself usually needs B1–C1." },
@@ -1563,12 +1567,12 @@
     function answer(q) {
       var t = q.toLowerCase().replace(/ё/g, "е"), lat = !/[а-я]/.test(t), best = null, sc = 0;
       FAQ.forEach(function (f) { var n = 0; f.k.forEach(function (k) { if (t.indexOf(k) >= 0) n++; }); if (n > sc) { sc = n; best = f; } });
-      if (/^(привет|здравств|сәлем|салем|hello|hi|hey)\b/.test(t)) return lat ? "Hello! Ask me about progress, audio, the microphone, HP, XP, homework or IELTS." : "Привет! Спросите про прогресс, озвучку, микрофон, ХП, XP, домашние задания или IELTS.";
+      if (/^(привет|здравств|сәлем|салем|hello|hi|hey)\b/.test(t)) return lat ? "Hello! Ask me about progress, audio, the microphone, the streak, XP, homework or IELTS." : "Привет! Спросите про прогресс, озвучку, микрофон, серию, XP, домашние задания или IELTS.";
       if (best) return lat ? best.en : best.ru;
       return lat ? "Sorry, I don't know the answer to that yet. Try asking in a different way or tap a question below." : "Не нашёл ответа на этот вопрос. Спросите по-другому или выберите вопрос из подсказок ниже.";
     }
     function ask(q) { add("me", q); setTimeout(function () { add("bot", answer(q)); }, 300); }
-    ["Как сохранить прогресс?", "Что такое ХП?", "How do I get XP?", "No sound", "IELTS"].forEach(function (q) { var b = el("button", "chip-q", q); b.type = "button"; b.addEventListener("click", function () { ask(q); }); chips.appendChild(b); });
+    ["Как сохранить прогресс?", "Что значит сердечко?", "How do I get XP?", "No sound", "IELTS"].forEach(function (q) { var b = el("button", "chip-q", q); b.type = "button"; b.addEventListener("click", function () { ask(q); }); chips.appendChild(b); });
     form.addEventListener("submit", function (e) { e.preventDefault(); var q = inp.value.trim(); if (!q) return; inp.value = ""; ask(q); });
     add("bot", "Сәлем! Hello! Я помощник курса «Английский для чайников». I'm the course helper — ask in Russian or English.");
   }
@@ -1579,7 +1583,7 @@
   if (window.LDCPlace && LDCPlace.setup) LDCPlace.setup("en_v1_place", { unit: "уровень", total: TOTAL, lessonMin: EN.lessonMin || 35, totalLabel: EN.totalLabel,
     titles: EN.goalTitles || LESSONS.map(function (L) { return [L.id, L.en + " — " + L.ru, L.topic + " " + L.ru + " " + L.en]; }),
     ready: function (id) { return !!LESSONS[id - 1]; }, done: function () { return prog.done; }, goals: EN.goals, order: EN.goalOrder });
-  hud();
+  streakBoot();
   route();
   if (LDC.arrive) LDC.arrive();
   window.__EN = { cur: function () { return S && S.queue[S.pos]; }, LESSONS: LESSONS, ALLW: ALLW, norm: norm, checkTyped: checkTyped, levelSession: levelSession, gramTask: gramTask };
