@@ -1541,7 +1541,7 @@
           var it = [];
           L.w.forEach(function (w) { it.push({ t: w[0], hint: "/" + w[1] + "/", ru: w[3] }); });
           L.w.forEach(function (w) { if (w[4]) it.push({ t: w[4], ru: w[5] }); });
-          L.d.l.forEach(function (x) { it.push({ t: x[1], ru: x[2] }); });
+          L.d.l.forEach(function (x, j) { it.push({ t: x[1], ru: x[2], who: x[0], prev: j ? L.d.l[j - 1][1] : "" }); });
           (L.s || []).forEach(function (x) { it.push({ t: x[0], ru: x[1] }); });
           (L.speak || []).forEach(function (x) { it.push({ t: x[0], ru: x[1] }); it.push({ t: x[2], ru: "пример ответа" }); });
           G.push({ name: "Уровень " + L.id + ": " + L.en, items: it });
