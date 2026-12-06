@@ -67,16 +67,16 @@
   // status: "open" — курс есть; "soon" — карточка «скоро».
   var LANGS = [
     { id: "kz", name: "Казахский", course: "Казахский для чайников", path: "kazakh/index.html", status: "open",
-      hello: "Сәлем!", note: "60 дней с нуля до A2, словарь, сленг, ситуации",
+      hello: "Сәлем!", lvl: "С нуля до A2 · 60 дней", note: "алфавит и звуки, словарь, сленг, ситуации",
       progress: { key: "kz_v3_progress", field: "done", total: 60 }, theme: "#6fc6f2" },
     { id: "en", name: "Английский", course: "Английский для чайников", path: "english/index.html", status: "open",
-      hello: "Hello!", note: "50 уровней с нуля и курс C1, IPA, сленг, IELTS",
+      hello: "Hello!", lvl: "С нуля до B1 · 50 уровней + C1", note: "IPA, британский и американский, сленг, IELTS",
       progress: { key: "en_v1_progress", field: "done", total: 50 }, theme: "#1b1f4b" },
     { id: "de", name: "Немецкий", course: "Немецкий для чайников", path: "german/index.html", status: "open",
-      hello: "Hallo!", note: "с нуля до B1 по DaF kompakt: Германия и Австрия, артикли, du и Sie, Goethe",
+      hello: "Hallo!", lvl: "С нуля до B1 · 30 уровней", note: "по DaF kompakt: Германия и Австрия, артикли, du и Sie, Goethe",
       progress: { key: "de_v1_progress", field: "done", total: 30 }, theme: "#dd0000" },
     { id: "es", name: "Испанский", course: "Испанский для чайников", path: "spanish/index.html", status: "open",
-      hello: "¡Hola!", note: "с нуля: Испания и Латинская Америка, сленг, tú и usted, DELE",
+      hello: "¡Hola!", lvl: "С нуля · 30 уровней", note: "Испания и Латинская Америка, tú и usted, сленг, DELE",
       progress: { key: "es_v1_progress", field: "done", total: 30 }, theme: "#aa151b" },
     { id: "ja", name: "Японский", course: "Японский для чайников", path: "", status: "soon", hello: "こんにちは", theme: "#bc002d" },
     { id: "more", name: "Новый язык", course: "", path: "", status: "soon", hello: "…", theme: "#a77bff" }
@@ -185,6 +185,21 @@
   }
 
   // ---------- Портал ----------
+  // ---------- Настройки анимаций и звука (общие для всего сайта) ----------
+  var FX_KEY = "ldc_fx";
+  function fxGet() { var f = load(FX_KEY, null) || {}; return { anim: f.anim !== false, sound: f.sound !== false, rate: typeof f.rate === "number" ? f.rate : 1 }; }
+  function fxApply() { var f = fxGet(); document.documentElement.classList.toggle("ldc-noanim", !f.anim); }
+  function fxSet(k, v) { var f = fxGet(); f[k] = v; save(FX_KEY, f); fxApply(); }
+  fxApply();
+  // Звук: выключенный звук глушит озвучку браузера и записи; скорость умножается на выбранную
+  (function () {
+    try {
+      var ss = window.speechSynthesis;
+      if (ss && ss.speak && !ss.__ldc) { var sp = ss.speak.bind(ss); ss.speak = function (u) { var f = fxGet(); if (!f.sound) return; if (u && f.rate !== 1) u.rate = Math.max(0.5, Math.min(2, (u.rate || 1) * f.rate)); return sp(u); }; ss.__ldc = true; }
+      var MP = window.HTMLMediaElement && HTMLMediaElement.prototype;
+      if (MP && MP.play && !MP.__ldc) { var pl = MP.play; MP.play = function () { var f = fxGet(); if (!f.sound) this.muted = true; else if (f.rate !== 1) this.playbackRate = f.rate; return pl.apply(this, arguments); }; MP.__ldc = true; }
+    } catch (e) {}
+  })();
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
@@ -199,7 +214,7 @@
       try { sessionStorage.setItem("ldc_arrive", JSON.stringify({ color: opts.color || "#111", t: Date.now() })); } catch (e) {}
       window.location.href = url;
     }
-    if (reduce) { fade(opts.color, go); return; }
+    if (reduce || !fxGet().anim) { fade(opts.color, go); return; }
 
     var svgEl = fromEl.querySelector(".tp-svg") || fromEl;
     var rect = svgEl.getBoundingClientRect();
@@ -324,7 +339,7 @@
     cv.width = cw; cv.height = ch;
     document.body.appendChild(cv);
     var ctx = cv.getContext("2d");
-    if (reduce) { setTimeout(function () { cv.remove(); }, 50); return; }
+    if (reduce || !fxGet().anim) { setTimeout(function () { cv.remove(); }, 50); return; }
     // блоки исчезают от центра наружу
     var B = 4, cols = Math.ceil(cw / B), rows = Math.ceil(ch / B), cells = [];
     var cx = cols / 2, cy = rows / 2, md = Math.hypot(cx, cy);
@@ -372,7 +387,7 @@
       var p = open ? progressOf(l) : null;
       pot.innerHTML = teapotSVG(l.id, l.name) +
         '<span class="plate"><b>' + l.name + '</b><i lang="' + (l.id === "kz" ? "kk" : l.id === "more" ? "ru" : l.id) + '">' + l.hello + "</i>" +
-        '<small>' + (open ? l.note : l.id === "more" ? "Скоро новый вкус…" : "Пока заваривается…") + "</small>" +
+        '<small>' + (open ? '<span class="plate-lvl">' + l.lvl + "</span>" + l.note : l.id === "more" ? '<span class="plate-lvl">Скоро</span>Новый вкус заваривается…' : '<span class="plate-lvl">Скоро</span>Пока заваривается…') + "</small>" +
         '<em>' + (open ? (p && p.done ? "Продолжить · " + p.done + "/" + p.total + " →" : "Начать приключение →") : "Скоро") + "</em></span>";
       slot.appendChild(pot);
       grid.appendChild(slot);
@@ -518,5 +533,82 @@
   }
   function clip(s, n) { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
 
-  window.LDC = { report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
+  // ---------- Ежедневные задания, освоенные слова, работа над ошибками, настройки — карточки на главной курса ----------
+  function dayKey() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function dailyState(C) {
+    var k = "ldc_daily_" + C.id, d = load(k, null), w = C.words ? C.words() : { seen: 0 };
+    if (!d || d.day !== dayKey()) { d = { day: dayKey(), xp0: C.points(), seen0: w.seen, claimed: false }; save(k, d); }
+    return d;
+  }
+  var DAILY_BONUS = 15;
+  function dailyQuests(C) {
+    var d = dailyState(C), xp = C.points() - d.xp0, w = C.words ? C.words() : { seen: 0 }, nw = w.seen - d.seen0;
+    return { d: d, list: [
+      { t: "Позанимайся сегодня — серия ❤", cur: xp > 0 ? 1 : 0, need: 1 },
+      { t: "Набери 30 ★", cur: Math.max(0, Math.min(xp, 30)), need: 30 },
+      { t: "Встреть 5 новых слов", cur: Math.max(0, Math.min(nw, 5)), need: 5 }
+    ] };
+  }
+  function hEl(tag, cls, html) { return obEl(tag, cls, html); }
+  function hBtn(txt, cls, fn) { var b = hEl("button", "btn small" + (cls ? " " + cls : ""), txt); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function hMeter(pct) { var m = hEl("div", "meter"), i = hEl("div"); i.style.width = Math.max(0, Math.min(100, pct)) + "%"; m.appendChild(i); return m; }
+  function fxPanel(box, compact) {
+    var f = fxGet();
+    var row = function (label, hint, on, fn) {
+      var r = hEl("label", "fx-row"), cb = hEl("input"); cb.type = "checkbox"; cb.checked = on; cb.addEventListener("change", function () { fn(cb.checked); });
+      r.appendChild(cb); r.appendChild(hEl("span", null, "<b>" + label + "</b>" + (hint ? "<small>" + hint + "</small>" : ""))); return r;
+    };
+    box.appendChild(row("Анимации", compact ? "" : "Портал, прыгающие чайники, всплывающие буквы. Без анимаций сайт спокойнее и быстрее.", f.anim, function (v) { fxSet("anim", v); }));
+    box.appendChild(row("Звук", compact ? "" : "Озвучка слов и фраз. В заданиях на слух без звука не обойтись.", f.sound, function (v) { fxSet("sound", v); }));
+    var sr = hEl("div", "fx-rate"); sr.appendChild(hEl("span", null, "Скорость озвучки"));
+    [[0.75, "медленно"], [1, "обычно"], [1.15, "быстрее"]].forEach(function (x) {
+      var b = hBtn(x[1], fxGet().rate === x[0] ? "primary" : "", function () { fxSet("rate", x[0]); sr.querySelectorAll("button").forEach(function (y) { y.classList.toggle("primary", y === b); }); });
+      sr.appendChild(b);
+    });
+    box.appendChild(sr);
+  }
+  function homeCards(box, C) {
+    if (!box || !C) return;
+    box.innerHTML = "";
+    // 1. Задания на сегодня
+    var q = dailyQuests(C), c1 = hEl("div", "card ldc-daily"); c1.appendChild(hEl("h3", null, "Задания на сегодня"));
+    var ul = hEl("ul", "dq-list"), all = true;
+    q.list.forEach(function (x) {
+      var ok = x.cur >= x.need; if (!ok) all = false;
+      var li = hEl("li", ok ? "ok" : "", "<span class='dq-box'>" + (ok ? "✓" : "") + "</span><span class='dq-t'>" + x.t + "</span><span class='dq-n'>" + (x.need > 1 ? x.cur + "/" + x.need : ok ? "готово" : "") + "</span>");
+      ul.appendChild(li);
+    });
+    c1.appendChild(ul);
+    if (all && !q.d.claimed && C.bonus) { C.bonus(DAILY_BONUS); q.d.claimed = true; save("ldc_daily_" + C.id, q.d); }
+    c1.appendChild(hEl("p", "notice-small", all ? "Все задания выполнены! Бонус +" + DAILY_BONUS + " ★ начислен. Завтра будут новые." : "Выполни все три — получишь бонус +" + DAILY_BONUS + " ★. Задания обновляются каждый день."));
+    box.appendChild(c1);
+    // 2. Освоенные слова
+    if (C.words) {
+      var w = C.words(), c2 = hEl("div", "card ldc-words"); c2.appendChild(hEl("h3", null, "Освоенные слова"));
+      c2.appendChild(hEl("p", "dash-day", w.learned + " из " + w.total));
+      c2.appendChild(hMeter(w.total ? w.learned / w.total * 100 : 0));
+      c2.appendChild(hEl("p", "notice-small", "Встречено на уроках: " + w.seen + ". Освоенным слово считается, когда вы несколько раз подряд правильно вспомнили его в повторении."));
+      box.appendChild(c2);
+    }
+    // 3. Работа над ошибками
+    if (C.mistakes) {
+      var m = C.mistakes(), c3 = hEl("div", "card ldc-miss"); c3.appendChild(hEl("h3", null, "Работа над ошибками"));
+      c3.appendChild(hEl("p", "dash-day", m.n ? m.n + " " + (m.n % 10 === 1 && m.n % 100 !== 11 ? "задание" : m.n % 10 >= 2 && m.n % 10 <= 4 && (m.n % 100 < 10 || m.n % 100 >= 20) ? "задания" : "заданий") : "Ошибок нет"));
+      c3.appendChild(hEl("p", "notice-small", m.n ? "Слова и правила, в которых были ошибки. Исправленные уходят из списка." : "Ошибки из уроков, тестов и ДЗ будут собираться здесь."));
+      if (m.n) { var r3 = hEl("div", "row"); r3.appendChild(hBtn("► Исправить ошибки", "primary", m.go)); c3.appendChild(r3); }
+      box.appendChild(c3);
+    }
+    // 4. Анимации и звук
+    var c4 = hEl("div", "card ldc-fx"); c4.appendChild(hEl("h3", null, "Анимации и звук")); fxPanel(c4, true); box.appendChild(c4);
+  }
+  function courseInit() {
+    var wait = 0, iv = setInterval(function () {
+      var C = window.LDCCourse;
+      if (C) { clearInterval(iv); try { dailyState(C); } catch (e) {} var dz = document.querySelector(".ldc-home"); if (dz && !dz.childNodes.length) homeCards(dz, C); }
+      else if (++wait > 40) clearInterval(iv);
+    }, 150);
+  }
+  if (!document.getElementById || !/\/(kazakh|english|spanish|german)\//.test(location.pathname)) {} else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", courseInit); else setTimeout(courseInit, 0);
+
+  window.LDC = { fx: fxGet, fxSet: fxSet, fxPanel: fxPanel, homeCards: homeCards, report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
 })();

@@ -753,10 +753,10 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612061700">
-<script src="../assets/tools.js?v=202612061700"></script>
-<script src="../assets/firebase-config.js?v=202612061700"></script>
-<script src="../assets/account.js?v=202612061700"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612061800">
+<script src="../assets/tools.js?v=202612061800"></script>
+<script src="../assets/firebase-config.js?v=202612061800"></script>
+<script src="../assets/account.js?v=202612061800"></script>
 </head>
 <body>
 
@@ -4928,6 +4928,9 @@ window.PLACE_KZ = {
     c3b.appendChild(meter(lv.into, "xp"));
     c3b.appendChild(el("p", "notice-small", T("Награда за выполненные задания: блок урока, тест, ДЗ, тренировка. От серии не зависят и не сгорают.", "A reward for completed tasks: a lesson block, a test, homework, a training. They do not depend on the streak and are never lost.")));
     g.appendChild(c3b);
+    // Задания на сегодня, освоенные слова, работа над ошибками, анимации и звук (assets/platform.js)
+    const dz = el("div", "ldc-home"); g.appendChild(dz);
+    if (window.LDC && LDC.homeCards && window.LDCCourse) LDC.homeCards(dz, window.LDCCourse);
     const due = cardStats(DICT.map((e) => e.id)).due;
     const c4 = card(T("Быстрый доступ", "Quick access"));
     const q = el("div", "qlinks");
@@ -6430,6 +6433,9 @@ window.PLACE_KZ = {
     start: () => { if (prog.done >= 1) location.hash = "#plan"; else startLesson(1); },
     place: () => { location.hash = "#test"; },
     done: () => prog.done || 0, points: () => game.xp || 0, session: () => S,
+    words: () => { const all = uniqWords(1, TOTAL); let seen = 0, learned = 0; all.forEach((w) => { const s = srs[w.kk]; if (s) { seen++; if (s.i >= 7) learned++; } }); return { total: all.length, seen: seen, learned: learned }; },
+    mistakes: () => ({ n: uniqWords(1, TOTAL).filter((w) => miss[w.kk] > 0).length, go: () => { location.hash = "#mistakes"; } }),
+    bonus: (n) => { game.xp += n; save(K.game, game); updateHeader(); },
     calm: () => ["", "home", "plan", "next"].indexOf(location.hash.slice(1)) >= 0
   };
   if (typeof window !== "undefined" && window.KZ_TEST) window.__kz = { S: () => S, startLesson, startHW, startPractice, switchLang, startTest, lessonPhases, speak, render: () => renderSession() };
@@ -6494,7 +6500,7 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612061700"></script>
+<script src="../assets/platform.js?v=202612061800"></script>
 <script>window.LDC && window.LDC.arrive();</script>
 <script>
   // ⚑ — сообщить об ошибке в текущем задании урока, ДЗ или теста

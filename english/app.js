@@ -406,6 +406,9 @@
     c4.appendChild(el("p", "dash-day", prog.xp + " XP · уровень " + l.lv)); c4.appendChild(meter(l.into, "xp"));
     c4.appendChild(el("p", "notice-small", "Награда за выполненные задания: блок уровня, босс-тест, ДЗ, тренировка. От серии не зависят и не сгорают. До уровня " + (l.lv + 1) + " — " + (100 - l.into) + " XP."));
     g.appendChild(c4);
+    // Задания на сегодня, освоенные слова, работа над ошибками, анимации и звук (assets/platform.js)
+    var dz = el("div", "ldc-home"); g.appendChild(dz);
+    if (window.LDC && LDC.homeCards && window.LDCCourse) LDC.homeCards(dz, window.LDCCourse);
     var c5 = card("Быстрый доступ"), q = el("div", "qlinks");
     [["#map", "Карта уровней"], ["#vocab", "Словарь+"], ["#words", "Словарь"], ["#cards", "Карточки"], ["#practice", "Практика"], ["#grammar", "Грамматика"], ["#hw", "ДЗ"]].forEach(function (x) { q.appendChild(aBtn(x[0], x[1], "small")); });
     c5.appendChild(q); g.appendChild(c5);
@@ -1654,6 +1657,9 @@
     start: function () { location.hash = prog.done >= 1 ? "#map" : "#level-1"; },
     place: function () { location.hash = "#test"; },
     done: function () { return prog.done || 0; }, points: function () { return prog.xp || 0; },
+    words: function () { var seen = 0, learned = 0; ALLW.forEach(function (w) { var s = srs[w.en]; if (s) { seen++; if (s.b >= 3) learned++; } }); return { total: ALLW.length, seen: seen, learned: learned }; },
+    mistakes: function () { return { n: Object.keys(miss).filter(function (k) { return miss[k] > 0; }).length, go: function () { location.hash = "#practice"; } }; },
+    bonus: function (n) { addXp(n); saveAll(); var hx = document.getElementById("hudXp"); if (hx) hx.textContent = prog.xp; },
     calm: function () { var h = location.hash.slice(1) || "home"; return (!EN.dialects || !!settings.dialect) && ["home", "map", "c1"].indexOf(h) >= 0; }
   };
   streakBoot();

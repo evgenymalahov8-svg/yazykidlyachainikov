@@ -105,3 +105,19 @@ input[type="range"] { -webkit-appearance: auto; appearance: auto; }
 .rp-btn:focus-visible { outline: 3px dashed #f0479a; outline-offset: 2px; }
 .rp-text { width: 100%; box-sizing: border-box; border: 3px solid #111; padding: 8px; font: 14px/1.45 var(--body, "Manrope", system-ui, sans-serif); resize: vertical; margin-bottom: 8px; background: #fff; color: #111; }
 @media (max-width: 420px) { .rp-btn { width: 30px; height: 30px; font-size: 13px; } }
+/* Карточки на главной курса: задания на сегодня, слова, ошибки, анимации и звук */
+.ldc-home { display: contents; }
+.dq-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.dq-list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 2px dashed rgba(0, 0, 0, .15); }
+.dq-box { flex: none; width: 20px; height: 20px; border: 3px solid #111; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+.dq-list li.ok .dq-box { background: #3dbe4a; color: #fff; }
+.dq-list li.ok .dq-t { text-decoration: line-through; opacity: .7; }
+.dq-t { flex: 1; }
+.dq-n { flex: none; font: 9px/1.4 "Press Start 2P", "Courier New", monospace; color: #b8246a; }
+.fx-row { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.fx-row input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: #f0479a; flex: none; }
+.fx-row small { display: block; color: #6b6577; font-size: 13px; line-height: 1.4; }
+.fx-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.fx-rate > span { width: 100%; font-weight: 700; }
+html.ldc-noanim *, html.ldc-noanim *::before, html.ldc-noanim *::after { animation: none !important; transition: none !important; }
+html.ldc-noanim .fx-layer { display: none; }

@@ -579,3 +579,6 @@
 .plate { flex: 1; grid-template-rows: auto auto 1fr auto; width: 100%; }
 .plate em { align-self: end; }
 footer .foot-link { display: inline-block; margin-top: 10px; color: var(--ink); font-weight: 700; }
+/* Единое оформление описаний курсов: уровень и объём — плашкой, темы — строкой ниже */
+.plate small .plate-lvl { display: block; width: fit-content; margin: 0 auto 6px; padding: 3px 7px; border: 2px solid var(--ink); background: #ffe45c; color: var(--ink); font: 9px/1.5 var(--pixel); }
+@media (min-width: 700px) { .plate small .plate-lvl { font-size: 10px; } }
