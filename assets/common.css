@@ -120,4 +120,3 @@ input[type="range"] { -webkit-appearance: auto; appearance: auto; }
 .fx-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
 .fx-rate > span { width: 100%; font-weight: 700; }
 html.ldc-noanim *, html.ldc-noanim *::before, html.ldc-noanim *::after { animation: none !important; transition: none !important; }
-html.ldc-noanim .fx-layer { display: none; }

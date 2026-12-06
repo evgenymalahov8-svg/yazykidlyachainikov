@@ -452,7 +452,7 @@
         if (passed) b.appendChild(el("span", "stars", "★★★".slice(0, prog.passed[L.id]) + "☆☆☆".slice(prog.passed[L.id])));
         else if (st !== "locked" && prog.resume[L.id]) b.appendChild(el("span", "node-badge", "начат"));
         if (GOAL_IDS[L.id]) b.appendChild(el("span", "node-goal", "для цели"));
-        b.addEventListener("click", function () { if (st === "locked") toast("Уровень " + L.id + " откроется после уровня " + (L.id - 1) + "."); else location.hash = "#level-" + L.id; });
+        b.addEventListener("click", function () { if (st === "locked") toast("Уровень " + L.id + " откроется после уровня " + (L.id - 1) + ". Если вы уже знаете язык, пройдите «Тест на уровень»: после короткой проверки пропущенного он откроет уровни до рекомендованного.", 6000); else location.hash = "#level-" + L.id; });
         grid.appendChild(b);
       });
       soon.forEach(function (x) {
@@ -1451,7 +1451,7 @@
     var L = LES(id), ws = wordsOf(L), steps = [];
     pick(ws, 5).forEach(function (w) { steps.push({ k: "type", hw: true, kicker: "ДЗ · лексика: напишите по-немецки", q: w.ru, answers: [w.en], wkey: w.en, pts: 6, why: w.en + " " + w.uk }); });
     var gt = L.g.tasks.filter(function (t) { return t[0] === "t"; }).map(function (t) { return { k: "type", hw: true, kicker: "ДЗ · грамматика: переведите", q: t[1], answers: t[2].split("|"), why: t[3], pts: 6 }; });
-    var gc = L.g.tasks.filter(function (t) { return t[0] === "c" && t[1].indexOf("___") >= 0; }).map(function (t) { var o = t[2].split("|"); return { k: "type", hw: true, kicker: "ДЗ · грамматика: впишите пропущенное", q: t[1], answers: [t[1].replace("___", o[t[3]])], why: t[4], pts: 6, gapWord: o[t[3]] }; });
+    var gc = L.g.tasks.filter(function (t) { return t[0] === "c" && t[1].indexOf("___") >= 0; }).map(function (t) { var o = t[2].split("|"); return { k: "type", hw: true, kicker: "ДЗ · грамматика: впишите пропущенное", q: t[1], answers: [o[t[3]], t[1].replace("___", o[t[3]])], why: t[4], pts: 6, gapWord: o[t[3]] }; // засчитываем и пропущенное слово, и всё предложение целиком });
     steps = steps.concat(pick(gt, 2), pick(gc, 5 - Math.min(2, gt.length)));
     var tr = L.s.map(function (s) { return { k: "type", hw: true, kicker: "ДЗ · перевод предложения", q: s[1], answers: [s[0]].concat(s[2] ? s[2].split("|") : []), why: "Образец: " + s[0], pts: 20 / L.s.length }; });
     steps = steps.concat(tr);
