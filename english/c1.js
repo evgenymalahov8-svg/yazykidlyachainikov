@@ -2,7 +2,7 @@
    EN.c1 — план модулей: [название, уровень, что сможете, грамматика, [темы уроков]].
    EN.c1lessons — готовые уроки (формат как у уровней 1–50), номера 1001+.
    Тексты курса написаны для сайта; носитель их ещё не проверял. */
-window.EN.c1 = [["Точность: продвинутая грамматика", "C1", "Говорить и писать точно и выразительно: подчёркивать главное, говорить об условиях, догадках и слухах.", "инверсия, cleft sentences, условия с инверсией, нереальное прошлое, модальные в прошлом, безличный пассив, причастные обороты, будущее в прошедшем, эмфаза, hedging", ["Never have I…: инверсия", "What I need is…: расщеплённые предложения", "Had I known…: условия с инверсией", "I'd rather you didn't: нереальное прошлое", "She must have forgotten: модальные в прошлом", "He is said to…: безличный пассив", "Having said that…: причастные обороты", "I was about to…: будущее в прошедшем", "Such was the noise…: эмфаза", "Arguably…: смягчение и итог модуля"]], ["Академический английский", "C1", "Читать и писать академические тексты: эссе, аннотации, описание данных.", "номинализация, связность текста, reporting verbs, академические коллокации", ["Позиция автора и hedging в эссе", "Номинализация: от глагола к существительному", "Связность: this, such, the former / the latter", "Структура аргументированного эссе", "Перефраз и краткое изложение", "Описание графиков и тенденций", "Академические коллокации", "Ссылки на источники: argue, claim, acknowledge", "Формальный и нейтральный стиль", "Контрольная модуля"]], ["Профессиональное общение", "C1", "Вести переговоры, встречи и деловую переписку дипломатично.", "дипломатичные формулировки, условия в переговорах, косвенные вопросы, be/get used to, Present Perfect в резюме", ["Дипломатичный язык", "Переговоры: уступки и условия", "Ведение встречи", "Убедительная презентация", "Жалобы и ответы на них", "Нетворкинг и small talk", "Обратная связь: мягко и честно", "Вопросы из зала", "Межкультурное общение", "Собеседование: итог модуля"]], ["Живая речь", "C1", "Понимать носителей в сериалах и подкастах и звучать естественно.", "фразовые глаголы C1, идиомы, эллипсис и замещение, разговорные маркеры", ["Фразовые глаголы: идеи и проблемы", "Идиомы: работа и успех", "Коллокации для естественной речи", "Разговорные маркеры: mind you, as it happens", "Эллипсис и замещение: so, not, do so", "Расплывчатый язык: sort of, and stuff", "Юмор, ирония и сарказм", "Связная речь и акценты", "Разговорное и формальное", "Контрольная модуля"]], ["Критическое мышление и медиа", "C1", "Анализировать статьи, аргументы и манипуляции, спорить аргументированно.", "сложные предложения, модальность, риторические приёмы", ["Оценка аргумента", "Предвзятость и манипуляции", "Риторика и убеждение", "Гипотезы и предположения", "Рецензия и критика", "Дебаты: возражение и уступка", "Изложение сложного текста", "Эссе-мнение уровня C1", "Медиаграмотность", "Контрольная модуля"]], ["Экзамены C1: IELTS 7+ и CAE", "C1", "Подготовиться к IELTS 7.0–8.0 или Cambridge C1 Advanced.", "повторение грамматики C1, стратегии экзамена", ["Reading: стратегии", "Listening: ловушки", "Writing Task 1", "Writing Task 2", "Speaking Part 1–2", "Speaking Part 3", "Use of English (CAE)", "Пробный экзамен: часть 1", "Пробный экзамен: часть 2", "Итоговый экзамен C1"]]];
+window.EN.c1 = [["Точность: продвинутая грамматика", "C1", "Говорить и писать точно и выразительно: подчёркивать главное, говорить об условиях, догадках и слухах.", "инверсия, cleft sentences, условия с инверсией, нереальное прошлое, модальные в прошлом, безличный пассив, причастные обороты, будущее в прошедшем, эмфаза, hedging", ["Never have I…: инверсия", "What I need is…: расщеплённые предложения", "Had I known…: условия с инверсией", "I'd rather you didn't: нереальное прошлое", "She must have forgotten: модальные в прошлом", "He is said to…: безличный пассив", "Having said that…: причастные обороты", "I was about to…: будущее в прошедшем", "Such was the noise…: эмфаза", "Arguably…: смягчение и итог модуля"]], ["Академический английский", "C1", "Читать и писать академические тексты: эссе, аннотации, описание данных.", "номинализация, связность текста, reporting verbs, академические коллокации", ["Позиция автора и hedging в эссе", "Номинализация: от глагола к существительному", "Связность: this, such, the former / the latter", "Структура аргументированного эссе", "Перефраз и краткое изложение", "Описание графиков и тенденций", "Академические коллокации", "Ссылки на источники: argue, claim, acknowledge", "Формальный и нейтральный стиль", "Контрольная модуля"]], ["Профессиональное общение", "C1", "Вести переговоры, встречи и деловую переписку дипломатично.", "дипломатичные формулировки, условия в переговорах, косвенные вопросы, be/get used to, Present Perfect в резюме", ["Дипломатичный язык", "Переговоры: уступки и условия", "Ведение встречи", "Убедительная презентация", "Жалобы и ответы на них", "Нетворкинг и small talk", "Обратная связь: мягко и честно", "Вопросы из зала", "Межкультурное общение", "Собеседование: итог модуля"]], ["Живая речь", "C1", "Понимать носителей в сериалах и подкастах и звучать естественно.", "фразовые глаголы C1, идиомы, эллипсис и замещение, разговорные маркеры", ["Фразовые глаголы: идеи и проблемы", "Идиомы: работа и успех", "Коллокации для естественной речи", "Разговорные маркеры: mind you, as it happens", "Эллипсис и замещение: so, not, do so", "Расплывчатый язык: sort of, and stuff", "Юмор, ирония и сарказм", "Связная речь и акценты", "Разговорное и формальное", "Живой рассказ: итог модуля"]], ["Критическое мышление и медиа", "C1", "Анализировать статьи, аргументы и манипуляции, спорить аргументированно.", "сложные предложения, модальность, риторические приёмы", ["Оценка аргумента", "Предвзятость и манипуляции", "Риторика и убеждение", "Гипотезы и предположения", "Рецензия и критика", "Дебаты: возражение и уступка", "Изложение сложного текста", "Эссе-мнение уровня C1", "Медиаграмотность", "Контрольная модуля"]], ["Экзамены C1: IELTS 7+ и CAE", "C1", "Подготовиться к IELTS 7.0–8.0 или Cambridge C1 Advanced.", "повторение грамматики C1, стратегии экзамена", ["Reading: стратегии", "Listening: ловушки", "Writing Task 1", "Writing Task 2", "Speaking Part 1–2", "Speaking Part 3", "Use of English (CAE)", "Пробный экзамен: часть 1", "Пробный экзамен: часть 2", "Итоговый экзамен C1"]]];
 window.EN.c1lessons = [
 {
 "id": 1001,
@@ -8643,5 +8643,2885 @@ window.EN.c1lessons = [
 ]
 ],
 "writeTask": "Напишите сопроводительное письмо (cover letter) на вакансию (6–8 предложений): опыт (Present Perfect), достижение по STAR, сильные стороны и мотивация."
+},
+{
+"id": 1031,
+"world": "c1",
+"en": "We came up with a plan",
+"ru": "Фразовые глаголы: идеи и проблемы",
+"topic": "Фразовые глаголы",
+"goal": "Говорить об идеях и проблемах фразовыми глаголами: come up with, figure out, sort out, put off",
+"task": "Рассказать, как вы с командой решили сложную проблему",
+"can": [
+"Использую фразовые глаголы для идей и проблем вместо книжных синонимов",
+"Правильно ставлю местоимение: figure it out, а не figure out it",
+"Знаю трёхчастные глаголы: come up with, get round to, put up with"
+],
+"w": [
+[
+"come up with",
+"ˌkʌm ˈʌp wɪð",
+"",
+"придумать",
+"She came up with a brilliant idea.",
+"Она придумала отличную идею."
+],
+[
+"figure out",
+"ˌfɪɡər ˈaʊt",
+"ˌfɪɡjər ˈaʊt",
+"разобраться, понять",
+"I can't figure out what went wrong.",
+"Не могу понять, что пошло не так."
+],
+[
+"sort out",
+"ˌsɔːt ˈaʊt",
+"ˌsɔːrt ˈaʊt",
+"уладить, решить",
+"Don't worry, I'll sort it out.",
+"Не волнуйся, я всё улажу."
+],
+[
+"run into",
+"ˌrʌn ˈɪntuː",
+"",
+"столкнуться (с проблемой)",
+"We ran into a few problems.",
+"Мы столкнулись с несколькими проблемами."
+],
+[
+"put off",
+"ˌpʊt ˈɒf",
+"ˌpʊt ˈɔːf",
+"откладывать",
+"Stop putting it off!",
+"Хватит это откладывать!"
+],
+[
+"bring up",
+"ˌbrɪŋ ˈʌp",
+"",
+"поднять (тему)",
+"She brought up an interesting point.",
+"Она подняла интересный вопрос."
+],
+[
+"get round to",
+"ˌɡet ˈraʊnd tə",
+"ˌɡet ˈraʊnd tə",
+"наконец добраться (до дела)",
+"I never got round to calling him.",
+"Я так и не собрался ему позвонить."
+],
+[
+"put up with",
+"ˌpʊt ˈʌp wɪð",
+"",
+"терпеть, мириться",
+"I can't put up with the noise any longer.",
+"Я больше не могу терпеть этот шум."
+],
+[
+"back out",
+"ˌbæk ˈaʊt",
+"",
+"отказаться (от договорённости)",
+"The investor backed out at the last minute.",
+"Инвестор отказался в последний момент."
+],
+[
+"turn down",
+"ˌtɜːn ˈdaʊn",
+"ˌtɝːn ˈdaʊn",
+"отклонить, отказать",
+"They turned down our proposal.",
+"Они отклонили наше предложение."
+]
+],
+"p": {
+"t": "Ударение во фразовых глаголах",
+"ipa": "ˌ ˈ",
+"html": "<p>Во фразовом глаголе главное ударение обычно падает на <b>частицу</b>: <i>come <b>UP</b> with, figure <b>OUT</b>, put <b>OFF</b></i>. Если частица стоит после местоимения, ударение остаётся на ней: <i>sort it <b>OUT</b></i>.</p><p><button class='btn sm teal' type='button' data-say=\"We came up with a plan and sorted it out.\">▶ We came up with a plan and sorted it out.</button></p><p>Частица сливается с предыдущим словом: <i>figure_it_out</i> звучит как одно слово.</p>",
+"ukus": "в американском figure — /ˈfɪɡjər/, в британском — /ˈfɪɡə/; off: UK /ɒf/, US /ɔːf/.",
+"pairs": [
+[
+"put off",
+"put of"
+],
+[
+"turn down",
+"turned down"
+],
+[
+"run into",
+"ran into"
+]
+],
+"drill": [
+"come up with",
+"figure it out",
+"sort it out",
+"I keep putting it off.",
+"We ran into a problem."
+]
+},
+"g": {
+"t": "Фразовые глаголы: порядок слов",
+"html": "<p>В живой речи носители предпочитают фразовые глаголы книжным синонимам: <i>put off</i> вместо <i>postpone</i>, <i>figure out</i> вместо <i>understand</i>, <i>turn down</i> вместо <i>reject</i>.</p><table><tr><th>Тип</th><th>Правило</th><th>Пример</th></tr><tr><td><b>Разделяемые</b></td><td>существительное — до или после частицы; <b>местоимение — только между</b></td><td><i>put off the meeting / put the meeting off / put <b>it</b> off</i></td></tr><tr><td><b>Неразделяемые</b></td><td>дополнение всегда после частицы</td><td><i>run into <b>problems</b>, run into <b>them</b></i></td></tr><tr><td><b>Трёхчастные</b></td><td>не разделяются</td><td><i>come up with an idea, put up with it, get round to it</i></td></tr></table><div class='why'><b>Главная ошибка:</b> <i>figure out it</i>, <i>turn down it</i>. С местоимением правильно: <i>figure <b>it</b> out, turn <b>it</b> down</i>.</div><p class='brk'>После <i>get round to</i> и <i>put off</i> глагол стоит в форме <b>-ing</b>: <i>I never got round to <b>calling</b>. I keep putting off <b>writing</b> it.</i></p>",
+"tasks": [
+[
+"c",
+"Don't worry about the bug — I'll ___.",
+"sort it out|sort out it|sort out",
+0,
+"Местоимение между глаголом и частицей: <b>sort it out</b>."
+],
+[
+"c",
+"We ___ a great name for the app.",
+"came up with|came up|came with",
+0,
+"Трёхчастный глагол: <b>come up with</b>."
+],
+[
+"c",
+"They offered him the job, but he ___.",
+"turned it down|turned down it|turned down",
+0,
+"<b>turn it down</b> — местоимение между."
+],
+[
+"c",
+"We ___ some technical problems last week.",
+"ran into|ran it into|ran up",
+0,
+"Неразделяемый: <b>run into problems</b>."
+],
+[
+"c",
+"I keep putting off ___ the report.",
+"writing|to write|write",
+0,
+"После <b>put off</b> — -ing."
+],
+[
+"c",
+"I never got round to ___ him back.",
+"calling|call|called",
+0,
+"<b>get round to</b> + -ing (to — предлог)."
+],
+[
+"c",
+"How do you ___ with such a noisy neighbour?",
+"put up|put on|put off",
+0,
+"<b>put up with</b> — терпеть."
+],
+[
+"c",
+"Which sounds most natural in conversation?",
+"Let's put the meeting off till Friday.|Let us postpone the meeting until Friday.|We shall defer the meeting to Friday.",
+0,
+"В разговоре — фразовый глагол <b>put off</b>."
+],
+[
+"t",
+"Я не могу понять, как это работает.",
+"I can't figure out how it works.|I can't figure out how this works.|I cannot figure out how it works.|I can't work out how it works.",
+"<b>figure out</b> + how…"
+],
+[
+"t",
+"Не волнуйся, я всё улажу.",
+"Don't worry, I'll sort it out.|Don't worry, I will sort it out.|Don't worry, I'll sort it all out.|Don't worry, I'll sort everything out.",
+"<b>sort it out</b>."
+],
+[
+"b",
+"She brought up an interesting point in the meeting.",
+"На встрече она подняла интересный вопрос.",
+"<b>bring up</b> — поднять тему."
+]
+]
+},
+"d": {
+"t": "Сорванный запуск",
+"l": [
+[
+"A",
+"So, did you manage to sort out the problem with the app?",
+"Ну что, удалось разобраться с проблемой в приложении?"
+],
+[
+"B",
+"Sort of. We ran into another bug on Friday, so we had to put off the launch.",
+"Более-менее. В пятницу столкнулись с ещё одной ошибкой, так что пришлось отложить запуск."
+],
+[
+"A",
+"Oh no. Did you figure out what caused it?",
+"Ой. А поняли, что её вызвало?"
+],
+[
+"B",
+"Eventually. Tom came up with a quick fix, and it seems to work.",
+"В итоге да. Том придумал быстрое решение, и вроде работает."
+],
+[
+"A",
+"And what about the investor? Is he still on board?",
+"А инвестор? Он всё ещё с вами?"
+],
+[
+"B",
+"He nearly backed out, but we talked him round. Fingers crossed!",
+"Чуть не отказался, но мы его уговорили. Скрестим пальцы!"
+]
+],
+"q": [
+[
+"Почему отложили запуск?",
+"Нашли ещё одну ошибку|Заболел Том|Ушёл инвестор",
+0,
+"We ran into another bug on Friday"
+],
+[
+"Кто придумал решение?",
+"Том|Инвестор|Сам B",
+0,
+"Tom came up with a quick fix"
+],
+[
+"Что с инвестором?",
+"Чуть не отказался, но остался|Отказался|Вложил ещё денег",
+0,
+"He nearly backed out, but we talked him round."
+]
+]
+},
+"s": [
+[
+"Let's not put it off any longer.",
+"Давай больше не будем это откладывать.",
+"Let's not postpone it any longer."
+],
+[
+"I'll get round to it at the weekend.",
+"Займусь этим на выходных.",
+"I'll get to it at the weekend."
+],
+[
+"We've run into a bit of a problem.",
+"У нас возникла небольшая проблема.",
+"We've hit a bit of a problem."
+]
+],
+"speak": [
+[
+"Tell me about a problem you sorted out recently.",
+"Расскажите о проблеме, которую вы недавно решили.",
+"Last month our team ran into a problem with the budget. We figured out where the money was going and came up with a new plan."
+],
+[
+"Tell me about something you keep putting off.",
+"Расскажите о деле, которое вы всё время откладываете.",
+"I keep putting off going to the dentist. I really need to get round to booking an appointment."
+]
+],
+"writeTask": "Напишите короткий рассказ (6–8 предложений) о проблеме на работе или учёбе и о том, как её решили: минимум 5 фразовых глаголов из урока."
+},
+{
+"id": 1032,
+"world": "c1",
+"en": "The ball is in your court",
+"ru": "Идиомы: работа и успех",
+"topic": "Идиомы",
+"goal": "Понимать и употреблять рабочие идиомы: get the hang of, cut corners, back to square one",
+"task": "Рассказать о новой работе или проекте с тремя-четырьмя идиомами",
+"can": [
+"Понимаю частые идиомы о работе, успехе и неудачах",
+"Употребляю идиомы без изменений: в них меняется только время глагола",
+"Чувствую, где идиома уместна, а где звучит слишком разговорно"
+],
+"w": [
+[
+"get the hang of",
+"ˌɡet ðə ˈhæŋ əv",
+"",
+"освоиться, наловчиться",
+"You'll get the hang of it in a week.",
+"Через неделю освоишься."
+],
+[
+"the ball is in your court",
+"ðə ˌbɔːl ɪz ɪn jə ˈkɔːt",
+"ðə ˌbɔːl ɪz ɪn jər ˈkɔːrt",
+"теперь ваш ход",
+"We've made our offer — the ball is in your court.",
+"Мы сделали предложение — теперь ваш ход."
+],
+[
+"call it a day",
+"ˌkɔːl ɪt ə ˈdeɪ",
+"",
+"закончить на сегодня",
+"Let's call it a day.",
+"Давайте на сегодня закончим."
+],
+[
+"go the extra mile",
+"ɡəʊ ði ˌekstrə ˈmaɪl",
+"ɡoʊ ði ˌekstrə ˈmaɪl",
+"сделать больше, чем нужно",
+"She always goes the extra mile for customers.",
+"Она всегда делает для клиентов больше, чем нужно."
+],
+[
+"a steep learning curve",
+"ə ˌstiːp ˈlɜːnɪŋ kɜːv",
+"ə ˌstiːp ˈlɝːnɪŋ kɝːv",
+"многому приходится быстро учиться",
+"The first month was a steep learning curve.",
+"В первый месяц пришлось очень быстро всему учиться."
+],
+[
+"cut corners",
+"ˌkʌt ˈkɔːnəz",
+"ˌkʌt ˈkɔːrnərz",
+"халтурить, экономить на качестве",
+"Don't cut corners on safety.",
+"Не экономьте на безопасности."
+],
+[
+"pull your weight",
+"ˌpʊl jə ˈweɪt",
+"ˌpʊl jər ˈweɪt",
+"делать свою часть работы",
+"Everyone has to pull their weight.",
+"Каждый должен делать свою часть работы."
+],
+[
+"back to square one",
+"ˌbæk tə ˌskweə ˈwʌn",
+"ˌbæk tə ˌskwer ˈwʌn",
+"назад к началу",
+"The client said no, so we're back to square one.",
+"Клиент отказал, так что мы снова в начале."
+],
+[
+"think outside the box",
+"ˌθɪŋk aʊtˌsaɪd ðə ˈbɒks",
+"ˌθɪŋk aʊtˌsaɪd ðə ˈbɑːks",
+"мыслить нестандартно",
+"We need to think outside the box.",
+"Нам нужно мыслить нестандартно."
+],
+[
+"on the same page",
+"ɒn ðə ˌseɪm ˈpeɪdʒ",
+"ɑːn ðə ˌseɪm ˈpeɪdʒ",
+"понимать друг друга одинаково",
+"Let's make sure we're all on the same page.",
+"Давайте убедимся, что мы все понимаем это одинаково."
+]
+],
+"p": {
+"t": "Ритм идиом: ударение на смысловых словах",
+"ipa": "ˈ",
+"html": "<p>Идиома произносится как одно целое: ударные только <b>смысловые слова</b>, а служебные (the, is, in, a) звучат слабо: <i>the <b>BALL</b>'s in your <b>COURT</b></i>, <i><b>BACK</b> to square <b>ONE</b></i>.</p><p><button class='btn sm teal' type='button' data-say=\"Well, the ball's in your court now.\">▶ Well, the ball's in your court now.</button></p><p>Последнее ударное слово идиомы обычно самое сильное — на нём голос падает.</p>",
+"ukus": "court: UK /kɔːt/, US /kɔːrt/; в американском r слышно в corners, curve, square.",
+"pairs": [
+[
+"court",
+"caught"
+],
+[
+"curve",
+"carve"
+],
+[
+"weight",
+"wait"
+]
+],
+"drill": [
+"get the hang of it",
+"back to square one",
+"the ball is in your court",
+"Let's call it a day.",
+"Don't cut corners."
+]
+},
+"g": {
+"t": "Идиомы: как ими пользоваться",
+"html": "<p>Идиома — устойчивое выражение: её смысл не складывается из слов. Поэтому в ней <b>нельзя менять слова</b>: <i>the ball is in your court</i>, а не <i>the ball is on your field</i>.</p><table><tr><th>Что можно</th><th>Пример</th></tr><tr><td>менять время глагола</td><td><i>She <b>went</b> the extra mile. We'<b>re</b> back to square one.</i></td></tr><tr><td>менять притяжательное слово</td><td><i>pull <b>your</b> / <b>his</b> / <b>their</b> weight</i></td></tr><tr><td>добавлять it, of + -ing</td><td><i>get the hang <b>of it</b> / of <b>driving</b></i></td></tr></table><div class='why'><b>Уместность:</b> рабочие идиомы нормальны на встрече и в неформальном письме коллеге, но в официальном письме или эссе их лучше заменить: <i>a steep learning curve</i> → <i>a demanding adjustment period</i>.</div><p class='brk'>Не перебарщивайте: две-три идиомы в разговоре звучат естественно, десять — как пародия.</p>",
+"tasks": [
+[
+"c",
+"It's only your first week — you'll get the ___ of it soon.",
+"hang|hand|hold",
+0,
+"<b>get the hang of</b> — освоиться."
+],
+[
+"c",
+"We've sent our offer. The ball is in their ___ now.",
+"court|field|hands",
+0,
+"Идиому не меняем: <b>the ball is in their court</b>."
+],
+[
+"c",
+"It's 8 p.m. Let's call it a ___.",
+"day|night|work",
+0,
+"<b>call it a day</b>."
+],
+[
+"c",
+"The client rejected the design, so we're back to square ___.",
+"one|zero|first",
+0,
+"<b>back to square one</b>."
+],
+[
+"c",
+"He never pulls his ___ — we do all the work.",
+"weight|weights|wait",
+0,
+"<b>pull one's weight</b>."
+],
+[
+"c",
+"If you cut ___, the product will break.",
+"corners|edges|costs off",
+0,
+"<b>cut corners</b> — халтурить."
+],
+[
+"c",
+"Last year she ___ the extra mile for every client.",
+"went|goed|was going to",
+0,
+"Меняется только время глагола: <b>went</b>."
+],
+[
+"c",
+"Where is an idiom LEAST appropriate?",
+"In a formal letter to a government office|In a chat with a colleague|In a team meeting",
+0,
+"В официальном письме идиомы лучше заменить."
+],
+[
+"t",
+"Давайте на сегодня закончим.",
+"Let's call it a day.|Let us call it a day.",
+"<b>Let's call it a day.</b>"
+],
+[
+"t",
+"Через неделю ты освоишься.",
+"You'll get the hang of it in a week.|You will get the hang of it in a week.|In a week you'll get the hang of it.|You'll get the hang of it within a week.",
+"<b>get the hang of it</b>."
+],
+[
+"b",
+"Let's make sure we're all on the same page.",
+"Давайте убедимся, что мы все понимаем это одинаково.",
+"<b>on the same page</b>."
+]
+]
+},
+"d": {
+"t": "Первый месяц на новой работе",
+"l": [
+[
+"A",
+"So how's the new job going?",
+"Ну как новая работа?"
+],
+[
+"B",
+"It's been a steep learning curve, but I think I'm getting the hang of it.",
+"Пришлось многому быстро учиться, но, кажется, я осваиваюсь."
+],
+[
+"A",
+"And the team?",
+"А команда?"
+],
+[
+"B",
+"Great, mostly. Everyone pulls their weight — except one guy who keeps cutting corners.",
+"В основном отличная. Все делают свою часть — кроме одного парня, который вечно халтурит."
+],
+[
+"A",
+"Ugh. Have you talked to your manager?",
+"Фу. Ты говорил с начальником?"
+],
+[
+"B",
+"I've told her. The ball's in her court now.",
+"Я ей сказал. Теперь её ход."
+]
+],
+"q": [
+[
+"Как B описывает первый месяц?",
+"Пришлось многому быстро учиться|Было скучно|Ничего нового",
+0,
+"It's been a steep learning curve"
+],
+[
+"Какая проблема в команде?",
+"Один сотрудник халтурит|Все опаздывают|Начальник грубит",
+0,
+"one guy who keeps cutting corners"
+],
+[
+"Что сделал B?",
+"Сказал начальнице|Уволился|Поговорил с тем парнем",
+0,
+"I've told her. The ball's in her court now."
+]
+]
+},
+"s": [
+[
+"We're back to square one.",
+"Мы снова в начале.",
+"We're back where we started."
+],
+[
+"She always goes the extra mile.",
+"Она всегда делает больше, чем нужно.",
+"She always goes above and beyond."
+],
+[
+"You need to think outside the box.",
+"Нужно мыслить нестандартно.",
+"You need to think creatively."
+]
+],
+"speak": [
+[
+"Describe your first week at a new job or course using two idioms.",
+"Опишите первую неделю на новой работе или учёбе с двумя идиомами.",
+"It was a steep learning curve, but by Friday I was getting the hang of it."
+],
+[
+"A project failed. Explain what happened using idioms.",
+"Проект провалился. Объясните, что случилось, с идиомами.",
+"Someone cut corners on testing, the client said no, and now we're back to square one."
+]
+],
+"writeTask": "Напишите неформальное письмо другу (6–8 предложений) о новой работе или учёбе с 3–4 идиомами из урока."
+},
+{
+"id": 1033,
+"world": "c1",
+"en": "Highly unlikely",
+"ru": "Коллокации для естественной речи",
+"topic": "Коллокации",
+"goal": "Звучать естественно с помощью коллокаций: make/do, heavy rain, highly unlikely, bitterly disappointed",
+"task": "Описать неудачную поездку, используя естественные сочетания слов",
+"can": [
+"Выбираю правильный глагол: make a decision, do research, take a break, pay attention",
+"Сочетаю прилагательные с существительными: heavy traffic, strong coffee, a tough decision",
+"Усиливаю прилагательные естественно: highly unlikely, deeply sorry, bitterly disappointed"
+],
+"w": [
+[
+"make a decision",
+"ˌmeɪk ə dɪˈsɪʒn",
+"",
+"принять решение",
+"I need to make a decision by Friday.",
+"Мне нужно принять решение до пятницы."
+],
+[
+"do research",
+"ˌduː rɪˈsɜːtʃ",
+"ˌduː ˈriːsɝːtʃ",
+"проводить исследование",
+"She's doing research on climate change.",
+"Она исследует изменение климата."
+],
+[
+"pay attention",
+"ˌpeɪ əˈtenʃn",
+"",
+"обращать внимание",
+"Pay attention to the details.",
+"Обращайте внимание на детали."
+],
+[
+"heavy traffic",
+"ˌhevi ˈtræfɪk",
+"",
+"плотное движение, пробки",
+"We were stuck in heavy traffic.",
+"Мы стояли в пробках."
+],
+[
+"strong coffee",
+"ˌstrɒŋ ˈkɒfi",
+"ˌstrɔːŋ ˈkɑːfi",
+"крепкий кофе",
+"I need a strong coffee.",
+"Мне нужен крепкий кофе."
+],
+[
+"a tough decision",
+"ə ˌtʌf dɪˈsɪʒn",
+"",
+"трудное решение",
+"It was a tough decision.",
+"Это было трудное решение."
+],
+[
+"highly unlikely",
+"ˌhaɪli ʌnˈlaɪkli",
+"",
+"крайне маловероятно",
+"It's highly unlikely to rain.",
+"Дождь крайне маловероятен."
+],
+[
+"bitterly disappointed",
+"ˌbɪtəli ˌdɪsəˈpɔɪntɪd",
+"ˌbɪtərli ˌdɪsəˈpɔɪntɪd",
+"горько разочарован",
+"Fans were bitterly disappointed.",
+"Болельщики были горько разочарованы."
+],
+[
+"deeply sorry",
+"ˌdiːpli ˈsɒri",
+"ˌdiːpli ˈsɑːri",
+"глубоко сожалею",
+"I'm deeply sorry for the mistake.",
+"Я глубоко сожалею об ошибке."
+],
+[
+"fully aware",
+"ˌfʊli əˈweə",
+"ˌfʊli əˈwer",
+"полностью осознающий",
+"I'm fully aware of the risks.",
+"Я полностью осознаю риски."
+]
+],
+"p": {
+"t": "Сочетания как одно слово: связывание",
+"ipa": "‿",
+"html": "<p>Коллокации произносят слитно, как одно слово. Согласный в конце слова цепляется к гласному следующего: <i>make‿a decision, pay‿attention, fully‿aware</i>.</p><p><button class='btn sm teal' type='button' data-say=\"I made a tough decision and paid attention to every detail.\">▶ I made a tough decision and paid attention to every detail.</button></p><p>Ударение — на <b>обоих</b> смысловых словах, но сильнее на втором: <i>heavy <b>TRAF</b>fic, highly un<b>LIKE</b>ly</i>.</p>",
+"ukus": "research: в британском часто /rɪˈsɜːtʃ/, в американском — /ˈriːsɝːtʃ/ с ударением на первый слог.",
+"pairs": [
+[
+"tough",
+"though"
+],
+[
+"strong",
+"strung"
+],
+[
+"heavy",
+"heavenly"
+]
+],
+"drill": [
+"make a decision",
+"pay attention",
+"highly unlikely",
+"I'm bitterly disappointed.",
+"I'm fully aware of the risks."
+]
+},
+"g": {
+"t": "Коллокации: что с чем сочетается",
+"html": "<p><b>Коллокация</b> — привычное сочетание слов. Грамматически можно сказать <i>a big rain</i>, но носитель скажет <b>heavy rain</b>. Ошибки в коллокациях сразу выдают иностранца.</p><table><tr><th>Тип</th><th>Правильно</th><th>Ошибка</th></tr><tr><td>make / do</td><td><b>make</b> a decision, a mistake, progress; <b>do</b> research, homework, your best</td><td><s>do a decision</s>, <s>make research</s></td></tr><tr><td>take / pay / have</td><td><b>take</b> a break, a photo; <b>pay</b> attention, a visit; <b>have</b> a word</td><td><s>do a break</s>, <s>give attention</s></td></tr><tr><td>прилагательное + сущ.</td><td><b>heavy</b> rain/traffic, <b>strong</b> coffee/wind, <b>tough</b> decision</td><td><s>big traffic</s>, <s>powerful coffee</s></td></tr><tr><td>наречие + прил.</td><td><b>highly</b> unlikely, <b>deeply</b> sorry, <b>bitterly</b> disappointed, <b>fully</b> aware</td><td><s>very much unlikely</s></td></tr></table><div class='why'><b>Правило make/do:</b> <i>make</i> — создать результат (decision, plan, noise), <i>do</i> — выполнить действие или работу (research, the dishes, a job).</div><p class='brk'>Учите слова сразу парами: не просто <i>decision</i>, а <i>make a tough decision</i>.</p>",
+"tasks": [
+[
+"c",
+"I need to ___ a decision by tomorrow.",
+"make|do|take",
+0,
+"<b>make a decision</b>."
+],
+[
+"c",
+"She's ___ research on bees.",
+"doing|making|taking",
+0,
+"<b>do research</b>."
+],
+[
+"c",
+"We were stuck in ___ traffic for two hours.",
+"heavy|big|strong",
+0,
+"<b>heavy traffic</b>."
+],
+[
+"c",
+"It's ___ unlikely that he'll come.",
+"highly|strongly|heavily",
+0,
+"<b>highly unlikely</b>."
+],
+[
+"c",
+"I'm ___ sorry for what happened.",
+"deeply|highly|heavily",
+0,
+"<b>deeply sorry</b>."
+],
+[
+"c",
+"Please ___ attention to the instructions.",
+"pay|give|make",
+0,
+"<b>pay attention</b>."
+],
+[
+"c",
+"Let's ___ a short break.",
+"take|do|make",
+0,
+"<b>take a break</b>."
+],
+[
+"c",
+"The fans were ___ disappointed by the result.",
+"bitterly|heavily|strongly",
+0,
+"<b>bitterly disappointed</b>."
+],
+[
+"t",
+"Это было трудное решение.",
+"It was a tough decision.|It was a difficult decision.|That was a tough decision.|That was a difficult decision.|It was a hard decision.",
+"<b>a tough decision</b>."
+],
+[
+"t",
+"Я полностью осознаю риски.",
+"I'm fully aware of the risks.|I am fully aware of the risks.",
+"<b>fully aware of</b>."
+],
+[
+"b",
+"I made a few mistakes, but I did my best.",
+"Я сделал несколько ошибок, но старался изо всех сил.",
+"<b>make mistakes</b>, <b>do your best</b>."
+]
+]
+},
+"d": {
+"t": "Неудачная поездка",
+"l": [
+[
+"A",
+"How was the trip to the mountains?",
+"Как поездка в горы?"
+],
+[
+"B",
+"Honestly? We were stuck in heavy traffic for three hours.",
+"Честно? Мы три часа простояли в пробках."
+],
+[
+"A",
+"Oh no. And the weather?",
+"Ой. А погода?"
+],
+[
+"B",
+"Heavy rain the whole weekend, and a strong wind on Sunday. We were bitterly disappointed.",
+"Ливень все выходные, а в воскресенье сильный ветер. Мы были горько разочарованы."
+],
+[
+"A",
+"Will you try again next month?",
+"Попробуете ещё раз в следующем месяце?"
+],
+[
+"B",
+"It's highly unlikely. We've made a decision: next time, the beach!",
+"Крайне маловероятно. Мы приняли решение: в следующий раз — пляж!"
+]
+],
+"q": [
+[
+"Сколько они стояли в пробках?",
+"Три часа|Час|Весь день",
+0,
+"stuck in heavy traffic for three hours"
+],
+[
+"Какая была погода?",
+"Ливень и сильный ветер|Солнце|Снег",
+0,
+"Heavy rain the whole weekend, and a strong wind on Sunday"
+],
+[
+"Что они решили?",
+"В следующий раз поехать на пляж|Снова поехать в горы|Остаться дома",
+0,
+"next time, the beach!"
+]
+]
+},
+"s": [
+[
+"I need a strong coffee.",
+"Мне нужен крепкий кофе.",
+"I need some strong coffee."
+],
+[
+"We made a lot of progress.",
+"Мы сильно продвинулись.",
+"We've made a lot of progress."
+],
+[
+"I'm deeply sorry.",
+"Я глубоко сожалею.",
+"I'm truly sorry."
+]
+],
+"speak": [
+[
+"Describe a bad journey using at least three collocations.",
+"Опишите неудачную поездку с тремя коллокациями.",
+"We got stuck in heavy traffic, missed our train and were bitterly disappointed."
+],
+[
+"Tell me about a tough decision you made.",
+"Расскажите о трудном решении, которое вы приняли.",
+"Last year I made a tough decision to change my job. I did a lot of research first and paid attention to every detail."
+]
+],
+"writeTask": "Напишите отзыв о неудачной поездке или мероприятии (6–8 предложений) с 6 коллокациями из урока."
+},
+{
+"id": 1034,
+"world": "c1",
+"en": "Mind you, it was cheap",
+"ru": "Разговорные маркеры",
+"topic": "Маркеры речи",
+"goal": "Связывать живую речь маркерами: actually, anyway, mind you, as it happens, come to think of it",
+"task": "Рассказать историю, связывая мысли разговорными маркерами",
+"can": [
+"Возвращаюсь к теме и меняю её: anyway, by the way",
+"Добавляю оговорку: mind you, that said",
+"Сообщаю неожиданное и вспоминаю на ходу: as it happens, actually, come to think of it"
+],
+"w": [
+[
+"actually",
+"ˈæktʃuəli",
+"",
+"вообще-то, на самом деле",
+"Actually, I've changed my mind.",
+"Вообще-то, я передумал."
+],
+[
+"anyway",
+"ˈeniweɪ",
+"",
+"в общем, так или иначе",
+"Anyway, where was I?",
+"В общем, на чём я остановился?"
+],
+[
+"mind you",
+"ˈmaɪnd juː",
+"",
+"правда, впрочем",
+"It was expensive. Mind you, the food was great.",
+"Было дорого. Правда, еда была отличная."
+],
+[
+"as it happens",
+"əz ɪt ˈhæpənz",
+"",
+"так уж вышло, кстати",
+"As it happens, I know the owner.",
+"Так уж вышло, я знаю хозяина."
+],
+[
+"come to think of it",
+"ˌkʌm tə ˈθɪŋk əv ɪt",
+"",
+"если подумать",
+"Come to think of it, he did look tired.",
+"Если подумать, он и правда выглядел усталым."
+],
+[
+"by the way",
+"ˌbaɪ ðə ˈweɪ",
+"",
+"кстати",
+"By the way, have you seen Sam?",
+"Кстати, ты видел Сэма?"
+],
+[
+"that said",
+"ˌðæt ˈsed",
+"",
+"при этом, и всё же",
+"It's a good plan. That said, it's risky.",
+"Хороший план. И всё же он рискованный."
+],
+[
+"I mean",
+"aɪ ˈmiːn",
+"",
+"то есть, я имею в виду",
+"It's fine. I mean, it's not perfect.",
+"Нормально. То есть не идеально."
+],
+[
+"to be fair",
+"tə bi ˈfeə",
+"tə bi ˈfer",
+"справедливости ради",
+"To be fair, he did apologise.",
+"Справедливости ради, он извинился."
+],
+[
+"after all",
+"ˌɑːftər ˈɔːl",
+"ˌæftər ˈɔːl",
+"в конце концов; всё-таки",
+"Don't be angry with him — he's only five, after all.",
+"Не злись на него — ему, в конце концов, всего пять."
+]
+],
+"p": {
+"t": "Интонация маркеров: пауза и отдельная группа",
+"ipa": "|",
+"html": "<p>Маркер — отдельная смысловая группа: после него <b>короткая пауза</b>, а голос на нём меняется. <i>Mind you</i> и <i>actually</i> в начале говорят с подъёмом-падением, <i>anyway</i> — с падением, как точка.</p><p><button class='btn sm teal' type='button' data-say=\"Anyway, | where was I? | Oh yes. | Mind you, | it was cheap.\">▶ Anyway, | where was I? | Oh yes. | Mind you, | it was cheap.</button></p><p>В середине фразы маркер звучит тише и быстрее: <i>It was, | actually, | quite good.</i></p>",
+"ukus": "after: UK /ˈɑːftə/, US /ˈæftər/; в американском mind you звучит реже, чаще that said или then again.",
+"pairs": [
+[
+"actually",
+"accurately"
+],
+[
+"anyway",
+"anyways"
+],
+[
+"mind you",
+"mind your"
+]
+],
+"drill": [
+"actually",
+"come to think of it",
+"as it happens",
+"Anyway, where was I?",
+"Mind you, it was cheap."
+]
+},
+"g": {
+"t": "Разговорные маркеры и их функции",
+"html": "<p>Разговорные маркеры не меняют смысл фразы, но показывают, <b>как</b> её понимать: возвращаемся к теме, делаем оговорку, исправляемся.</p><table><tr><th>Функция</th><th>Маркеры</th><th>Пример</th></tr><tr><td>вернуться к теме / закончить отступление</td><td><b>anyway</b></td><td><i>Anyway, as I was saying…</i></td></tr><tr><td>сменить тему</td><td><b>by the way</b></td><td><i>By the way, are you free tonight?</i></td></tr><tr><td>оговорка «но»</td><td><b>mind you, that said, to be fair</b></td><td><i>The hotel was old. Mind you, the staff were lovely.</i></td></tr><tr><td>неожиданный факт</td><td><b>as it happens, actually</b></td><td><i>As it happens, I'm going there tomorrow.</i></td></tr><tr><td>вспомнили на ходу</td><td><b>come to think of it</b></td><td><i>Come to think of it, I've never seen him angry.</i></td></tr><tr><td>уточнить свою мысль</td><td><b>I mean</b></td><td><i>It's OK. I mean, it could be better.</i></td></tr><tr><td>напомнить очевидное</td><td><b>after all</b></td><td><i>Give her a chance — she's new, after all.</i></td></tr></table><div class='why'><b>Actually ≠ актуально.</b> <i>Actually</i> — «на самом деле, вообще-то», часто чтобы мягко возразить: <i>Actually, I think it's Tuesday.</i></div><p class='brk'>Маркеры — черта устной речи; в официальном письме их почти не используют.</p>",
+"tasks": [
+[
+"c",
+"The hotel was quite old. ___, the staff were lovely.",
+"Mind you|By the way|Anyway",
+0,
+"Оговорка «правда» → <b>Mind you</b>."
+],
+[
+"c",
+"Sorry, I got distracted. ___, as I was saying…",
+"Anyway|Actually|After all",
+0,
+"Вернуться к теме → <b>Anyway</b>."
+],
+[
+"c",
+"— Do you know a good dentist? — ___, my sister is a dentist!",
+"As it happens|Mind you|After all",
+0,
+"Неожиданный факт → <b>As it happens</b>."
+],
+[
+"c",
+"___, are you coming to the party on Saturday?",
+"By the way|Mind you|To be fair",
+0,
+"Смена темы → <b>By the way</b>."
+],
+[
+"c",
+"— I think the meeting is on Monday. — ___, it's on Tuesday.",
+"Actually|Anyway|After all",
+0,
+"Мягко возразить → <b>Actually</b>."
+],
+[
+"c",
+"Don't be too hard on him. He's only a beginner, ___.",
+"after all|by the way|anyway",
+0,
+"Напомнить очевидное → <b>after all</b>."
+],
+[
+"c",
+"___, I haven't seen her for weeks. I hope she's OK.",
+"Come to think of it|By the way|After all",
+0,
+"Вспомнили на ходу → <b>Come to think of it</b>."
+],
+[
+"c",
+"What does 'actually' mean?",
+"на самом деле, вообще-то|актуально, современно|в настоящее время",
+0,
+"<b>actually</b> — «на самом деле»."
+],
+[
+"t",
+"Кстати, ты видел мои ключи?",
+"By the way, have you seen my keys?|By the way, did you see my keys?|By the way, have you seen my key?",
+"<b>By the way</b>, …"
+],
+[
+"t",
+"Справедливости ради, он извинился.",
+"To be fair, he apologised.|To be fair, he did apologise.|To be fair, he apologized.|To be fair, he did apologize.|To be fair, he said sorry.",
+"<b>To be fair</b>, …"
+],
+[
+"b",
+"It's a good idea. That said, we don't have the budget.",
+"Идея хорошая. И всё же у нас нет бюджета.",
+"<b>That said</b> — оговорка."
+]
+]
+},
+"d": {
+"t": "Отпуск в Италии",
+"l": [
+[
+"A",
+"How was Italy?",
+"Как Италия?"
+],
+[
+"B",
+"Amazing. Well, the hotel was a bit noisy. Mind you, it was really cheap.",
+"Потрясающе. Ну, отель был шумноват. Правда, очень дешёвый."
+],
+[
+"A",
+"Did you go to Florence in the end?",
+"В итоге съездили во Флоренцию?"
+],
+[
+"B",
+"Actually, we didn't — the trains were on strike. Anyway, we spent more time on the coast.",
+"Вообще-то нет — железнодорожники бастовали. Так что мы провели больше времени на побережье."
+],
+[
+"A",
+"As it happens, I'm going to Florence next month.",
+"Так уж вышло, я еду во Флоренцию в следующем месяце."
+],
+[
+"B",
+"Lucky you! By the way, come to think of it, I've got a great guidebook you can borrow.",
+"Везёт! Кстати, если подумать, у меня есть отличный путеводитель — могу одолжить."
+]
+],
+"q": [
+[
+"Что было не так с отелем?",
+"Шумный|Дорогой|Грязный",
+0,
+"the hotel was a bit noisy"
+],
+[
+"Почему не поехали во Флоренцию?",
+"Бастовали железнодорожники|Не хватило денег|Заболели",
+0,
+"the trains were on strike"
+],
+[
+"Что B предлагает A?",
+"Одолжить путеводитель|Поехать вместе|Номер отеля",
+0,
+"I've got a great guidebook you can borrow"
+]
+]
+},
+"s": [
+[
+"Anyway, where was I?",
+"В общем, на чём я остановился?",
+"Anyway, what was I saying?"
+],
+[
+"As it happens, I'm free tonight.",
+"Так уж вышло, я сегодня свободен.",
+"As it happens, I'm free this evening."
+],
+[
+"Come to think of it, you're right.",
+"Если подумать, ты прав.",
+"Now that I think about it, you're right."
+]
+],
+"speak": [
+[
+"Tell a short story about a holiday that didn't go to plan. Use 'mind you' and 'anyway'.",
+"Расскажите о неудачном отпуске с «mind you» и «anyway».",
+"The weather was awful. Mind you, the food was fantastic. Anyway, we're going back next year."
+],
+[
+"Politely correct someone with 'actually'.",
+"Вежливо поправьте собеседника с «actually».",
+"Actually, I think the concert starts at eight, not seven."
+]
+],
+"writeTask": "Запишите монолог-рассказ (6–8 предложений) о недавнем событии так, как вы бы рассказали его другу: 5 разговорных маркеров из урока."
+},
+{
+"id": 1035,
+"world": "c1",
+"en": "I hope not",
+"ru": "Эллипсис и замещение",
+"topic": "Краткость в речи",
+"goal": "Не повторять слова: I think so / I hope not, one / ones, do so, I haven't but she has",
+"task": "Коротко и естественно ответить на вопросы, не повторяя сказанное",
+"can": [
+"Отвечаю кратко: I think so, I'm afraid not, I hope so",
+"Заменяю существительное на one / ones, глагольную группу — на do / do so",
+"Опускаю повторы после вспомогательных глаголов: I can't, but she can"
+],
+"w": [
+[
+"I think so",
+"aɪ ˈθɪŋk səʊ",
+"aɪ ˈθɪŋk soʊ",
+"думаю, да",
+"— Is it open? — I think so.",
+"— Открыто? — Думаю, да."
+],
+[
+"I hope not",
+"aɪ ˈhəʊp nɒt",
+"aɪ ˈhoʊp nɑːt",
+"надеюсь, нет",
+"— Will it rain? — I hope not.",
+"— Будет дождь? — Надеюсь, нет."
+],
+[
+"I'm afraid not",
+"aɪm əˌfreɪd ˈnɒt",
+"aɪm əˌfreɪd ˈnɑːt",
+"боюсь, что нет",
+"— Is there any cake left? — I'm afraid not.",
+"— Торт остался? — Боюсь, что нет."
+],
+[
+"I suppose so",
+"aɪ səˈpəʊz səʊ",
+"aɪ səˈpoʊz soʊ",
+"пожалуй, да",
+"— Can I borrow it? — I suppose so.",
+"— Можно взять? — Пожалуй, да."
+],
+[
+"do so",
+"ˈduː səʊ",
+"ˈduː soʊ",
+"сделать это (книжн.)",
+"He promised to call, but he didn't do so.",
+"Он обещал позвонить, но не сделал этого."
+],
+[
+"one / ones",
+"wʌn / wʌnz",
+"",
+"такой же (вместо сущ.)",
+"I don't like the red one.",
+"Мне не нравится красный."
+],
+[
+"neither do I",
+"ˌnaɪðə duː ˈaɪ",
+"ˌniːðər duː ˈaɪ",
+"я тоже нет",
+"— I don't eat meat. — Neither do I.",
+"— Я не ем мясо. — Я тоже."
+],
+[
+"so did I",
+"ˌsəʊ dɪd ˈaɪ",
+"ˌsoʊ dɪd ˈaɪ",
+"я тоже (в прошлом)",
+"— I loved the film. — So did I.",
+"— Мне понравился фильм. — Мне тоже."
+],
+[
+"if so",
+"ɪf ˈsəʊ",
+"ɪf ˈsoʊ",
+"если да",
+"Are you free? If so, let's meet.",
+"Ты свободен? Если да, давай встретимся."
+],
+[
+"if not",
+"ɪf ˈnɒt",
+"ɪf ˈnɑːt",
+"если нет",
+"Is it ready? If not, I'll wait.",
+"Готово? Если нет, я подожду."
+]
+],
+"p": {
+"t": "Ударение в кратких ответах",
+"ipa": "ˈ",
+"html": "<p>В кратких ответах ударение падает на <b>вспомогательный глагол</b> или на <b>so / not</b>: <i>— Can you swim? — I <b>CAN</b>, but my sister <b>CAN'T</b>.</i> <i>I hope <b>NOT</b>.</i></p><p><button class='btn sm teal' type='button' data-say=\"I haven't, but she has. I hope not. I think so.\">▶ I haven't, but she has. I hope not. I think so.</button></p><p>Если вспомогательный глагол стоит в конце, он звучит <b>полностью</b>, без сокращения: <i>She <b>has</b>.</i>, а не <i>She's.</i></p>",
+"ukus": "neither: UK /ˈnaɪðə/, US чаще /ˈniːðər/; так говорят оба варианта в обеих странах.",
+"pairs": [
+[
+"so",
+"sew"
+],
+[
+"not",
+"knot"
+],
+[
+"one",
+"won"
+]
+],
+"drill": [
+"I think so",
+"I hope not",
+"I'm afraid not",
+"I haven't, but she has.",
+"Neither do I."
+]
+},
+"g": {
+"t": "Эллипсис и замещение",
+"html": "<p>Носители избегают повторов: опускают слова (<b>эллипсис</b>) или заменяют их короткими словами (<b>замещение</b>).</p><table><tr><th>Приём</th><th>Как</th><th>Пример</th></tr><tr><td>so / not вместо придаточного</td><td>think, hope, suppose, expect, be afraid + <b>so / not</b></td><td><i>— Is he coming? — I think <b>so</b>. / I hope <b>not</b>.</i></td></tr><tr><td>one / ones</td><td>вместо исчисляемого существительного</td><td><i>Which shirt? The blue <b>one</b>. I like the old <b>ones</b>.</i></td></tr><tr><td>do / do so</td><td>вместо глагольной группы</td><td><i>She said she'd help, and she <b>did</b>. (книжн.: <b>did so</b>)</i></td></tr><tr><td>вспомогательный глагол</td><td>остаётся только он</td><td><i>I haven't finished, but Tom <b>has</b>. I can't swim, but she <b>can</b>.</i></td></tr><tr><td>so / neither + вспом. + подлежащее</td><td>«я тоже», «я тоже нет»</td><td><i>So <b>do</b> I. Neither <b>can</b> she.</i></td></tr></table><div class='why'><b>Ошибка:</b> <i>I think yes</i>, <i>I hope no</i>. Правильно: <b>I think so</b>, <b>I hope not</b>. С <i>think</i> и <i>expect</i> чаще <i>I don't think so</i>, чем <i>I think not</i>.</div><p class='brk'>В неформальной речи опускают и начало фразы: <i>(Do you) Want a coffee? (Have you) Seen Tom?</i></p>",
+"tasks": [
+[
+"c",
+"— Is the shop open on Sunday? — I think ___.",
+"so|yes|it",
+0,
+"<b>I think so</b>, не «I think yes»."
+],
+[
+"c",
+"— Will the train be late again? — I hope ___.",
+"not|no|don't",
+0,
+"<b>I hope not</b>."
+],
+[
+"c",
+"I don't like this jacket. Can I see the black ___?",
+"one|it|that",
+0,
+"Вместо исчисляемого сущ. → <b>one</b>."
+],
+[
+"c",
+"I haven't read the book, but my sister ___.",
+"has|did|have",
+0,
+"Остаётся вспомогательный: <b>has</b>."
+],
+[
+"c",
+"— I don't like horror films. — ___ do I.",
+"Neither|So|Either",
+0,
+"Отрицание → <b>Neither do I</b>."
+],
+[
+"c",
+"— I went to the concert. — So ___ I.",
+"did|was|have",
+0,
+"Прошедшее → <b>So did I</b>."
+],
+[
+"c",
+"He promised to finish it, but he didn't ___.",
+"do so|so do|do it so",
+0,
+"<b>do so</b> — книжная замена глагольной группы."
+],
+[
+"c",
+"— Are you coming? If ___, bring a jacket.",
+"so|yes|it",
+0,
+"<b>If so</b> — если да."
+],
+[
+"t",
+"— Это далеко? — Боюсь, что да.",
+"I'm afraid so.|I am afraid so.",
+"<b>I'm afraid so.</b>"
+],
+[
+"t",
+"Я не умею водить, а мой брат умеет.",
+"I can't drive, but my brother can.|I can't drive but my brother can.|I cannot drive, but my brother can.",
+"Эллипсис: <b>my brother can</b>."
+],
+[
+"b",
+"I don't think so, but I'll check.",
+"Не думаю, но я проверю.",
+"<b>I don't think so</b>."
+]
+]
+},
+"d": {
+"t": "Перед поездкой",
+"l": [
+[
+"A",
+"Have you packed?",
+"Ты собрался?"
+],
+[
+"B",
+"I haven't, but Anna has. Do you think it'll be cold there?",
+"Я нет, а Анна да. Думаешь, там будет холодно?"
+],
+[
+"A",
+"I expect so. Take your warm jacket.",
+"Наверное. Возьми тёплую куртку."
+],
+[
+"B",
+"Which one? The green one's too small.",
+"Какую? Зелёная мне мала."
+],
+[
+"A",
+"The black one, then. Is the flight on time?",
+"Тогда чёрную. Рейс по расписанию?"
+],
+[
+"B",
+"I hope so. If not, we'll miss the connection.",
+"Надеюсь. Если нет, опоздаем на пересадку."
+]
+],
+"q": [
+[
+"Кто уже собрал вещи?",
+"Анна|B|Никто",
+0,
+"I haven't, but Anna has."
+],
+[
+"Какую куртку взять?",
+"Чёрную|Зелёную|Никакую",
+0,
+"The black one, then."
+],
+[
+"Что будет, если рейс задержат?",
+"Опоздают на пересадку|Останутся дома|Поедут поездом",
+0,
+"If not, we'll miss the connection."
+]
+]
+},
+"s": [
+[
+"I suppose so.",
+"Пожалуй, да.",
+"I guess so."
+],
+[
+"I'm afraid not.",
+"Боюсь, что нет.",
+"Unfortunately not."
+],
+[
+"The red ones are nicer.",
+"Красные лучше.",
+"I prefer the red ones."
+]
+],
+"speak": [
+[
+"Answer briefly: Will you finish your course this year?",
+"Ответьте кратко: вы закончите курс в этом году?",
+"I hope so. If not, I'll finish it early next year."
+],
+[
+"Compare yourself with a friend using short answers.",
+"Сравните себя с другом, используя краткие ответы.",
+"I can cook, but my friend can't. I've been to Japan, and so has she."
+]
+],
+"writeTask": "Напишите короткий диалог (8–10 реплик) двух друзей, планирующих выходные: I think so, I hope not, one/ones, so do I, neither can I."
+},
+{
+"id": 1036,
+"world": "c1",
+"en": "It's sort of blue-ish",
+"ru": "Расплывчатый язык",
+"topic": "Неточность в речи",
+"goal": "Говорить приблизительно, как носители: sort of, kind of, -ish, or so, and stuff, loads of",
+"task": "Описать вещь или событие, когда не помните точных деталей",
+"can": [
+"Смягчаю точность: sort of, kind of, a bit, roughly",
+"Говорю о числах приблизительно: twenty or so, around 50, -ish",
+"Обобщаю списки: and stuff, and things like that, or something"
+],
+"w": [
+[
+"sort of",
+"ˈsɔːt əv",
+"ˈsɔːrt əv",
+"вроде, как бы",
+"It's sort of complicated.",
+"Это как бы сложно."
+],
+[
+"kind of",
+"ˈkaɪnd əv",
+"",
+"вроде, отчасти",
+"I kind of like it.",
+"Мне это вроде как нравится."
+],
+[
+"-ish",
+"ɪʃ",
+"",
+"примерно, -ватый",
+"Let's meet at sevenish.",
+"Давай встретимся около семи."
+],
+[
+"or so",
+"ɔː ˈsəʊ",
+"ɔːr ˈsoʊ",
+"или около того",
+"It takes an hour or so.",
+"Это занимает час или около того."
+],
+[
+"and stuff",
+"ənd ˈstʌf",
+"",
+"и всё такое",
+"We talked about films and stuff.",
+"Мы говорили о фильмах и всём таком."
+],
+[
+"or something",
+"ɔː ˈsʌmθɪŋ",
+"ɔːr ˈsʌmθɪŋ",
+"или что-то вроде того",
+"He's a lawyer or something.",
+"Он юрист или что-то вроде того."
+],
+[
+"loads of",
+"ˈləʊdz əv",
+"ˈloʊdz əv",
+"куча, масса",
+"There were loads of people.",
+"Там была куча народу."
+],
+[
+"roughly",
+"ˈrʌfli",
+"",
+"примерно",
+"It costs roughly 100 dollars.",
+"Это стоит примерно 100 долларов."
+],
+[
+"thingy",
+"ˈθɪŋi",
+"",
+"штуковина",
+"Pass me that thingy.",
+"Передай мне ту штуковину."
+],
+[
+"a bit",
+"ə ˈbɪt",
+"",
+"немного, слегка",
+"It's a bit cold today.",
+"Сегодня прохладно."
+]
+],
+"p": {
+"t": "Слабые формы: sort of, kind of, loads of",
+"ipa": "/ə/",
+"html": "<p>В расплывчатых выражениях <i>of</i> звучит очень слабо — /ə/ или почти пропадает: <i>sort of</i> → «сортa», <i>kind of</i> → «кайнда», <i>loads of</i> → «лоудза». В американском так и пишут в чатах: <i>kinda, sorta</i>.</p><p><button class='btn sm teal' type='button' data-say=\"It's kind of hard to explain. There were loads of people and stuff.\">▶ It's kind of hard to explain. There were loads of people and stuff.</button></p><p>Суффикс <b>-ish</b> безударный: <i>SEVenish, BLUEish</i>.</p>",
+"ukus": "в американском sort of звучит как /ˈsɔːrdə/ из-за мягкого t; kinda и sorta — норма в разговоре, но не в письме.",
+"pairs": [
+[
+"sort of",
+"sorted"
+],
+[
+"kind of",
+"kindly"
+],
+[
+"loads",
+"lords"
+]
+],
+"drill": [
+"sort of",
+"kind of",
+"loads of people",
+"Let's meet at eightish.",
+"It took an hour or so."
+]
+},
+"g": {
+"t": "Расплывчатый язык (vague language)",
+"html": "<p>Носители редко говорят слишком точно. Расплывчатые слова делают речь естественной и вежливой: вы не утверждаете категорично и не перечисляете всё подряд.</p><table><tr><th>Задача</th><th>Слова</th><th>Пример</th></tr><tr><td>смягчить прилагательное или глагол</td><td><b>sort of, kind of, a bit, fairly</b></td><td><i>It's <b>kind of</b> expensive. I <b>sort of</b> agree.</i></td></tr><tr><td>приблизительное число или время</td><td><b>around, roughly, about, … or so, -ish</b></td><td><i><b>around</b> 50 people, two hours <b>or so</b>, <b>sixish</b></i></td></tr><tr><td>приблизительный цвет или качество</td><td><b>-ish</b></td><td><i><b>greenish</b>, <b>tallish</b>, <b>youngish</b></i></td></tr><tr><td>закончить список</td><td><b>and stuff, and things (like that), and so on</b></td><td><i>books, pens <b>and stuff</b></i></td></tr><tr><td>не уверен в слове</td><td><b>or something, or whatever, thingy</b></td><td><i>He's a manager <b>or something</b>.</i></td></tr><tr><td>много</td><td><b>loads of, tons of, a bunch of</b></td><td><i><b>loads of</b> homework</i></td></tr></table><div class='why'><b>Регистр:</b> всё это — разговорная речь. В эссе вместо <i>loads of</i> — <i>a large number of</i>, вместо <i>and stuff</i> — <i>etc.</i> или <i>and other</i>…</div><p class='brk'>Не злоупотребляйте: <i>sort of</i> в каждом предложении звучит неуверенно.</p>",
+"tasks": [
+[
+"c",
+"Let's meet at seven___ — I'm not sure when I'll finish.",
+"ish|or so|sort",
+0,
+"<b>sevenish</b> — около семи."
+],
+[
+"c",
+"The trip takes two hours ___.",
+"or so|-ish|kind of",
+0,
+"<b>two hours or so</b>."
+],
+[
+"c",
+"We bought snacks, drinks ___.",
+"and stuff|or so|kind of",
+0,
+"Закончить список → <b>and stuff</b>."
+],
+[
+"c",
+"He works in IT, as a programmer ___.",
+"or something|and stuff|-ish",
+0,
+"Не уверены → <b>or something</b>."
+],
+[
+"c",
+"There were ___ people at the concert.",
+"loads of|load|a loads",
+0,
+"<b>loads of</b>."
+],
+[
+"c",
+"It's ___ hard to explain.",
+"kind of|kind|a kind",
+0,
+"<b>kind of</b> + прилагательное."
+],
+[
+"c",
+"The car was a ___ colour — not quite green, not quite blue.",
+"greenish|green-like|greeny-ish",
+0,
+"<b>-ish</b>: greenish."
+],
+[
+"c",
+"Which phrase suits an academic essay?",
+"a large number of studies|loads of studies|studies and stuff",
+0,
+"В эссе — без расплывчатого разговорного языка."
+],
+[
+"t",
+"Это стоит примерно 50 долларов.",
+"It costs roughly 50 dollars.|It costs about 50 dollars.|It costs around 50 dollars.|It costs roughly $50.|It costs about $50.|It costs around $50.",
+"<b>roughly / about / around</b>."
+],
+[
+"t",
+"Мне вроде как нравится.",
+"I kind of like it.|I sort of like it.|I kinda like it.",
+"<b>I kind of like it.</b>"
+],
+[
+"b",
+"Pass me that thingy on the table.",
+"Передай мне ту штуковину на столе.",
+"<b>thingy</b> — когда забыли название."
+]
+]
+},
+"d": {
+"t": "Потерянная сумка",
+"l": [
+[
+"A",
+"Lost property office. How can I help?",
+"Бюро находок. Чем могу помочь?"
+],
+[
+"B",
+"Hi, I left a bag on the bus this morning — around eightish.",
+"Здравствуйте, я оставил сумку в автобусе сегодня утром — около восьми."
+],
+[
+"A",
+"Can you describe it?",
+"Можете её описать?"
+],
+[
+"B",
+"It's sort of medium-sized, bluish-grey, with a laptop, a charger and stuff.",
+"Средняя такая, серо-голубая, там ноутбук, зарядка и всё такое."
+],
+[
+"A",
+"Anything else inside?",
+"Что-нибудь ещё внутри?"
+],
+[
+"B",
+"Loads of papers, a scarf or something… Oh, and a book about birds!",
+"Куча бумаг, шарф или что-то такое… А, и книга о птицах!"
+]
+],
+"q": [
+[
+"Когда B потерял сумку?",
+"Около восьми утра|Вечером|Вчера",
+0,
+"around eightish"
+],
+[
+"Какого цвета сумка?",
+"Серо-голубая|Чёрная|Зелёная",
+0,
+"bluish-grey"
+],
+[
+"Что точно было в сумке?",
+"Ноутбук и книга о птицах|Только бумаги|Кошелёк",
+0,
+"with a laptop… a book about birds"
+]
+]
+},
+"s": [
+[
+"It took an hour or so.",
+"Это заняло час или около того.",
+"It took about an hour."
+],
+[
+"She's tallish, with darkish hair.",
+"Она высоковатая, с темноватыми волосами.",
+"She's fairly tall, with dark hair."
+],
+[
+"I've got loads of work.",
+"У меня куча работы.",
+"I've got tons of work."
+]
+],
+"speak": [
+[
+"Describe a person you met recently but don't remember well.",
+"Опишите человека, которого вы недавно встретили, но плохо помните.",
+"He was tallish, around thirty or so, and he worked in marketing or something."
+],
+[
+"Describe a party you went to.",
+"Опишите вечеринку, на которой вы были.",
+"There were loads of people, music, games and stuff. We left at midnightish."
+]
+],
+"writeTask": "Напишите сообщение другу (5–7 предложений) о вечеринке или поездке, используя расплывчатый язык: sort of, -ish, or so, and stuff, loads of."
+},
+{
+"id": 1037,
+"world": "c1",
+"en": "Oh, great. Just what I needed",
+"ru": "Юмор, ирония и сарказм",
+"topic": "Ирония",
+"goal": "Понимать иронию и британское преуменьшение: not bad, a bit of a problem, Yeah, right",
+"task": "Понять скрытый смысл фраз и шутливо отреагировать на неприятность",
+"can": [
+"Распознаю сарказм по интонации и ситуации: Oh, great! Yeah, right",
+"Понимаю преуменьшение (understatement): not bad = отлично, a bit of a problem = большая проблема",
+"Шучу сам с помощью преуменьшения и not exactly"
+],
+"w": [
+[
+"irony",
+"ˈaɪrəni",
+"ˈaɪrəni",
+"ирония",
+"The irony is that he hates flying.",
+"Ирония в том, что он ненавидит летать."
+],
+[
+"sarcasm",
+"ˈsɑːkæzəm",
+"ˈsɑːrkæzəm",
+"сарказм",
+"Was that sarcasm?",
+"Это был сарказм?"
+],
+[
+"understatement",
+"ˈʌndəˌsteɪtmənt",
+"ˈʌndərˌsteɪtmənt",
+"преуменьшение",
+"'A bit wet' was an understatement.",
+"«Немного мокро» — это было мягко сказано."
+],
+[
+"not exactly",
+"ˌnɒt ɪɡˈzæktli",
+"ˌnɑːt ɪɡˈzæktli",
+"не то чтобы (= совсем нет)",
+"It's not exactly cheap.",
+"Не то чтобы дёшево."
+],
+[
+"Yeah, right",
+"ˌjeə ˈraɪt",
+"ˌjæ ˈraɪt",
+"ну да, конечно (не верю)",
+"'I'll be on time.' 'Yeah, right.'",
+"«Я приду вовремя». — «Ну да, конечно»."
+],
+[
+"tongue-in-cheek",
+"ˌtʌŋ ɪn ˈtʃiːk",
+"",
+"в шутку, с иронией",
+"It was a tongue-in-cheek comment.",
+"Это был шутливый комментарий."
+],
+[
+"dry humour",
+"ˌdraɪ ˈhjuːmə",
+"ˌdraɪ ˈhjuːmər",
+"сухой юмор (с серьёзным лицом)",
+"He has a very dry sense of humour.",
+"У него очень сухое чувство юмора."
+],
+[
+"take a joke",
+"ˌteɪk ə ˈdʒəʊk",
+"ˌteɪk ə ˈdʒoʊk",
+"нормально воспринимать шутки",
+"Come on, can't you take a joke?",
+"Да ладно, шуток не понимаешь?"
+],
+[
+"pull someone's leg",
+"ˌpʊl ˌsʌmwʌnz ˈleɡ",
+"",
+"разыгрывать, подшучивать",
+"Relax, I'm only pulling your leg.",
+"Расслабься, я просто шучу."
+],
+[
+"just what I needed",
+"ˌdʒʌst wɒt aɪ ˈniːdɪd",
+"ˌdʒʌst wʌt aɪ ˈniːdɪd",
+"как раз то, что нужно (ирон.)",
+"A flat tyre. Just what I needed.",
+"Прокол шины. Как раз то, что мне нужно."
+]
+],
+"p": {
+"t": "Интонация сарказма",
+"ipa": "↘",
+"html": "<p>Сарказм слышен по голосу: фразу говорят <b>медленно, ровно и с низким падением</b>, часто растягивая гласную: <i>Oh, <b>gre-eat</b>.</i> Искренняя радость — высоко и живо: <i>Oh, <b>GREAT</b>!</i></p><p><button class='btn sm teal' type='button' data-say=\"Oh, great. Just what I needed.\">▶ Oh, great. Just what I needed.</button></p><p>Британский сухой юмор — наоборот: <b>совершенно серьёзный</b> тон, и только ситуация показывает, что это шутка.</p>",
+"ukus": "британцы чаще шутят преуменьшением (not bad, a bit), американцы — преувеличением (the best day ever!) и прямым сарказмом.",
+"pairs": [
+[
+"great",
+"grate"
+],
+[
+"right",
+"write"
+],
+[
+"needed",
+"kneaded"
+]
+],
+"drill": [
+"Oh, great.",
+"Yeah, right.",
+"Not exactly.",
+"Just what I needed.",
+"I'm only pulling your leg."
+]
+},
+"g": {
+"t": "Ирония, сарказм и преуменьшение",
+"html": "<p>Понимать иронию — один из признаков уровня C1: слова говорят одно, а смысл противоположный.</p><table><tr><th>Приём</th><th>Как звучит</th><th>Что значит</th></tr><tr><td><b>Сарказм</b></td><td><i>Oh, brilliant. / Yeah, right. / Thanks a lot.</i></td><td>«Ужасно». «Не верю». «Спасибо, удружил»</td></tr><tr><td><b>Преуменьшение</b> (understatement)</td><td><i>It's not bad. / It's a bit of a problem. / I was slightly annoyed.</i></td><td>«Отлично». «Большая проблема». «Я был в ярости»</td></tr><tr><td><b>not exactly / hardly / not the most…</b></td><td><i>He's not exactly a genius. / It's hardly a surprise.</i></td><td>«Совсем не гений». «Совсем не удивительно»</td></tr><tr><td><b>Преувеличение</b></td><td><i>I've told you a million times.</i></td><td>«Много раз»</td></tr></table><div class='why'><b>Как понять:</b> сравните слова с ситуацией. Если опоздал поезд, а человек говорит <i>Perfect!</i>, — это сарказм.</div><p class='brk'>Отвечать на сарказм можно тем же тоном или выйти из шутки: <i>Ha, I know, I know.</i> Если не уверены: <i>Are you being sarcastic?</i></p>",
+"tasks": [
+[
+"c",
+"It starts raining just as you leave the house. Your friend says 'Lovely weather!' This is…",
+"sarcasm|a compliment|a weather report",
+0,
+"Слова противоположны ситуации → <b>сарказм</b>."
+],
+[
+"c",
+"A British colleague calls a huge mistake 'a bit of a problem'. This is…",
+"understatement|exaggeration|a lie",
+0,
+"<b>Understatement</b> — преуменьшение."
+],
+[
+"c",
+"'He's not exactly a genius' means he is…",
+"not clever at all|very clever|a genius in some ways",
+0,
+"<b>not exactly</b> = совсем не."
+],
+[
+"c",
+"'I'll clean my room tomorrow.' — 'Yeah, ___.'",
+"right|good|sure thing, thanks",
+0,
+"<b>Yeah, right</b> — «не верю»."
+],
+[
+"c",
+"Your friend says the film was 'not bad' with a smile. He probably thinks it was…",
+"very good|terrible|boring",
+0,
+"<b>not bad</b> часто значит «отлично»."
+],
+[
+"c",
+"Relax, I'm only pulling your ___.",
+"leg|arm|hand",
+0,
+"<b>pull someone's leg</b>."
+],
+[
+"c",
+"It's ___ a surprise that he was late again.",
+"hardly|hard|not hardly",
+0,
+"<b>hardly a surprise</b> — совсем не сюрприз."
+],
+[
+"c",
+"How is sarcasm usually pronounced?",
+"slowly, flat, with a low fall|fast and high|with a rising question tone",
+0,
+"Медленно, ровно, низкое падение."
+],
+[
+"t",
+"Не то чтобы дёшево.",
+"It's not exactly cheap.|It isn't exactly cheap.|It is not exactly cheap.",
+"<b>not exactly</b> + прилагательное."
+],
+[
+"t",
+"Ты шутишь надо мной?",
+"Are you pulling my leg?|Are you joking?|Are you kidding me?|Are you making fun of me?|Are you being sarcastic?",
+"<b>pulling my leg</b>."
+],
+[
+"b",
+"Oh, great. My phone's dead. Just what I needed.",
+"Ну отлично. Телефон сел. Как раз то, что мне нужно.",
+"Сарказм: <b>just what I needed</b>."
+]
+]
+},
+"d": {
+"t": "Неудачное утро",
+"l": [
+[
+"A",
+"Morning! How's it going?",
+"Доброе утро! Как дела?"
+],
+[
+"B",
+"Oh, brilliant. I missed the bus, spilled coffee on my shirt, and now the printer's broken.",
+"О, великолепно. Опоздал на автобус, облил рубашку кофе, а теперь принтер сломался."
+],
+[
+"A",
+"Ouch. So, not exactly your day, then?",
+"Ох. Значит, не совсем твой день?"
+],
+[
+"B",
+"You could say that. And the boss wants the report by ten.",
+"Можно и так сказать. А начальник хочет отчёт к десяти."
+],
+[
+"A",
+"Well, I fixed the printer last week. I'm a bit of a genius, you know.",
+"Ну, я чинил этот принтер на прошлой неделе. Я, знаешь, немножко гений."
+],
+[
+"B",
+"Yeah, right. But please, genius, help me!",
+"Ну да, конечно. Но, пожалуйста, гений, помоги!"
+]
+],
+"q": [
+[
+"Что значит 'Oh, brilliant' у B?",
+"Всё плохо|Всё отлично|Он рад автобусу",
+0,
+"I missed the bus, spilled coffee…"
+],
+[
+"Что сломалось?",
+"Принтер|Телефон|Компьютер",
+0,
+"now the printer's broken"
+],
+[
+"Как B реагирует на 'I'm a bit of a genius'?",
+"Не верит, но просит помощи|Восхищается|Обижается",
+0,
+"Yeah, right. But please, genius, help me!"
+]
+]
+},
+"s": [
+[
+"Thanks a lot!",
+"Спасибо, удружил!",
+"Thanks a million!"
+],
+[
+"That was a bit of an understatement.",
+"Это было мягко сказано.",
+"That was quite an understatement."
+],
+[
+"Can't you take a joke?",
+"Шуток не понимаешь?",
+"Can't you take a joke at all?"
+]
+],
+"speak": [
+[
+"React sarcastically: your train is cancelled.",
+"Отреагируйте с сарказмом: ваш поезд отменили.",
+"Oh, perfect. Just what I needed on a Monday morning."
+],
+[
+"Describe a disaster with British understatement.",
+"Опишите катастрофу с британским преуменьшением.",
+"We had a bit of a problem with the wedding cake — it was slightly on the floor."
+]
+],
+"writeTask": "Напишите короткую юмористическую историю (6–8 предложений) о неудачном дне, используя иронию и преуменьшение: not exactly, a bit of, just what I needed."
+},
+{
+"id": 1038,
+"world": "c1",
+"en": "Gonna, wanna, dunno",
+"ru": "Связная речь и акценты",
+"topic": "Живое произношение",
+"goal": "Понимать быструю речь: связывание, выпадение звуков, gonna/wanna/dunno, разные акценты",
+"task": "Понять быстрые разговорные фразы и рассказать о своём акценте",
+"can": [
+"Слышу связывание и выпадение звуков: next_day → «нексдэй», want to → wanna",
+"Понимаю разговорные сокращения gonna, wanna, gotta, dunno, lemme — и знаю, где их нельзя писать",
+"Различаю на слух британский, американский, австралийский и шотландский акценты"
+],
+"w": [
+[
+"gonna",
+"ˈɡɒnə",
+"ˈɡɑːnə",
+"= going to (собираться)",
+"I'm gonna call her.",
+"Я собираюсь ей позвонить."
+],
+[
+"wanna",
+"ˈwɒnə",
+"ˈwɑːnə",
+"= want to (хотеть)",
+"Do you wanna come?",
+"Хочешь пойти?"
+],
+[
+"gotta",
+"ˈɡɒtə",
+"ˈɡɑːtə",
+"= have got to (нужно)",
+"I gotta go.",
+"Мне пора."
+],
+[
+"dunno",
+"dəˈnəʊ",
+"dəˈnoʊ",
+"= don't know",
+"I dunno where he is.",
+"Не знаю, где он."
+],
+[
+"lemme",
+"ˈlemi",
+"",
+"= let me",
+"Lemme see.",
+"Дай посмотрю."
+],
+[
+"linking",
+"ˈlɪŋkɪŋ",
+"",
+"связывание слов",
+"Linking makes speech sound fast.",
+"Из-за связывания речь звучит быстро."
+],
+[
+"accent",
+"ˈæksənt",
+"ˈæksent",
+"акцент",
+"She has a Scottish accent.",
+"У неё шотландский акцент."
+],
+[
+"fluent",
+"ˈfluːənt",
+"",
+"беглый",
+"He's fluent in three languages.",
+"Он свободно говорит на трёх языках."
+],
+[
+"mumble",
+"ˈmʌmbl",
+"",
+"бормотать",
+"Don't mumble — speak up!",
+"Не бормочи — говори громче!"
+],
+[
+"catch",
+"kætʃ",
+"",
+"расслышать, уловить",
+"Sorry, I didn't catch that.",
+"Простите, не расслышал."
+]
+],
+"p": {
+"t": "Связная речь: связывание, выпадение и уподобление",
+"ipa": "‿",
+"html": "<p>В быстрой речи слова сливаются. Три главных процесса:</p><p>1. <b>Связывание</b>: согласный + гласный — <i>an‿apple</i> → «энэпл», <i>pick‿it‿up</i> → «пикитап».</p><p>2. <b>Выпадение</b>: t и d между согласными пропадают — <i>nex(t) day, las(t) week, han(d)bag</i>.</p><p>3. <b>Уподобление</b>: звуки меняются под соседей — <i>don't you</i> → «доунчу», <i>did you</i> → «диджу», <i>would you</i> → «вуджу».</p><p><button class='btn sm teal' type='button' data-say=\"Did you see him last week? I dunno, lemme check.\">▶ Did you see him last week? I dunno, lemme check.</button></p>",
+"ukus": "в американском t между гласными звучит как быстрое d: water → «уо́дэр», better → «бэ́дэр»; в британском (и особенно в Лондоне) t часто заменяют гортанной смычкой: wa'er, be'er.",
+"pairs": [
+[
+"want to",
+"wanna"
+],
+[
+"going to",
+"gonna"
+],
+[
+"don't know",
+"dunno"
+]
+],
+"drill": [
+"next day",
+"last week",
+"pick it up",
+"Did you see it?",
+"I dunno, lemme check."
+]
+},
+"g": {
+"t": "Разговорные сокращения и акценты",
+"html": "<p>В живой речи и песнях вы постоянно слышите сокращения. Их нужно <b>понимать</b>, а говорить — по ситуации.</p><table><tr><th>Пишем</th><th>Слышим</th><th>Пример</th></tr><tr><td>going to</td><td><b>gonna</b></td><td><i>I'm gonna be late.</i></td></tr><tr><td>want to / wants to</td><td><b>wanna / wantsta</b></td><td><i>I wanna go home.</i></td></tr><tr><td>have got to / got to</td><td><b>gotta</b></td><td><i>I've gotta go.</i></td></tr><tr><td>don't know</td><td><b>dunno</b></td><td><i>Dunno, ask Tom.</i></td></tr><tr><td>let me / give me</td><td><b>lemme / gimme</b></td><td><i>Gimme a sec.</i></td></tr><tr><td>kind of / sort of</td><td><b>kinda / sorta</b></td><td><i>It's kinda cold.</i></td></tr></table><div class='why'><b>Важно:</b> <i>gonna</i> заменяет только <i>going to</i> + глагол. <i>I'm going to London</i> (место) → нельзя <s>I'm gonna London</s>. И <b>никогда</b> не пишите эти формы в официальном письме или эссе.</div><p class='brk'><b>Акценты:</b> британский (RP) — без r после гласной (car /kɑː/); американский — r звучит (car /kɑːr/), t → d (water); австралийский — day звучит почти как «дай»; шотландский — раскатистое r и «у» в house.</p>",
+"tasks": [
+[
+"c",
+"'I'm gonna call you later' means…",
+"I'm going to call you later|I'm calling you now|I called you earlier",
+0,
+"<b>gonna</b> = going to."
+],
+[
+"c",
+"'Dunno' means…",
+"I don't know|I don't want|Don't go",
+0,
+"<b>dunno</b> = don't know."
+],
+[
+"c",
+"Where can you NOT use 'gonna'?",
+"I'm gonna the cinema tonight.|I'm gonna watch a film.|It's gonna rain.",
+0,
+"<b>gonna</b> только перед глаголом, не перед местом."
+],
+[
+"c",
+"'I gotta go' means…",
+"I have to go|I want to go|I've already gone",
+0,
+"<b>gotta</b> = have got to."
+],
+[
+"c",
+"In which situation is 'wanna' fine?",
+"texting a friend|a job application|an academic essay",
+0,
+"Только неформально."
+],
+[
+"c",
+"In fast speech, 'next day' usually sounds like…",
+"nex day|next a day|nexted day",
+0,
+"Выпадение t между согласными."
+],
+[
+"c",
+"'Did you' in fast speech often sounds like…",
+"didju (/dɪdʒə/)|did-yoo-oo|dit you",
+0,
+"Уподобление: d + y → /dʒ/."
+],
+[
+"c",
+"In which accent is the r in 'car' clearly pronounced?",
+"American|Standard British (RP)|Both equally",
+0,
+"Американский — ротический."
+],
+[
+"t",
+"Простите, я не расслышал.",
+"Sorry, I didn't catch that.|Sorry, I didn't catch it.|Sorry, I didn't hear that.|Sorry, I didn't quite catch that.",
+"<b>I didn't catch that</b>."
+],
+[
+"t",
+"Перепишите официально: I wanna go home.",
+"I want to go home.|I would like to go home.|I'd like to go home.",
+"<b>wanna</b> → want to."
+],
+[
+"b",
+"Lemme check — I dunno what time it starts.",
+"Дай проверю — не знаю, во сколько начало.",
+"<b>lemme</b> = let me, <b>dunno</b> = don't know."
+]
+]
+},
+"d": {
+"t": "Шотландский коллега",
+"l": [
+[
+"A",
+"Did you understand what Callum said in the meeting?",
+"Ты понял, что Каллум сказал на встрече?"
+],
+[
+"B",
+"Not really. His accent's quite strong, and he kinda mumbles.",
+"Не очень. У него сильный акцент, и он как бы бормочет."
+],
+[
+"A",
+"He said he's gonna send the figures by Friday.",
+"Он сказал, что пришлёт цифры к пятнице."
+],
+[
+"B",
+"Ah, OK. I thought he said he wanted to go to Florida!",
+"А, понятно. Мне показалось, он сказал, что хочет во Флориду!"
+],
+[
+"A",
+"Ha! Next time, just say 'Sorry, I didn't catch that.'",
+"Ха! В следующий раз просто скажи: «Простите, не расслышал»."
+],
+[
+"B",
+"I will. I dunno why I didn't.",
+"Скажу. Не знаю, почему не сказал."
+]
+],
+"q": [
+[
+"Почему B не понял Каллума?",
+"Сильный акцент и бормотание|Он говорил по-шотландски|Было шумно",
+0,
+"His accent's quite strong, and he kinda mumbles."
+],
+[
+"Что на самом деле сказал Каллум?",
+"Пришлёт цифры к пятнице|Поедет во Флориду|Уходит из компании",
+0,
+"he's gonna send the figures by Friday"
+],
+[
+"Что советует A?",
+"Сказать «Sorry, I didn't catch that»|Выучить шотландский|Написать письмо",
+0,
+"just say 'Sorry, I didn't catch that.'"
+]
+]
+},
+"s": [
+[
+"I'm gonna be late.",
+"Я опоздаю.",
+"I'm going to be late."
+],
+[
+"Gimme a sec.",
+"Секунду.",
+"Give me a second."
+],
+[
+"Sorry, could you say that again?",
+"Простите, повторите, пожалуйста.",
+"Sorry, could you repeat that?"
+]
+],
+"speak": [
+[
+"Say three sentences as you would in fast, casual speech.",
+"Скажите три фразы так, как в быстрой разговорной речи.",
+"I'm gonna grab a coffee. Wanna come? I dunno what time I'll be back."
+],
+[
+"Describe your own accent in English and how you'd like to sound.",
+"Опишите свой акцент в английском и как вы хотите звучать.",
+"I have a slight Russian accent — I roll my r's. I'd like to sound clear rather than perfectly British or American."
+]
+],
+"writeTask": "Перепишите неформальное сообщение друга официальным стилем (5–6 предложений), заменив gonna, wanna, gotta, dunno и kinda полными формами."
+},
+{
+"id": 1039,
+"world": "c1",
+"en": "Get vs obtain",
+"ru": "Разговорное и формальное",
+"topic": "Регистр",
+"goal": "Переключаться между разговорным и формальным стилем: get → obtain, find out → discover, kids → children",
+"task": "Пересказать одну новость дважды: другу в чате и в официальном письме",
+"can": [
+"Заменяю разговорные слова и фразовые глаголы формальными синонимами",
+"Убираю в официальном тексте сокращения, маркеры и расплывчатые слова",
+"Понимаю, когда формальный стиль в разговоре звучит холодно или смешно"
+],
+"w": [
+[
+"obtain",
+"əbˈteɪn",
+"",
+"получать (офиц.)",
+"You must obtain a visa.",
+"Вы должны получить визу."
+],
+[
+"discover",
+"dɪˈskʌvə",
+"dɪˈskʌvər",
+"обнаружить (офиц.)",
+"We discovered an error.",
+"Мы обнаружили ошибку."
+],
+[
+"require",
+"rɪˈkwaɪə",
+"rɪˈkwaɪər",
+"требовать, нуждаться (офиц.)",
+"Further information is required.",
+"Требуется дополнительная информация."
+],
+[
+"purchase",
+"ˈpɜːtʃəs",
+"ˈpɝːtʃəs",
+"покупать; покупка (офиц.)",
+"Tickets can be purchased online.",
+"Билеты можно приобрести онлайн."
+],
+[
+"commence",
+"kəˈmens",
+"",
+"начинать(ся) (офиц.)",
+"The ceremony will commence at noon.",
+"Церемония начнётся в полдень."
+],
+[
+"assist",
+"əˈsɪst",
+"",
+"помогать (офиц.)",
+"How may I assist you?",
+"Чем могу помочь?"
+],
+[
+"regarding",
+"rɪˈɡɑːdɪŋ",
+"rɪˈɡɑːrdɪŋ",
+"относительно",
+"I am writing regarding your order.",
+"Пишу относительно вашего заказа."
+],
+[
+"register",
+"ˈredʒɪstə",
+"ˈredʒɪstər",
+"регистр, стиль речи",
+"Choose the right register.",
+"Выбирайте правильный стиль."
+],
+[
+"colloquial",
+"kəˈləʊkwiəl",
+"kəˈloʊkwiəl",
+"разговорный",
+"'Kids' is colloquial.",
+"«Kids» — разговорное слово."
+],
+[
+"sufficient",
+"səˈfɪʃnt",
+"",
+"достаточный (офиц.)",
+"There is not sufficient evidence.",
+"Недостаточно доказательств."
+]
+],
+"p": {
+"t": "Ударение в латинских словах",
+"ipa": "ˈ",
+"html": "<p>Формальные слова часто латинского происхождения, и ударение в них не на первом слоге: <i>ob<b>TAIN</b>, dis<b>COV</b>er, re<b>QUIRE</b>, com<b>MENCE</b>, as<b>SIST</b></i>. Но <i><b>PUR</b>chase</i> — на первый.</p><p><button class='btn sm teal' type='button' data-say=\"We discovered that further assistance is required.\">▶ We discovered that further assistance is required.</button></p><p>В формальной речи говорят медленнее и чётче: без сокращений (<i>we are</i>, а не <i>we're</i>) и без проглатывания звуков.</p>",
+"ukus": "regarding: UK /rɪˈɡɑːdɪŋ/, US /rɪˈɡɑːrdɪŋ/; purchase в обоих — с ударением на первый слог, окончание /əs/, не «чейз».",
+"pairs": [
+[
+"purchase",
+"purchased"
+],
+[
+"assist",
+"assistant"
+],
+[
+"require",
+"requirement"
+]
+],
+"drill": [
+"obtain",
+"discover",
+"purchase",
+"Further information is required.",
+"How may I assist you?"
+]
+},
+"g": {
+"t": "Регистр: разговорный и формальный",
+"html": "<p><b>Регистр</b> — уровень формальности. Носитель C1 умеет сказать одно и то же по-разному: другу и в официальном письме.</p><table><tr><th>Разговорное</th><th>Формальное</th></tr><tr><td>get</td><td>obtain, receive</td></tr><tr><td>find out</td><td>discover, establish</td></tr><tr><td>buy</td><td>purchase</td></tr><tr><td>start</td><td>commence, begin</td></tr><tr><td>help</td><td>assist</td></tr><tr><td>need</td><td>require</td></tr><tr><td>enough</td><td>sufficient</td></tr><tr><td>kids</td><td>children</td></tr><tr><td>a lot of</td><td>a considerable number / amount of</td></tr><tr><td>about (your order)</td><td>regarding, concerning</td></tr></table><div class='why'><b>Ещё признаки формального стиля:</b> нет сокращений (<i>do not</i>), нет маркеров (<i>anyway, by the way</i>), больше пассива (<i>It was decided…</i>) и существительных (<i>the purchase of tickets</i>).</div><p class='brk'>Формальное слово в бытовом разговоре звучит смешно: <i>Shall we commence eating?</i> вместо <i>Shall we start?</i></p>",
+"tasks": [
+[
+"c",
+"Formal: 'Tickets can be ___ online.' (buy)",
+"purchased|bought up|got",
+0,
+"buy → <b>purchase</b>."
+],
+[
+"c",
+"Formal: 'We ___ an error in the invoice.' (found out)",
+"discovered|found out about|figured out",
+0,
+"find out → <b>discover</b>."
+],
+[
+"c",
+"Formal: 'Further information is ___.' (needed)",
+"required|wanted|gotta have",
+0,
+"need → <b>require</b>."
+],
+[
+"c",
+"Formal: 'How may I ___ you?' (help)",
+"assist|help out|give a hand",
+0,
+"help → <b>assist</b>."
+],
+[
+"c",
+"Formal: 'I am writing ___ your application.' (about)",
+"regarding|about the|on about",
+0,
+"about → <b>regarding</b>."
+],
+[
+"c",
+"Informal: 'The ceremony will commence at noon.' →",
+"It's gonna start at twelve.|It shall begin at noon.|It will be commencing at noon.",
+0,
+"Разговорно: start, сокращения."
+],
+[
+"c",
+"Which sentence is formal?",
+"There is not sufficient evidence.|There isn't enough proof.|There's not loads of proof.",
+0,
+"sufficient, без сокращений."
+],
+[
+"c",
+"Which word is colloquial?",
+"kids|children|offspring",
+0,
+"<b>kids</b> — разговорное."
+],
+[
+"t",
+"Перепишите формально: We need more time.",
+"We require more time.|We require additional time.|Additional time is required.|More time is required.|We require further time.",
+"need → <b>require</b>."
+],
+[
+"t",
+"Перепишите формально: You have to get a visa.",
+"You must obtain a visa.|A visa must be obtained.|You are required to obtain a visa.",
+"get → <b>obtain</b>, have to → must."
+],
+[
+"b",
+"Applicants are required to submit sufficient evidence.",
+"Заявители должны предоставить достаточные доказательства.",
+"Формальный стиль: <b>required</b>, <b>sufficient</b>."
+]
+]
+},
+"d": {
+"t": "Одна новость — два стиля",
+"l": [
+[
+"A",
+"Hey, did you find out about the conference?",
+"Привет, узнал насчёт конференции?"
+],
+[
+"B",
+"Yeah, it's gonna start at nine, and we've gotta get our badges first.",
+"Ага, начнётся в девять, и сначала надо получить бейджи."
+],
+[
+"A",
+"Cool. And how would the official email put it?",
+"Круто. А как это написано в официальном письме?"
+],
+[
+"B",
+"'The conference will commence at 9 a.m. Participants are required to obtain their badges upon arrival.'",
+"«Конференция начнётся в 9 утра. Участникам необходимо получить бейджи по прибытии»."
+],
+[
+"A",
+"Ha! Same thing, totally different feel.",
+"Ха! То же самое, а ощущение совсем другое."
+],
+[
+"B",
+"Exactly. That's register for you.",
+"Именно. Вот это и есть регистр."
+]
+],
+"q": [
+[
+"Во сколько начинается конференция?",
+"В 9 утра|В 10 утра|В полдень",
+0,
+"it's gonna start at nine"
+],
+[
+"Что нужно сделать сначала?",
+"Получить бейджи|Купить билеты|Зарегистрироваться онлайн",
+0,
+"we've gotta get our badges first"
+],
+[
+"Какое формальное слово заменяет 'get'?",
+"obtain|commence|require",
+0,
+"required to obtain their badges"
+]
+]
+},
+"s": [
+[
+"Please do not hesitate to contact us.",
+"Пожалуйста, не стесняйтесь связаться с нами.",
+"Please feel free to contact us."
+],
+[
+"We regret any inconvenience.",
+"Сожалеем о неудобствах.",
+"We apologise for any inconvenience."
+],
+[
+"Shall we get started?",
+"Начнём?",
+"Shall we start?"
+]
+],
+"speak": [
+[
+"Tell a friend (informally) that your flight was cancelled.",
+"Расскажите другу неформально, что ваш рейс отменили.",
+"Ugh, they cancelled my flight! I've gotta find another one, and I dunno if I'll make it."
+],
+[
+"Say the same thing formally, as an airline announcement.",
+"Скажите то же самое официально, как объявление авиакомпании.",
+"We regret to inform passengers that flight 207 has been cancelled. Alternative arrangements will be provided."
+]
+],
+"writeTask": "Напишите одну новость дважды: сообщение другу (3–4 предложения) и официальное письмо (4–5 предложений) с формальными словами из урока."
+},
+{
+"id": 1040,
+"world": "c1",
+"en": "So there I was…",
+"ru": "Живой рассказ: итог модуля",
+"topic": "Рассказ",
+"goal": "Рассказывать истории как носитель: So there I was…, настоящее время в рассказе, he goes / I was like, кульминация и развязка",
+"task": "Рассказать смешную историю из жизни, используя всё из модуля",
+"can": [
+"Строю рассказ: завязка, нарастание, кульминация, развязка",
+"Использую живые приёмы: настоящее время в рассказе, he goes / I was like, So there I was…",
+"Удерживаю слушателя: you'll never guess…, to cut a long story short, anyway"
+],
+"w": [
+[
+"anecdote",
+"ˈænɪkdəʊt",
+"ˈænɪkdoʊt",
+"забавная история из жизни",
+"He told a funny anecdote.",
+"Он рассказал забавную историю."
+],
+[
+"so there I was",
+"ˌsəʊ ˈðeər aɪ wɒz",
+"ˌsoʊ ˈðer aɪ wʌz",
+"и вот стою я…",
+"So there I was, in my pyjamas, locked out.",
+"И вот стою я в пижаме, а дверь захлопнулась."
+],
+[
+"you'll never guess",
+"juːl ˌnevə ˈɡes",
+"juːl ˌnevər ˈɡes",
+"ни за что не угадаешь",
+"You'll never guess who I met!",
+"Ни за что не угадаешь, кого я встретил!"
+],
+[
+"to cut a long story short",
+"tə ˌkʌt ə ˌlɒŋ ˌstɔːri ˈʃɔːt",
+"tə ˌkʌt ə ˌlɔːŋ ˌstɔːri ˈʃɔːrt",
+"короче говоря",
+"To cut a long story short, we got married.",
+"Короче говоря, мы поженились."
+],
+[
+"all of a sudden",
+"ˌɔːl əv ə ˈsʌdn",
+"",
+"вдруг",
+"All of a sudden, the lights went out.",
+"Вдруг погас свет."
+],
+[
+"it turned out",
+"ɪt ˌtɜːnd ˈaʊt",
+"ɪt ˌtɝːnd ˈaʊt",
+"оказалось",
+"It turned out he was her brother.",
+"Оказалось, что он её брат."
+],
+[
+"punchline",
+"ˈpʌntʃlaɪn",
+"",
+"соль шутки, развязка",
+"I forgot the punchline.",
+"Я забыл, чем шутка заканчивается."
+],
+[
+"he goes",
+"hiː ˈɡəʊz",
+"hiː ˈɡoʊz",
+"он такой (говорит)",
+"And he goes, 'Who are you?'",
+"А он такой: «Ты кто?»"
+],
+[
+"I was like",
+"aɪ wəz ˈlaɪk",
+"",
+"а я такой",
+"I was like, 'No way!'",
+"А я такой: «Не может быть!»"
+],
+[
+"embarrassing",
+"ɪmˈbærəsɪŋ",
+"",
+"неловкий, стыдный",
+"It was so embarrassing.",
+"Это было так неловко."
+]
+],
+"p": {
+"t": "Голос рассказчика: темп, паузы, высота",
+"ipa": "| ↗ ↘",
+"html": "<p>Хороший рассказчик играет голосом: <b>замедляется и делает паузу</b> перед кульминацией, а реплики героев говорит другим голосом.</p><p><button class='btn sm teal' type='button' data-say=\"So there I was, | standing at the door, | when all of a sudden… | it opened.\">▶ So there I was, | standing at the door, | when all of a sudden… | it opened.</button></p><p>Перед развязкой голос часто <b>поднимается</b> и замирает: <i>and guess who it was? ↗ |</i> — потом ответ с падением: <i>my <b>BOSS</b>. ↘</i></p>",
+"ukus": "he goes и I was like звучат и в Британии, и в США; в американском чаще ещё and I'm like…, в британском — and I'm all…",
+"pairs": [
+[
+"goes",
+"go's"
+],
+[
+"like",
+"liked"
+],
+[
+"there",
+"their"
+]
+],
+"drill": [
+"So there I was…",
+"You'll never guess what happened.",
+"All of a sudden…",
+"It turned out…",
+"To cut a long story short…"
+]
+},
+"g": {
+"t": "Как рассказывать истории",
+"html": "<p>Живой рассказ строится по схеме, а грамматика помогает сделать его ярким.</p><table><tr><th>Часть</th><th>Фразы</th></tr><tr><td>завязка, интрига</td><td><i>You'll never guess what happened. / Did I tell you about…?</i></td></tr><tr><td>фон (Past Continuous)</td><td><i>I <b>was waiting</b> for the bus, it <b>was raining</b>…</i></td></tr><tr><td>события (Past Simple)</td><td><i>Then a man <b>came</b> up to me…</i></td></tr><tr><td>кульминация</td><td><i>So there I was… / All of a sudden… / And then…</i></td></tr><tr><td>развязка</td><td><i>It turned out (that)… / To cut a long story short…</i></td></tr><tr><td>реакция слушателя</td><td><i>No way! / You're kidding! / What happened next?</i></td></tr></table><div class='why'><b>Живые приёмы:</b> <b>настоящее время</b> в рассказе о прошлом, чтобы было «прямо сейчас»: <i>So I'm standing there, and this guy comes up to me…</i> Пересказ реплик: <b>he goes / she says / I was like</b> + прямая речь.</div><p class='brk'>Всё это — разговорный стиль. В письменном рассказе или эссе вместо <i>he goes</i> — <i>he said</i>, вместо <i>I was like</i> — <i>I replied</i>.</p>",
+"tasks": [
+[
+"c",
+"I ___ for the bus when I saw her.",
+"was waiting|waited|have waited",
+0,
+"Фон → <b>Past Continuous</b>."
+],
+[
+"c",
+"All of a ___, the lights went out.",
+"sudden|suddenly|sudden time",
+0,
+"<b>all of a sudden</b>."
+],
+[
+"c",
+"It turned ___ that he was her brother.",
+"out|up|over",
+0,
+"<b>It turned out</b>."
+],
+[
+"c",
+"To cut a long story ___, we missed the flight.",
+"short|shorter|small",
+0,
+"<b>to cut a long story short</b>."
+],
+[
+"c",
+"In a live story: 'So I'm standing there, and this guy ___ up to me.'",
+"comes|came|has come",
+0,
+"Настоящее время в рассказе: <b>comes</b>."
+],
+[
+"c",
+"'And he goes, \"Who are you?\"' — 'he goes' means…",
+"he says|he leaves|he walks",
+0,
+"<b>he goes</b> = he says (разг.)."
+],
+[
+"c",
+"Which is a good listener reaction?",
+"No way! What happened next?|I see. Goodbye.|That is incorrect.",
+0,
+"Живая реакция поддерживает рассказ."
+],
+[
+"c",
+"In a written story, 'I was like, \"No way!\"' should become…",
+"I replied, \"No way!\"|I was like no way.|I goes, \"No way!\"",
+0,
+"В письме — <b>I replied / I said</b>."
+],
+[
+"t",
+"Ни за что не угадаешь, кого я встретил!",
+"You'll never guess who I met!|You will never guess who I met!|You'll never guess who I saw!",
+"<b>You'll never guess</b>…"
+],
+[
+"t",
+"Оказалось, что магазин закрыт.",
+"It turned out that the shop was closed.|It turned out the shop was closed.|It turned out that the store was closed.|It turned out the store was closed.",
+"<b>It turned out</b> (that)…"
+],
+[
+"b",
+"So there I was, locked out in my pyjamas.",
+"И вот стою я в пижаме перед захлопнувшейся дверью.",
+"<b>So there I was</b>…"
+]
+]
+},
+"d": {
+"t": "История с ключами",
+"l": [
+[
+"A",
+"You'll never guess what happened to me this morning.",
+"Ни за что не угадаешь, что со мной было утром."
+],
+[
+"B",
+"Go on!",
+"Рассказывай!"
+],
+[
+"A",
+"So I go out to get the post, in my pyjamas, and the door slams behind me. So there I was, locked out.",
+"Выхожу я забрать почту, в пижаме, и дверь за мной захлопывается. И вот стою я — не попасть домой."
+],
+[
+"B",
+"No way! What did you do?",
+"Да ладно! И что ты сделал?"
+],
+[
+"A",
+"I knocked on my neighbour's door, and he goes, 'Nice outfit!' I was like, 'Just give me your phone, please.'",
+"Постучал к соседу, а он такой: «Классный наряд!» А я такой: «Просто дай телефон, пожалуйста»."
+],
+[
+"B",
+"Ha! And then?",
+"Ха! А дальше?"
+]
+],
+"q": [
+[
+"Почему A оказался за дверью?",
+"Дверь захлопнулась, когда он вышел за почтой|Потерял ключи в парке|Сосед запер дверь",
+0,
+"the door slams behind me"
+],
+[
+"Во что был одет A?",
+"В пижаму|В костюм|В спортивную форму",
+0,
+"in my pyjamas"
+],
+[
+"Что сказал сосед?",
+"«Классный наряд!»|«Ты кто?»|«Заходи»",
+0,
+"he goes, 'Nice outfit!'"
+]
+]
+},
+"s": [
+[
+"To cut a long story short, it all worked out.",
+"Короче говоря, всё обошлось.",
+"Long story short, it all worked out."
+],
+[
+"You're kidding!",
+"Да ты шутишь!",
+"You're joking!"
+],
+[
+"It was so embarrassing.",
+"Это было так неловко.",
+"It was really embarrassing."
+]
+],
+"speak": [
+[
+"Tell a funny or embarrassing story from your life, using 'So there I was…' and 'It turned out…'.",
+"Расскажите смешную или неловкую историю из жизни с «So there I was…» и «It turned out…».",
+"Last summer I was waiting for a friend at the airport. So there I was, holding a sign with his name, when it turned out he'd landed the day before!"
+],
+[
+"React to a friend's story as a good listener.",
+"Отреагируйте на историю друга как хороший слушатель.",
+"No way! You're kidding! What happened next?"
+]
+],
+"writeTask": "Напишите забавную историю из жизни (8–10 предложений) для блога: завязка, Past Continuous для фона, кульминация, It turned out… и 3–4 элемента из модуля (фразовые глаголы, идиомы, маркеры, преуменьшение)."
 }
 ];

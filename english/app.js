@@ -363,7 +363,10 @@
     4: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.35' d='M6 1h1v7H6zM7 2h3v4H7zM2 8h10v1H2zM3 9h8v1H3z'/%3E%3Cpath fill='%232266b8' fill-opacity='.4' d='M0 11h24v1H0zM16 10h2v1h-2zM20 10h2v1h-2z'/%3E%3C/svg%3E",
     5: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.3' d='M2 3h1v1H2zM4 3h1v1H4zM6 3h1v1H6zM2 4h5v8H2zM9 6h7v6H9zM9 5h1v1H9zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM18 4h3v8h-3z'/%3E%3Cpath fill='%23ffd23f' d='M11 9h3v3h-3z'/%3E%3C/svg%3E"
   };
-  SCENERY[6] = SCENERY[3]; SCENERY[7] = SCENERY[2];
+  SCENERY[6] = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232e6b3a' fill-opacity='.4' d='M4 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM13 3h1v1h-1zM16 3h1v1h-1zM1 4h7v1h-7zM14 4h1v1h-1zM17 4h1v1h-1zM2 5h5v1h-5zM13 5h1v1h-1zM16 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM2 7h5v1h-5zM12 7h6v1h-6zM2 8h2v1h-2zM5 8h2v1h-2zM12 8h6v1h-6zM19 8h2v1h-2zM2 9h2v1h-2zM5 9h2v1h-2zM12 9h6v1h-6zM20 9h1v1h-1zM2 10h2v1h-2zM5 10h2v1h-2zM12 10h6v1h-6zM19 10h2v1h-2zM2 11h2v1h-2zM5 11h2v1h-2zM13 11h4v1h-4z'/%3E%3Cpath fill='%23ffd23f' d='M20 0h2v1h-2zM19 1h4v1h-4zM20 2h2v1h-2zM3 6h1v1h-1zM5 6h1v1h-1z'/%3E%3C/svg%3E";
+  SCENERY[7] = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%237a3b1f' fill-opacity='.35' d='M0 1h9v1h-9zM16 1h5v1h-5zM1 2h7v1h-7zM17 2h1v1h-1zM19 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM18 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM16 7h5v1h-5zM1 8h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h2v1h-2zM0 10h9v1h-9zM10 10h3v1h-3zM0 11h9v1h-9zM10 11h4v1h-4z'/%3E%3Cpath fill='%23ffd23f' d='M18 2h1v1h-1zM17 6h3v1h-3z'/%3E%3C/svg%3E";
+  // Модули курса C1: свои картинки, как у миров основной карты
+  var SCENERY_C1 = ["data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.3' d='M3 1h4v1h-4zM2 2h1v1h-1zM7 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM14 3h7v1h-7zM1 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM14 5h2v1h-2zM19 5h2v1h-2zM2 6h1v1h-1zM7 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM3 7h4v1h-4zM14 7h7v1h-7zM7 8h2v1h-2zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM8 9h2v1h-2zM9 10h2v1h-2zM10 11h1v1h-1z'/%3E%3Cpath fill='%23ffd23f' d='M3 3h2v1h-2zM3 4h1v1h-1zM17 5h1v1h-1z'/%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.3' d='M5 0h1v1h-1zM3 1h5v1h-5zM1 2h9v1h-9zM17 2h7v1h-7zM0 3h11v1h-11zM18 3h5v1h-5zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM19 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM19 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM0 10h11v1h-11zM0 11h11v1h-11z'/%3E%3Cpath fill='%23ffd23f' d='M20 4h1v1h-1zM20 5h1v1h-1z'/%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.3' d='M2 0h2v1h-2zM2 1h2v1h-2zM9 1h3v1h-3zM1 2h4v1h-4zM9 2h3v1h-3zM1 3h1v1h-1zM3 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM1 4h4v1h-4zM9 4h3v1h-3zM18 4h2v1h-2zM1 5h1v1h-1zM3 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM16 5h6v1h-6zM1 6h4v1h-4zM9 6h3v1h-3zM16 6h1v1h-1zM21 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM16 7h6v1h-6zM1 8h4v1h-4zM6 8h2v1h-2zM9 8h3v1h-3zM16 8h1v1h-1zM21 8h1v1h-1zM1 9h4v1h-4zM6 9h2v1h-2zM9 9h3v1h-3zM16 9h1v1h-1zM21 9h1v1h-1zM1 10h4v1h-4zM6 10h2v1h-2zM9 10h3v1h-3zM16 10h6v1h-6zM1 11h4v1h-4zM6 11h2v1h-2zM9 11h3v1h-3z'/%3E%3Cpath fill='%23ffd23f' d='M2 3h1v1h-1zM4 3h1v1h-1zM10 3h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM10 7h1v1h-1zM18 8h2v1h-2z'/%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.3' d='M1 1h7v1h-7zM18 1h2v1h-2zM0 2h1v1h-1zM8 2h1v1h-1zM17 2h4v1h-4zM0 3h1v1h-1zM8 3h1v1h-1zM17 3h4v1h-4zM0 4h1v1h-1zM8 4h1v1h-1zM17 4h4v1h-4zM1 5h3v1h-3zM5 5h3v1h-3zM16 5h1v1h-1zM18 5h2v1h-2zM21 5h1v1h-1zM3 6h2v1h-2zM16 6h1v1h-1zM21 6h1v1h-1zM3 7h1v1h-1zM17 7h4v1h-4zM19 8h1v1h-1zM18 9h3v1h-3z'/%3E%3Cpath fill='%23ffd23f' d='M2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1z'/%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.3' d='M18 0h1v1h-1zM21 0h1v1h-1zM19 1h2v1h-2zM1 2h8v1h-8zM16 2h8v1h-8zM1 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM16 3h1v1h-1zM23 3h1v1h-1zM1 4h1v1h-1zM6 4h3v1h-3zM16 4h1v1h-1zM23 4h1v1h-1zM1 5h1v1h-1zM8 5h1v1h-1zM16 5h1v1h-1zM23 5h1v1h-1zM1 6h1v1h-1zM3 6h4v1h-4zM8 6h1v1h-1zM16 6h8v1h-8zM1 7h1v1h-1zM8 7h1v1h-1zM17 7h1v1h-1zM22 7h1v1h-1zM1 8h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM1 9h1v1h-1zM8 9h1v1h-1zM1 10h8v1h-8z'/%3E%3Cpath fill='%23ffd23f' d='M3 3h2v1h-2zM17 3h6v1h-6zM3 4h2v1h-2zM17 4h6v1h-6zM17 5h6v1h-6z'/%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232b2466' fill-opacity='.3' d='M2 1h8v1h-8zM14 1h5v1h-5zM0 2h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM19 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM11 3h2v1h-2zM20 3h1v1h-1zM1 4h2v1h-2zM9 4h2v1h-2zM12 4h1v1h-1zM20 4h1v1h-1zM3 5h6v1h-6zM12 5h1v1h-1zM20 5h1v1h-1zM4 6h4v1h-4zM13 6h1v1h-1zM19 6h1v1h-1zM5 7h2v1h-2zM14 7h5v1h-5zM5 8h2v1h-2zM3 9h6v1h-6zM3 10h6v1h-6z'/%3E%3Cpath fill='%23ffd23f' d='M3 2h6v1h-6zM16 2h1v1h-1zM3 3h6v1h-6zM16 3h1v1h-1zM3 4h6v1h-6zM16 4h3v1h-3z'/%3E%3C/svg%3E"];
   function viewHome(v) {
     var nx = nextLevel(), allDone = prog.done >= TOTAL, name = (LDC.profile().name || "").trim();
     var head = el("div", "city-head"); pageHead(head, "Главная", "Ваша учебная панель: продолжить урок, прогресс, серия, очки и быстрые ссылки. Все уровни — на странице «Карта уровней»."); v.appendChild(head);
@@ -1424,41 +1427,41 @@
     var c0 = card("Ваш прогресс в курсе C1"); c0.appendChild(statGrid([[nd + " / " + C1L.length, "уроков пройдено"], [C1L.reduce(function (a, L) { return a + (prog.passed[L.id] || 0); }, 0) + " ★", "звёзд"]])); c0.appendChild(meter(nd / Math.max(1, C1L.length) * 100));
     var nx = C1L.filter(function (L) { return !prog.passed[L.id]; })[0];
     var r0 = el("div", "row"); r0.appendChild(nx ? aBtn("#level-" + nx.id, (prog.resume[nx.id] ? "► Продолжить: " : "► ") + lvName(nx.id), "primary") : aBtn("#level-" + C1L[0].id, "► Повторить урок 1", "primary")); c0.appendChild(r0); v.appendChild(c0);
-    var n = 1;
+    // Модули — такие же карточки-миры, как на карте уровней основного курса
+    var n = 1, cnx = nx ? nx.id : 0, hwAll = [];
     (EN.c1 || []).forEach(function (m, mi) {
-      var from = n, to = n + m[4].length - 1, ready = !!LES(1000 + from);
-      var c = el("div", "card prog-mod" + (ready ? " ready open" : ""));
-      var hd = el("button", "prog-head"); hd.type = "button"; hd.setAttribute("aria-expanded", ready ? "true" : "false");
-      hd.innerHTML = "<span class='wk-num'>Модуль " + (mi + 1) + " · уроки " + from + "–" + to + "</span><b>" + esc(m[0]) + "</b><span class='cefr'>" + (ready ? "открыт" : m[1]) + "</span>";
-      c.appendChild(hd);
-      var body = el("div", "prog-body"); body.hidden = !ready;
-      var p1 = el("p"); p1.innerHTML = "<b>Вы сможете:</b> " + esc(m[2]); body.appendChild(p1);
-      var p2 = el("p"); p2.innerHTML = "<b>Грамматика и темы:</b> " + esc(m[3]); body.appendChild(p2);
-      if (ready) {
-        var t = el("div", "tiles");
-        for (var i = from; i <= to; i++) (function (id) {
-          var L = LES(id); if (!L) return;
-          var st = prog.passed[id] ? "★★★".slice(0, prog.passed[id]) + " · пройден" : isOpen(id) ? (prog.resume[id] ? "начат" : "открыт") : "откроется после урока " + (id - 1001);
-          if (isOpen(id)) t.appendChild(tileBtn(lvName(id) + ": " + L.en, L.ru + " · " + st, function () { location.hash = "#level-" + id; }, prog.passed[id] ? "passed" : ""));
-          else t.appendChild(tileBtn(lvName(id) + ": " + L.en, L.ru + " · " + st, null, "locked"));
-        })(1000 + i);
-        body.appendChild(t);
-        var hw = C1L.filter(function (L) { return L.id >= 1000 + from && L.id <= 1000 + to && (prog.passed[L.id] || CHECK()); });
-        if (hw.length) {
-          body.appendChild(el("h3", null, "Домашние задания"));
-          var th = el("div", "tiles");
-          hw.forEach(function (L) { var sc = (prog.hw || {})[L.id]; th.appendChild(tileBtn("ДЗ · " + lvLow(L.id) + ": " + L.en, sc != null ? "Лучший результат: " + sc + " / 100" : "Открыто", function () { S = hwSession(L.id); location.hash = "#train"; if (location.hash === "#train") route(); }, sc >= 80 ? "passed" : "")); });
-          body.appendChild(th);
-        }
-      } else {
-        var ol = el("ol", "prog-days"); ol.start = from;
-        m[4].forEach(function (x) { ol.appendChild(el("li", null, x)); });
-        body.appendChild(ol);
-      }
-      c.appendChild(body);
-      hd.addEventListener("click", function () { body.hidden = !body.hidden; hd.setAttribute("aria-expanded", String(!body.hidden)); c.classList.toggle("open", !body.hidden); });
-      v.appendChild(c); n = to + 1;
+      var from = n, to = n + m[4].length - 1, ls = [], soon = [];
+      for (var k = from; k <= to; k++) { if (LES(1000 + k)) ls.push(LES(1000 + k)); else soon.push([k, m[4][k - from]]); }
+      var u = card(null, "unit c1m" + (mi + 1)); u.style.setProperty("--scn", "url(\"" + SCENERY_C1[mi % SCENERY_C1.length] + "\")");
+      u.appendChild(el("span", "wk-num", "Модуль " + (mi + 1) + " · уроки " + from + "–" + to + (ls.length ? "" : " · скоро")));
+      u.appendChild(el("h3", null, m[0]));
+      u.appendChild(el("p", "wk-sub", m[2]));
+      var grid = el("div", "nodes");
+      ls.forEach(function (L) {
+        var passed = !!prog.passed[L.id], open = isOpen(L.id), st = passed ? "done" : !open ? "locked" : L.id === cnx ? "current" : "open", num = L.id - 1000;
+        var b = el("button", "node " + st); b.type = "button";
+        b.setAttribute("aria-label", lvName(L.id) + ": " + L.en + (st === "locked" ? " (закрыт)" : passed ? " (пройден, звёзд: " + prog.passed[L.id] + ")" : ""));
+        b.appendChild(el("span", "sq", passed ? "✓" : String(num)));
+        b.appendChild(el("span", "lbl", L.en));
+        if (passed) b.appendChild(el("span", "stars", "★★★".slice(0, prog.passed[L.id]) + "☆☆☆".slice(prog.passed[L.id])));
+        else if (st !== "locked" && prog.resume[L.id]) b.appendChild(el("span", "node-badge", "начат"));
+        b.addEventListener("click", function () { if (st === "locked") toast("Урок " + num + " откроется после урока " + (num - 1) + "."); else location.hash = "#level-" + L.id; });
+        grid.appendChild(b);
+        if (prog.passed[L.id] || CHECK()) hwAll.push(L);
+      });
+      soon.forEach(function (x) {
+        var b = el("button", "node locked soon"); b.type = "button"; b.setAttribute("aria-label", "Урок " + x[0] + ": " + x[1] + " (пишется)");
+        b.appendChild(el("span", "sq", String(x[0]))); b.appendChild(el("span", "lbl", x[1])); b.appendChild(el("span", "node-badge", "скоро"));
+        b.addEventListener("click", function () { toast("Урок " + x[0] + " ещё пишется и появится в следующих обновлениях."); });
+        grid.appendChild(b);
+      });
+      u.appendChild(grid); v.appendChild(u); n = to + 1;
     });
+    if (hwAll.length) {
+      var ch = card("Домашние задания C1"), th = el("div", "tiles");
+      hwAll.forEach(function (L) { var sc = (prog.hw || {})[L.id]; th.appendChild(tileBtn("ДЗ · " + lvLow(L.id) + ": " + L.en, sc != null ? "Лучший результат: " + sc + " / 100" : "Открыто", function () { S = hwSession(L.id); location.hash = "#train"; if (location.hash === "#train") route(); }, sc >= 80 ? "passed" : "")); });
+      ch.appendChild(th); v.appendChild(ch);
+    }
     var r = el("div", "row"); r.appendChild(aBtn("#b2", "Курс B2")); r.appendChild(aBtn("#ielts", "Подготовка к IELTS")); v.appendChild(r);
   }
   function viewB2(v) {
