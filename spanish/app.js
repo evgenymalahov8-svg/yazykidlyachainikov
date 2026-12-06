@@ -1644,7 +1644,12 @@
       var b = el("b", null, p[0]); b.lang = "es"; m.appendChild(b); m.appendChild(el("div", null, p[1]));
       var ex = el("div", "notice-small", p[2]); ex.lang = "es"; m.appendChild(ex);
       if (p[3]) m.appendChild(el("span", "tag", ACC_NAME[p[3]]));
-      a.appendChild(playBtn(p[0], p[3] || null, "▶")); row.appendChild(m); row.appendChild(a); c.appendChild(row);
+      // ▶ фраза и ▶ пример: сначала запись диктора (любой вариант), без записи — голос браузера с пометкой UK/US
+      [[p[0], "▶"], [p[2], "▶ Пример"]].forEach(function (x) {
+        if (!x[0]) return;
+        a.appendChild(h("button", { class: "btn small", type: "button", "aria-label": "Послушать: " + x[0], onclick: function (e) { e.preventDefault(); if (!playRec(x[0], p[3] || settings.accent, true, null, function () { ttsSpeak(x[0], p[3] || null); })) ttsSpeak(x[0], p[3] || null); } }, [x[1]]));
+      });
+      row.appendChild(m); row.appendChild(a); c.appendChild(row);
     });
     v.appendChild(c);
     var r2 = el("div", "row"); r2.appendChild(aBtn("#formal", "Вежливый испанский: tú и usted →")); v.appendChild(r2);
