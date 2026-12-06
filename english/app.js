@@ -102,6 +102,37 @@
     var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; }
     return d[a.length][b.length];
   }
+  // Проверка своего текста: оформление, слова не из курса и (в английском) частые ошибки согласования.
+  // Это подсказки: на баллы не влияют, потому что сайт знает не все слова и не все конструкции.
+  var IS_EN = !!window.EN && EN === window.EN, VOC = null;
+  function vocab() {
+    if (VOC) return VOC; VOC = {};
+    var add = function (t) { (String(t || "").toLowerCase().match(/[a-zà-ÿßñ']+/g) || []).forEach(function (w) { VOC[w] = 1; }); };
+    ALLW.forEach(function (w) { add(w.en); add(w.ex); });
+    LESSONS.forEach(function (L) { (L.s || []).forEach(function (x) { add(x[0]); }); if (L.d && L.d.l) L.d.l.forEach(function (x) { add(Array.isArray(x) ? x.join(" ") : x); }); (L.speak || []).forEach(function (x) { add(x[0]); add(x[2]); }); if (L.g && L.g.html) add(String(L.g.html).replace(/<[^>]+>/g, " ")); });
+    return VOC;
+  }
+  function writeHints(text) {
+    var t = String(text).trim(), out = [];
+    if (!t) return "";
+    if (t[0] !== t[0].toUpperCase()) out.push("Начинайте предложение с большой буквы.");
+    if (!/[.!?…]$/.test(t)) out.push("Ставьте в конце точку или вопросительный знак.");
+    if (IS_EN) {
+      var low = " " + t.toLowerCase().replace(/[’]/g, "'") + " ", G = [
+        [/\bi (is|are)\b/, "С I нужен am: I am."], [/\b(he|she|it) (are|am)\b/, "С he / she / it нужен is."], [/\b(we|they|you) (is|am)\b/, "С we / you / they нужен are."],
+        [/\b(he|she|it) (don't|have)\b/, "С he / she / it — doesn't и has: she doesn't, he has."], [/\b(i|we|they|you) (doesn't|has)\b/, "С I / you / we / they — don't и have."],
+        [{ test: function (x) { var m, re = /\b(does|doesn't|did|didn't) (\w+)(?: (\w+))?/g, subj = { he: 1, she: 1, it: 1, you: 1, they: 1, we: 1, i: 1 }, ok = { is: 1, was: 1, has: 1, this: 1, bus: 1, yes: 1, us: 1, always: 1, perhaps: 1, sometimes: 1, plus: 1, class: 1, glass: 1, miss: 1, kiss: 1, pass: 1, guess: 1, dress: 1, less: 1, across: 1, address: 1, business: 1, his: 1, its: 1, as: 1, focus: 1, discuss: 1, cross: 1, express: 1, possess: 1, process: 1, stress: 1, bless: 1, confess: 1, impress: 1, toss: 1, boss: 1 }; while ((m = re.exec(x))) { var v = subj[m[2]] ? m[3] || "" : m[2]; if (/s$/.test(v) && !ok[v]) return true; } return false; } }, "После does / did глагол без -s: Does she like…?"],
+        [/\b(don't|doesn't|didn't|never) (never|nothing|nobody|no)\b/, "В английском одно отрицание в предложении: I never drink, I don't drink anything."],
+        [/\bi (am|'m) (work|live|study|like|go|have)\b/, "Am не ставят перед обычным глаголом: I work (или I am working)."]];
+      G.forEach(function (g) { if (g[0].test(low) && out.indexOf(g[1]) < 0) out.push(g[1]); });
+    }
+    if (IS_EN) {
+      var V = vocab(), unk = [];
+      (t.toLowerCase().match(/[a-z']+/g) || []).forEach(function (w) { var b = w.replace(/'s$/, ""); if (b.length > 2 && !V[w] && !V[b] && !V[b.replace(/(es|s|ed|ing|ly)$/, "")] && !V[b.replace(/(ed|ing)$/, "e")] && unk.indexOf(w) < 0 && unk.length < 4) unk.push(w); });
+      if (unk.length) out.push("Этих слов нет в курсе — проверьте написание: " + unk.join(", ") + ".");
+    }
+    return out.length ? "<span class='why why-tr'>Подсказки: " + esc(out.join(" ")) + "</span>" : "";
+  }
   // Короткий разбор ошибки: что значит ваш ответ и что значит правильный
   function mistakeNote(st, right, given) {
     if (given == null || given === "" || right == null || String(given).toLowerCase() === String(right).toLowerCase()) return "";
@@ -313,6 +344,9 @@
   ];
   var SERVICE = [["support", "Поддержка · Support"], ["studio", "Студия озвучки"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
   if (C1L.length) MENU.forEach(function (sec) { if (sec[0] === "Дополнительные курсы") sec[1].splice(1, 0, ["c1", "Продвинутый курс C1"]); });
+  // «Похожие звуки и слова» — общий модуль платформы (assets/platform.js)
+  var COURSE_ID = "en_v1_".slice(0, 2);
+  MENU.forEach(function (sec) { if (sec[0] === "Практика") { sec[1].push(["dialogs", "Бытовые диалоги"]); sec[1].push(["similar", "Похожие звуки и слова"]); } });
   var HEART_SVG = '<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="' + HEART.map(function (r, y) { return r.split("").map(function (c, x) { return c === "1" ? "M" + x + " " + y + "h1v1h-1z" : ""; }).join(""); }).join("") + '"/></svg>';
   var menuSecs = [], menuLinks = [];
   var menuBtn = $("#menuBtn"), drawer = $("#drawer"), scrim = $("#scrim");
@@ -348,6 +382,8 @@
   var S = null;
   var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: viewStudio, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
   if (C1L.length) ROUTES.c1 = function (v) { viewC1(v); };
+  ROUTES.dialogs = function (v) { pageHead(v, "Бытовые диалоги", "Кафе, магазин, дорога, аптека, такси и телефон: слушайте, читайте перевод и тренируйтесь отвечать."); var d = el("div"); v.appendChild(d); if (window.LDCDialogs) LDCDialogs.render(d, COURSE_ID); };
+  ROUTES.similar = function (v) { pageHead(v, "Похожие звуки и слова", "Пары, которые легко перепутать: звуки, слова с разницей в одну букву и ложные друзья."); var d = el("div"); v.appendChild(d); if (window.LDC && LDC.similar) LDC.similar(d, COURSE_ID); };
   function route() {
     var hs = location.hash.slice(1) || "home";
     if (synth) synth.cancel();
@@ -520,6 +556,20 @@
     });
     return n ? out.slice(0, n) : out;
   }
+  // Новые слова в предложениях: пример слова с пропуском, варианты — слова той же пятёрки
+  function gapTasks(g) {
+    var out = [];
+    g.forEach(function (w) {
+      if (!w.ex || out.length >= 3) return;
+      var re = new RegExp("(^|[^A-Za-zÀ-ÿ'])(" + w.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?=[^A-Za-zÀ-ÿ']|$)", "i");
+      if (!re.test(w.ex)) return;
+      var others = shuffle(g.filter(function (x) { return x.en !== w.en && !re.test(" " + x.en + " "); })).slice(0, 3).map(function (x) { return x.en; });
+      if (others.length < 2) return;
+      var opts = shuffle([w.en].concat(others));
+      out.push({ k: "choice", kicker: "Вставьте новое слово" + (w.exru ? ": «" + w.exru + "»" : " в предложение"), q: w.ex.replace(re, "$1___"), opts: opts, a: opts.indexOf(w.en), wkey: w.en, why: w.ex + " — " + w.exru });
+    });
+    return out;
+  }
   function gramTask(t, L) {
     // [c, prompt, "a|b|c", idx, why] · [t, ru, "ans1|ans2", why] · [b, en, ru, why]
     if (t[0] === "c") { var o = t[2].split("|"), right = o[t[3]], sh = shuffle(o); return { k: "choice", kicker: "Выберите вариант", q: t[1], opts: sh, a: sh.indexOf(right), why: t[4], gkey: L.id + ":" + t[1], gid: L.id }; }
@@ -556,11 +606,12 @@
       B.push({ id: "review", steps: rsteps });
     }
     // 1. Слова: знакомство по 5 слов → сразу практика
-    var wsteps = [{ k: "info", kicker: lvName(L.id) + " · " + (L.task ? "новые слова" : "цель"), title: L.task ? "Слова из диалога" : L.en + " — " + L.ru, html: (L.task ? "<p>Вы уже слышали эти слова в диалоге. Теперь разберём каждое.</p>" : "<p>" + L.goal + "</p>") + "<p class='muted'>10 слов: слушайте каждое сначала в вашем варианте, потом во втором, смотрите транскрипцию. После каждых пяти слов — практика.</p>" }];
+    var wsteps = [{ k: "info", kicker: lvName(L.id) + " · " + (L.task ? "новые слова" : "цель"), title: L.task ? "Слова из диалога" : L.en + " — " + L.ru, html: (L.task ? "<p>Вы уже слышали эти слова в диалоге. Теперь разберём каждое.</p>" : "<p>" + L.goal + "</p>") + "<p class='muted'>" + ws.length + " слов: слушайте каждое сначала в вашем варианте, потом во втором, смотрите транскрипцию. После каждых пяти слов — практика.</p>" }];
     [g1, g2].forEach(function (g) {
       g.forEach(function (w) { wsteps.push({ k: "word", w: w }); });
       if (g.length >= 3) wsteps.push({ k: "match", kicker: "Соедините пары", pairs: g.map(function (w) { return [w.en, ru1(w)]; }) });
       wsteps = wsteps.concat(wordTasks(shuffle(g), L));
+      wsteps = wsteps.concat(gapTasks(shuffle(g)));
     });
     B.push({ id: "words", steps: wsteps });
     // 2. Звуки
@@ -614,7 +665,7 @@
     var tb = B.filter(function (bl) { return bl.id !== "review"; })[0];
     if (tb) {
       var th = "<p><b>Цель уровня:</b> " + esc(L.task || L.goal || (L.en + " — " + L.ru)) + "</p><p>Прочитайте спокойно: дальше все задания — на эти слова и это правило. В заданиях на грамматику правило можно открыть кнопкой «📖 Правило».</p>";
-      th += "<h3>Новые слова</h3><table class='theory-words'>" + ws.map(function (w) { return "<tr><td lang='en'><b>" + esc(w.en) + "</b></td><td>" + esc(ru1(w)) + "</td></tr>"; }).join("") + "</table>";
+      th += "<h3>Новые слова (" + ws.length + ")</h3><table class='theory-words'>" + ws.map(function (w) { return "<tr><td lang='en'><b>" + esc(w.en) + "</b></td><td>" + esc(ru1(w)) + "</td></tr>"; }).join("") + "</table>";
       th += "<h3>Правило: " + L.g.t + "</h3>" + L.g.html;
       tb.steps.unshift({ k: "info", kicker: "Теория перед практикой", title: "Что будет в уровне " + L.id, html: th });
     }
@@ -879,7 +930,7 @@
         var r1 = stat(); ta.disabled = true;
         var part = st.pts * (Math.min(1, r1.words / st.minW) * 0.5 + Math.min(1, r1.used / st.minUse) * 0.5);
         var ok = r1.words >= st.minW && r1.used >= st.minUse;
-        result(ok, null, (ok ? "Требования выполнены. " : "Не хватает: " + (r1.words < st.minW ? "слов (" + r1.words + "/" + st.minW + ") " : "") + (r1.used < st.minUse ? "слов урока (" + r1.used + "/" + st.minUse + ")" : "") + ". ") + "Пример: <i lang='en'>" + esc(st.model) + "</i>", Math.round(part * 10) / 10);
+        result(ok, null, (ok ? "Требования выполнены. " : "Не хватает: " + (r1.words < st.minW ? "слов (" + r1.words + "/" + st.minW + ") " : "") + (r1.used < st.minUse ? "слов урока (" + r1.used + "/" + st.minUse + ")" : "") + ". ") + "Пример: <i lang='en'>" + esc(st.model) + "</i>" + writeHints(ta.value), Math.round(part * 10) / 10);
       });
     } else if (st.k === "aloud") {
       var qh = el("h2", null, esc(st.q)); qh.lang = "en"; body.appendChild(qh);
@@ -1750,5 +1801,5 @@
   streakBoot();
   route();
   if (LDC.arrive) LDC.arrive();
-  window.__EN = { cur: function () { return S && S.queue[S.pos]; }, LESSONS: LESSONS, ALLW: ALLW, norm: norm, checkTyped: checkTyped, levelSession: levelSession, gramTask: gramTask };
+  window.__EN = { cur: function () { return S && S.queue[S.pos]; }, LESSONS: LESSONS, ALLW: ALLW, norm: norm, checkTyped: checkTyped, levelSession: levelSession, gramTask: gramTask, writeHints: writeHints, vocab: vocab };
 })();

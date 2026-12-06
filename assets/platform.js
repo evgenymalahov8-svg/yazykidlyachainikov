@@ -395,6 +395,124 @@
     box.appendChild(grid);
   }
 
+  // ---------- Похожие звуки и слова: сравнение и мини-тест ----------
+  // [слово 1, значение, слово 2, значение, подсказка]
+  var SIMILAR = {
+    kz: { voice: "kk-KZ", sounds: [
+      ["қол", "рука", "көл", "озеро", "Қ — глубокий звук у самого горла, к — почти русское «к». Вместе с согласной меняется и гласная: о — ө."],
+      ["ұн", "мука", "үн", "голос", "Ұ — короткое твёрдое «у», ү — мягкое, как немецкое ü: губы вперёд, язык вперёд."],
+      ["өт", "проходи; желчь", "от", "огонь", "Ө — мягкое «о», как немецкое ö. О — обычное русское «о»."],
+      ["мең", "родинка", "мен", "я", "Ң — носовой звук, как в английском sing: язык не касается зубов."],
+      ["әр", "каждый", "ар", "совесть, честь", "Ә — широкое мягкое «э», почти как в английском cat. А — обычное «а»."]],
+    words: [
+      ["ет", "мясо", "ит", "собака", "Одна буква — и совсем другое слово."],
+      ["қыз", "девушка, дочь", "қыс", "зима", "З звонкое, с глухое: на конце слова их легко перепутать на слух."],
+      ["кеше", "вчера", "кешке", "вечером", "Кешке — это кеш (вечер) + окончание -ке."],
+      ["жол", "дорога", "жыл", "год", "О и ы: «Жаңа жыл» — Новый год, «Жолың болсын!» — счастливого пути."],
+      ["көп", "много", "көк", "синий; зелень", "П и к на конце: көп адам — много людей, көк аспан — синее небо."],
+      ["бас", "голова", "бес", "пять", "Твёрдое а и мягкое е меняют и смысл, и окончания: басым, бесеу."],
+      ["тіл", "язык", "тіс", "зуб", "Тілім — мой язык, тісім ауырады — у меня болит зуб."]] },
+    en: { voice: "en-GB", sounds: [
+      ["ship", "корабль", "sheep", "овца", "/ɪ/ — короткий и расслабленный, /iː/ — долгий и напряжённый, губы в улыбке."],
+      ["bad", "плохой", "bed", "кровать", "/æ/ — рот широко открыт, почти «э-а»; /e/ — обычное «э»."],
+      ["full", "полный", "fool", "дурак", "/ʊ/ — короткий, /uː/ — долгий, губы вперёд."],
+      ["think", "думать", "sink", "раковина; тонуть", "/θ/ — кончик языка между зубами; /s/ — обычное «с»."],
+      ["west", "запад", "vest", "майка (UK), жилет (US)", "/w/ — губы трубочкой, зубы не касаются губы; /v/ — верхние зубы на нижней губе."]],
+    words: [
+      ["then", "потом", "than", "чем", "Bigger than me — больше, чем я. First…, then… — сначала…, потом…"],
+      ["quite", "довольно, вполне", "quiet", "тихий", "Quiet — два слога: qui-et."],
+      ["lose", "терять, проигрывать", "loose", "свободный, болтающийся", "Lose с одной o и звуком /z/, loose — с двумя o и звуком /s/."],
+      ["its", "его, её (о предмете)", "it's", "это (= it is)", "Апостроф = пропущенная буква: it's = it is. Its — как his и her."],
+      ["thirteen", "тринадцать", "thirty", "тридцать", "-teen — ударение на конце (thir-TEEN), -ty — в начале (THIR-ty)."],
+      ["borrow", "брать взаймы", "lend", "давать взаймы", "Can I borrow your pen? — Можно взять твою ручку? Can you lend me…? — Одолжишь мне…?"],
+      ["say", "сказать (что-то)", "tell", "сказать (кому-то), рассказать", "Say something, tell somebody: She told me… / She said that…"]] },
+    es: { voice: "es-ES", sounds: [
+      ["pero", "но", "perro", "собака", "Одно r между гласными — один удар языка, rr — раскатистое."],
+      ["caro", "дорогой", "carro", "машина (Лат. Америка), тележка", "То же правило r / rr."],
+      ["casa", "дом", "caza", "охота", "В Испании z звучит как английское th, в Латинской Америке — как «с», и слова звучат одинаково."],
+      ["papa", "картофель (Лат. Америка); Папа Римский", "papá", "папа", "Ударение показывает знак ´: PA-pa — pa-PÁ."]],
+    words: [
+      ["cansado", "уставший", "casado", "женатый", "Одна буква n: Estoy cansado — я устал. Estoy casado — я женат."],
+      ["hombre", "мужчина, человек", "hambre", "голод", "Tengo hambre — я голоден (дословно «имею голод»)."],
+      ["si", "если", "sí", "да", "Знак ´ различает слова: Si quieres… — Если хочешь… Sí, claro — Да, конечно."],
+      ["tu", "твой", "tú", "ты", "Tu casa — твой дом. Tú eres… — ты…"],
+      ["el", "(артикль)", "él", "он", "El libro — книга. Él es mi amigo — он мой друг."],
+      ["éxito", "успех", "salida", "выход", "Ложный друг: éxito похож на английское exit, но значит «успех»."]] },
+    de: { voice: "de-DE", sounds: [
+      ["schon", "уже", "schön", "красивый", "Ö — как «ё» без «й» в начале: губы трубочкой, язык как для «э»."],
+      ["Kuchen", "пирог", "Küche", "кухня", "U и ü, а ещё ch: после u — «х» в горле, после ü — мягкое «хь»."],
+      ["Stadt", "город", "Staat", "государство", "В Stadt короткое а, в Staat долгое."],
+      ["Tier", "животное", "Tür", "дверь", "I — обычное «и», ü — «и» с губами трубочкой."],
+      ["Rat", "совет", "Rad", "колесо", "Звучат одинаково: на конце слова d оглушается в «т». Различаем по смыслу и написанию."]],
+    words: [
+      ["wer", "кто", "wo", "где", "Ловушка: wer похоже на английское where, но значит «кто»."],
+      ["zahlen", "платить", "zählen", "считать", "Zahlen, bitte! — Счёт, пожалуйста! Ich zähle bis zehn — я считаю до десяти."],
+      ["lesen", "читать", "lösen", "решать (задачу)", "E и ö: ein Problem lösen — решить проблему."],
+      ["bekommen", "получать", "werden", "становиться", "Ложный друг: bekommen похоже на английское become, но значит «получать»."],
+      ["Gift", "яд", "Geschenk", "подарок", "Ложный друг: английское gift — подарок, немецкое Gift — яд."]] }
+  };
+  function simSay(t, lang) {
+    try { var ss = window.speechSynthesis; if (!ss) return; ss.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = lang; u.rate = 0.8;
+      var v = ss.getVoices().filter(function (x) { return String(x.lang).toLowerCase().replace("_", "-").indexOf(lang.slice(0, 2).toLowerCase()) === 0; })[0]; if (v) u.voice = v; ss.speak(u); } catch (e) {}
+  }
+  function similar(box, id) {
+    var D = SIMILAR[id]; if (!box || !D) return;
+    var lang = id === "kz" ? "kk" : id;
+    box.innerHTML = "";
+    var h = obEl("div", "sim");
+    h.appendChild(obEl("p", "sim-sub", "Пары, которые легко перепутать на слух или на письме. Нажмите ▶, чтобы послушать, и сравните. В конце — мини-тест из 10 вопросов."));
+    [["Похожие звуки", D.sounds], ["Похожие слова и ложные друзья", D.words]].forEach(function (sec) {
+      h.appendChild(obEl("h3", "sim-h", sec[0]));
+      var list = obEl("div", "sim-list");
+      sec[1].forEach(function (r) {
+        var c = obEl("div", "sim-card");
+        [[r[0], r[1]], [r[2], r[3]]].forEach(function (x) {
+          var row = obEl("div", "sim-row"), b = obEl("button", "sim-play", "▶"); b.type = "button"; b.setAttribute("aria-label", "Послушать: " + x[0]);
+          b.addEventListener("click", function () { simSay(x[0], D.voice); });
+          row.appendChild(b); var w = obEl("b", null, obEsc(x[0])); w.lang = lang; row.appendChild(w); row.appendChild(obEl("span", null, "— " + obEsc(x[1])));
+          c.appendChild(row);
+        });
+        c.appendChild(obEl("p", "sim-tip", obEsc(r[4])));
+        list.appendChild(c);
+      });
+      h.appendChild(list);
+    });
+    var qz = obEl("div", "sim-quiz"), start = obEl("button", "ob-btn primary", "► Мини-тест: 10 вопросов"); start.type = "button";
+    start.addEventListener("click", function () { simQuiz(qz, D, lang); });
+    qz.appendChild(start); h.appendChild(qz);
+    box.appendChild(h);
+  }
+  function simQuiz(qz, D, lang) {
+    var all = D.sounds.concat(D.words), qs = [];
+    for (var i = 0; i < 10; i++) { var r = all[Math.floor(Math.random() * all.length)], k = Math.random() < 0.5 ? 0 : 2; qs.push({ r: r, k: k, listen: D.sounds.indexOf(r) >= 0 && Math.random() < 0.5 }); }
+    var pos = 0, ok = 0;
+    function show() {
+      qz.innerHTML = "";
+      if (pos >= qs.length) {
+        qz.appendChild(obEl("p", "sim-res", "Правильно: <b>" + ok + " из " + qs.length + "</b>. " + (ok >= 8 ? "Отлично — пары не путаются!" : "Послушайте пары ещё раз и пройдите тест снова: вопросы каждый раз новые.")));
+        var again = obEl("button", "ob-btn primary", "► Ещё раз"); again.type = "button"; again.addEventListener("click", function () { simQuiz(qz, D, lang); }); qz.appendChild(again);
+        return;
+      }
+      var q = qs[pos], r = q.r, right = r[q.k];
+      qz.appendChild(obEl("p", "sim-q", "Вопрос " + (pos + 1) + " из " + qs.length + ": " + (q.listen ? "какое слово прозвучало?" : "как сказать «" + obEsc(r[q.k + 1]) + "»?")));
+      if (q.listen) { var pl = obEl("button", "ob-btn", "▶ Послушать ещё раз"); pl.type = "button"; pl.addEventListener("click", function () { simSay(right, D.voice); }); qz.appendChild(pl); setTimeout(function () { simSay(right, D.voice); }, 200); }
+      var row = obEl("div", "sim-opts"), fb = obEl("p", "sim-fb"); fb.setAttribute("aria-live", "polite");
+      [r[0], r[2]].sort(function () { return Math.random() - 0.5; }).forEach(function (o) {
+        var b = obEl("button", "ob-btn", obEsc(o)); b.type = "button"; b.lang = lang;
+        b.addEventListener("click", function () {
+          row.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+          var good = o === right; if (good) ok++;
+          b.classList.add(good ? "sim-ok" : "sim-bad");
+          fb.innerHTML = (good ? "Верно! " : "Не то: правильно <b>" + obEsc(right) + "</b>. ") + obEsc(r[0]) + " — " + obEsc(r[1]) + ", " + obEsc(r[2]) + " — " + obEsc(r[3]) + ".";
+          var nx = obEl("button", "ob-btn primary", "Дальше"); nx.type = "button"; nx.addEventListener("click", function () { pos++; show(); }); qz.appendChild(nx); nx.focus();
+        });
+        row.appendChild(b);
+      });
+      qz.appendChild(row); qz.appendChild(fb);
+    }
+    show();
+  }
+
   // ---------- Что сейчас в разработке ----------
   var DEV = [
     ["de", "Немецкий", "Готово 10 из 30 уровней основного курса (A0 → A1). Следующие — уровни 11–30, затем продолжение до B1."],
@@ -673,5 +791,5 @@
     if (o.acc >= BREAK_AFTER && !o.asked) { o.asked = 1; studySet(o); setTimeout(function () { breakAsk(o); }, 600); }
   }
 
-  window.LDC = { tick: tick, renderDev: renderDev, fx: fxGet, fxSet: fxSet, fxPanel: fxPanel, homeCards: homeCards, report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
+  window.LDC = { tick: tick, renderDev: renderDev, similar: similar, fx: fxGet, fxSet: fxSet, fxPanel: fxPanel, homeCards: homeCards, report: reportOpen, reportBtn: reportBtn, clip: clip, renderShelf: renderShelf, LANGS: LANGS, FLAGS: FLAGS, teapotSVG: teapotSVG, portal: portal, arrive: arrive, profile: profile, setProfile: setProfile, progressOf: progressOf, load: load, save: save };
 })();

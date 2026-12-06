@@ -442,7 +442,7 @@ window.EN = window.EN || { lessons: [] };
     g: { t: "Present Simple: I work, we study",
       html: "<p><b>Present Simple</b> — настоящее простое время. Оно описывает то, что происходит <b>регулярно</b> или <b>всегда</b>: привычки, расписание, факты.</p>" +
         "<table><tr><th>Кто</th><th>Глагол</th><th>Пример</th></tr><tr><td>I, you, we, they</td><td>без изменений</td><td>I <b>work</b>. We <b>study</b>. They <b>go</b> home.</td></tr></table>" +
-        "<div class='why'><b>Почему без окончания?</b> По-русски глагол меняется: работаю, работаем, работают. В английском для I/you/we/they форма одна — словарная. Изменение есть только у he/she/it (уровень 10).</div>" +
+        "<div class='why'><b>Почему без окончания?</b> По-русски глагол меняется: работаю, работаем, работают. В английском для I/you/we/they форма одна — словарная. Изменение есть только у he/she/it (уровень 10). Исключение — модальные can, must, should: у них -s не бывает даже с he/she/it (he can swim).</div>" +
         "<div class='why'><b>Частая ошибка:</b> добавлять am/is/are: «I am work» — неверно. To be и обычный глагол вместе в Present Simple не ставят. Правильно: <b>I work</b>.</div>" +
         "<p>Слова-подсказки: <b>every day</b> (каждый день), <b>usually</b> (обычно), <b>in the morning</b> (утром), <b>at seven</b> (в семь).</p>" +
         "<p class='brk'>«Завтракать» = <b>have breakfast</b>: «иметь завтрак». Так же have lunch, have dinner.</p>",
@@ -1164,7 +1164,7 @@ window.EN = window.EN || { lessons: [] };
         "<tr><td>длинное: expensive</td><td><b>more</b> expensive</td><td><b>the most</b> expensive</td></tr>" +
         "<tr><td>особые: good / bad</td><td><b>better</b> / <b>worse</b></td><td>the <b>best</b> / the <b>worst</b></td></tr></table>" +
         "<div class='why'><b>Почему у длинных слов more?</b> Окончание к длинному слову делает его тяжёлым и неудобным («expensiver»). Поэтому в двух- и многосложных словах (кроме тех, что на -y) используют отдельное слово more / most.</div>" +
-        "<div class='why'><b>Почему the перед best?</b> «Самый» бывает только один, он конкретный — значит, нужен определённый артикль: <b>the</b> best, <b>the</b> biggest.</div>" +
+        "<div class='why'><b>Почему the перед best?</b> «Самый» бывает только один, он конкретный — значит, нужен определённый артикль: <b>the</b> best, <b>the</b> biggest. Если перед ним уже стоит my, your, our и т. п., the не нужен: <i>my best friend</i>.</div>" +
         "<p class='brk'>«чем» = <b>than</b> (не then — «потом»). Двойное сравнение «more cheaper» — ошибка.</p>",
       tasks: [
         ["c", "London is ___ than Almaty.", "bigger|more big|biggest", 0, "Короткое слово: big → <b>bigger</b>."],
@@ -1947,7 +1947,7 @@ EN.b2 = [
         "<tr><td>после am / is / are</td><td>He is <b>never</b> late.</td></tr>" +
         "<tr><td>между помощником и глаголом</td><td>I don't <b>often</b> eat out. Do you <b>always</b> walk?</td></tr>" +
         "<tr><td>выражения с every, once, twice — в конце</td><td>I go swimming <b>twice a week</b>.</td></tr></table>" +
-        "<div class='why'><b>Never и hardly ever уже отрицательные.</b> Не ставьте рядом not: <i>I never drink coffee</i>, а не <i>I don't never drink</i>. В русском двойное отрицание — норма («никогда не пью»), в английском — ошибка.</div>",
+        "<div class='why'><b>Never и hardly ever уже отрицательные.</b> Не ставьте рядом not: <i>I never drink coffee</i>, а не <i>I don't never drink</i>. В русском двойное отрицание — норма («никогда не пью»), в стандартном английском — ошибка. В песнях и разговорной речи его можно услышать, но в учёбе и на экзамене так не пишут.</div>",
       tasks: [
         ["c", "I ___ get up at seven.", "usually|am usually|usually am", 0, "Перед обычным глаголом."],
         ["c", "He ___ late.", "is never|never is|never", 0, "После <b>is</b>."],
