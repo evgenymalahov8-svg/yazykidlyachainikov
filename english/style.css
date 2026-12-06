@@ -259,6 +259,14 @@ table.plain th { background: var(--yellow); font-size: 13px; }
 @keyframes hfxFlash { 0% { opacity: .75; } 100% { opacity: 0; } }
 @keyframes hfxIn { to { transform: translate(0, 0); opacity: 1; } }
 @keyframes hfxPink { to { background: var(--pink); } }
+.hfx.break .hfx-heart { animation: hfxShake .2s steps(4) 1; }
+.hfx.break .hfx-flash { animation: hfxFlash .16s steps(2) 1; }
+.hfx.break .hfx-heart i { animation: hfxGrey .25s steps(3) .38s forwards, hfxFly .42s steps(7) calc(.66s + var(--dl)) forwards; }
+.hfx.break .hfx-heart i.crack { animation: hfxCrack .1s steps(1) .2s forwards, hfxFly .42s steps(7) calc(.58s + var(--dl)) forwards; }
+@keyframes hfxShake { 0% { transform: translate(0, 0); } 25% { transform: translate(-8px, 3px); } 50% { transform: translate(7px, -3px); } 75% { transform: translate(-5px, 2px); } 100% { transform: translate(0, 0); } }
+@keyframes hfxCrack { to { background: #111; } }
+@keyframes hfxGrey { to { background: #9a9da3; } }
+@keyframes hfxFly { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 70; width: max-content; max-width: min(92vw, 520px); background: var(--ink); color: var(--white); border: 3px solid var(--white); padding: 12px 14px; font-size: 14px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
 
 /* низ страницы: Лондон, орнамент, подвал */

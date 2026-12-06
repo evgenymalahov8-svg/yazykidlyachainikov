@@ -162,7 +162,7 @@
       var vals = ORDER.map(function (s) { return res.skills[s]; }), mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
       var big = el("div", "pl-level"); big.innerHTML = "<span>Ваш уровень</span><b>" + lvName(res.passed) + "</b>"; c.insertBefore(big, c.firstChild);
       c.appendChild(el("p", null, "<b>Примерный уровень по тесту:</b> " + lvName(res.passed) + (mx !== mn ? " (навыки различаются)" : "") + ". Это ориентир по шкале A0–C2: тест не проверяет устную речь и письмо."));
-      if (res.passed > NC) c.appendChild(el("p", "notice", "Ваш уровень выше того, что сейчас есть в курсе (до " + cfg.courseStages[NC - 1].label + "). Курс можно пройти быстро как повторение, а для роста берите материалы раздела «Видео и аудирование», книги и общение с носителями."));
+      if (res.passed > NC) c.appendChild(el("p", "notice", "Ваш уровень выше того, что сейчас есть в курсе (до " + cfg.courseStages[NC - 1].label + "). " + (cfg.beyond || "Курс можно пройти быстро как повторение, а для роста берите материалы раздела «Видео и аудирование», книги и общение с носителями.")));
       if (mx > 0) c.appendChild(el("p", null, "<b>Сильные стороны:</b> " + ORDER.filter(function (s) { return res.skills[s] === mx; }).map(function (s) { return SK[s].toLowerCase(); }).join(", ") + "."));
       if (mx !== mn || mx === 0) c.appendChild(el("p", null, "<b>Над чем поработать:</b> " + ORDER.filter(function (s) { return res.skills[s] === mn; }).map(function (s) { return SK[s].toLowerCase(); }).join(", ") + "."));
       if (res.gaps.length) c.appendChild(el("p", "notice-small", "Темы с ошибками: " + res.gaps.slice(0, 8).join(", ") + "."));
@@ -426,6 +426,23 @@
     var nextStage = stages.filter(function (s) { return s.to >= start; })[0];
     ol.appendChild(el("li", null, "<b>Каждый день:</b> 5–10 минут карточек, потом " + U[0] + " курса." + (g ? " " + GOALS[g.id].how : "") + (nextStage ? " После " + U[1] + " " + nextStage.to + " пройдите тест ещё раз — программа обновится." : "")));
     c.appendChild(ol);
+    // Итог плана: примерный уровень владения языком к концу курса и по этапам
+    var lvl = function (s) { return s.label || s.cefr || ""; }, W = ["неделю", "недели", "недель"];
+    var real = stages.filter(function (s) { return s.from <= total; }), endSt = real[real.length - 1];
+    if (endSt) {
+      var fin = el("div", "pl-final"), mo = weeks >= 8 ? " (около " + Math.round(weeks / 4.3) + " мес.)" : "";
+      var above = r && r.passed > stages.length;
+      var ms = real.filter(function (s) { return s.to >= start; }).map(function (s) {
+        var toN = s === endSt ? total : Math.min(s.to, total), w = Math.max(1, Math.ceil((toN - start + 1) / lpw));
+        return "<li>" + U[0].charAt(0).toUpperCase() + U[0].slice(1) + " " + toN + " — <b>" + lvl(s) + "</b>, примерно через " + w + " " + plural(w, W) + "</li>";
+      });
+      fin.innerHTML = "<p><b>Итог плана:</b> " + (above
+        ? "по тесту ваш уровень (" + (r.cefr || "") + ") уже выше, чем этот курс. Пройдите его быстро как повторение, чтобы закрыть пробелы."
+        : "если заниматься в таком темпе, примерно через " + weeks + " " + plural(weeks, W) + mo + " ваш уровень владения языком будет около <b>" + lvl(endSt) + "</b>.") + "</p>"
+        + (ms.length > 1 && !above ? "<ul class='pl-ms'>" + ms.join("") + "</ul>" : "")
+        + "<p class='notice-small'>Это ориентир, а не гарантия: многое зависит от регулярности, домашних заданий и живой практики. Проверить себя можно, пройдя тест на уровень ещё раз.</p>";
+      c.appendChild(fin);
+    }
     var r2 = el("div", "row pl-row");
     r2.appendChild(btn(g ? "Изменить цель" : "Выбрать цель", "small", function () { var d2 = load(storeKey) || d; d2.editGoal = 1; save(storeKey, d2); if (location.hash === "#test") { var ev; try { ev = new Event("hashchange"); } catch (e) { ev = document.createEvent("Event"); ev.initEvent("hashchange", true, true); } window.dispatchEvent(ev); } else location.hash = "#test"; }));
     if (r && planLines(r, stages, unit || "уроки").length) r2.appendChild(btn(d.adaptOff ? "Включить сокращения по тесту" : "Учиться без сокращений", "small", function () { d.adaptOff = !d.adaptOff; save(storeKey, d); var nc = programCard(document.createElement("div"), storeKey, stages, unit); c.replaceWith(nc); }));
@@ -433,7 +450,7 @@
     c.appendChild(r2);
     box.appendChild(c); return c;
   }
-  var pcss = ".pl-goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}.pl-goal{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;white-space:normal;line-height:1.25;min-height:76px}.pl-goal small{font-weight:500;font-size:12px;text-transform:none;letter-spacing:0;opacity:.8}.pl-goal.on{outline:3px solid currentColor;outline-offset:2px;filter:saturate(1.3)}.pl-goal.on b::before{content:'✓ '}.pl-mins{margin:6px 0 14px}.pl-steps{padding-left:20px;margin:8px 0}.pl-steps>li{margin:0 0 10px;line-height:1.45}.pl-goal-ls{list-style:none;padding-left:4px;margin:6px 0}.pl-goal-ls li{margin:3px 0}.pl-goal-ls li.on{opacity:.65}.pl-goal-line .btn{margin-left:6px}.node-goal{display:inline-block;margin-top:4px;font-size:10px;padding:1px 5px;border:2px solid currentColor;border-radius:2px}";
+  var pcss = ".pl-final{margin:14px 0 4px;padding:12px 14px;border:3px solid var(--ink,#111);background:#fff6c9}.pl-final p{margin:0 0 6px}.pl-ms{margin:4px 0 8px;padding-left:20px;line-height:1.5}.pl-goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}.pl-goal{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;white-space:normal;line-height:1.25;min-height:76px}.pl-goal small{font-weight:500;font-size:12px;text-transform:none;letter-spacing:0;opacity:.8}.pl-goal.on{outline:3px solid currentColor;outline-offset:2px;filter:saturate(1.3)}.pl-goal.on b::before{content:'✓ '}.pl-mins{margin:6px 0 14px}.pl-steps{padding-left:20px;margin:8px 0}.pl-steps>li{margin:0 0 10px;line-height:1.45}.pl-goal-ls{list-style:none;padding-left:4px;margin:6px 0}.pl-goal-ls li{margin:3px 0}.pl-goal-ls li.on{opacity:.65}.pl-goal-line .btn{margin-left:6px}.node-goal{display:inline-block;margin-top:4px;font-size:10px;padding:1px 5px;border:2px solid currentColor;border-radius:2px}";
   var pst = document.createElement("style"); pst.textContent = pcss; (document.head || document.documentElement).appendChild(pst);
   window.LDCPlace = { mount: mount, shuffle: shuffle, adapt: adapt, planCard: planCard, stageOf: stageOf, setup: setup, goalOf: goalOf, goalLessons: goalLessons, goalName: goalName, programCard: programCard };
 })();
