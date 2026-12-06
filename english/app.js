@@ -6,6 +6,11 @@
   var LESSONS = EN.lessons.slice().sort(function (a, b) { return a.id - b.id; });
   LESSONS.forEach(function (L) { var x = EN.v2 && EN.v2[L.id]; if (x) { L.task = x.task; L.can = x.can; L.speak = x.speak; L.writeTask = x.write; } });
   var TOTAL = LESSONS.length;
+  // Продвинутый курс C1 (c1.js): уроки с номерами 1001+, отдельно от карты основного курса
+  var C1L = (EN.c1lessons || []).slice().sort(function (a, b) { return a.id - b.id; });
+  function LES(id) { return id > 1000 ? C1L[id - 1001] : LESSONS[id - 1]; }
+  function lvName(id) { return id > 1000 ? "C1 · урок " + (id - 1000) : "Уровень " + id; }
+  function lvLow(id) { return id > 1000 ? "C1 · урок " + (id - 1000) : "уровень " + id; }
   var app = document.getElementById("app");
 
   // ---------- утилиты ----------
@@ -47,7 +52,7 @@
   function mascotFlag(def) { var D = (EN.dialects || []).filter(function (d) { return d.id === settings.accent; })[0]; return (D && D.flag) || def; }
   diaClass();
   function CHECK() { return !!(window.LDCCheck && LDCCheck.on()); }
-  function isOpen(id) { return id === 1 || CHECK() || !!prog.passed[id - 1] || !!prog.passed[id]; }
+  function isOpen(id) { return id === 1 || id === 1001 || CHECK() || !!prog.passed[id - 1] || !!prog.passed[id]; }
   function nextLevel() { for (var i = 1; i <= TOTAL; i++) if (!prog.passed[i]) return i; return TOTAL; }
   function levelOf(xp) { return { lv: Math.floor(xp / 100) + 1, into: xp % 100 }; }
   function addXp(n) { prog.xp += n; }
@@ -67,12 +72,13 @@
     prog.lastAct = Date.now();
   }
   function liveStreak() { return prog.streak > 0 && prog.lastAct && Date.now() - prog.lastAct <= DAY_MS ? prog.streak : 0; }
-  function totalStars() { var s = 0; for (var k in prog.passed) s += prog.passed[k] || 0; return s; }
+  function totalStars() { var s = 0; for (var k in prog.passed) if (+k <= TOTAL) s += prog.passed[k] || 0; return s; }
 
   // ---------- слова ----------
   // w: [en, ipaUK, ipaUS, ru, exEn, exRu]
   var ALLW = [];
   LESSONS.forEach(function (L) { L.w.forEach(function (w) { ALLW.push({ en: w[0], uk: w[1], us: w[2] || w[1], ru: w[3], ex: w[4], exru: w[5], lesson: L.id }); }); });
+  C1L.forEach(function (L) { L.w.forEach(function (w) { ALLW.push({ en: w[0], uk: w[1], us: w[2] || w[1], ru: w[3], ex: w[4], exru: w[5], lesson: L.id, c1: true }); }); });
   var WMAP = {}; ALLW.forEach(function (w) { if (!WMAP[w.en]) WMAP[w.en] = w; });
   // Словарь+: частотные наборы слов сверх уроков (открываются после уровня P.after)
   var PACKS = EN.packs || [];
@@ -282,6 +288,7 @@
     ["Дополнительные курсы", [["b2", "Углублённый курс B2"], ["ielts", "Подготовка к IELTS"]]]
   ];
   var SERVICE = [["support", "Поддержка · Support"], ["studio", "Студия озвучки"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
+  if (C1L.length) MENU.forEach(function (sec) { if (sec[0] === "Дополнительные курсы") sec[1].splice(1, 0, ["c1", "Продвинутый курс C1"]); });
   var HEART_SVG = '<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="' + HEART.map(function (r, y) { return r.split("").map(function (c, x) { return c === "1" ? "M" + x + " " + y + "h1v1h-1z" : ""; }).join(""); }).join("") + '"/></svg>';
   var menuSecs = [], menuLinks = [];
   var menuBtn = $("#menuBtn"), drawer = $("#drawer"), scrim = $("#scrim");
@@ -316,6 +323,7 @@
   // ---------- маршрутизация ----------
   var S = null;
   var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: viewStudio, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
+  if (C1L.length) ROUTES.c1 = function (v) { viewC1(v); };
   function route() {
     var hs = location.hash.slice(1) || "home";
     if (synth) synth.cancel();
@@ -327,8 +335,8 @@
       var pv = el("section", "view"); app.appendChild(pv); viewPack(pv, +pm[1]);
     } else if (m) {
       var id = +m[1];
-      if (!LESSONS[id - 1]) { location.replace("#map"); return; }
-      if (!isOpen(id)) { toast("Уровень " + id + " откроется, когда вы пройдёте уровень " + (id - 1) + "."); location.replace("#map"); return; }
+      if (!LES(id)) { location.replace(id > 1000 ? "#c1" : "#map"); return; }
+      if (!isOpen(id)) { toast(lvName(id) + " откроется, когда вы пройдёте " + lvLow(id - 1) + "."); location.replace(id > 1000 ? "#c1" : "#map"); return; }
       if (!S || S.kind !== "level" || S.id !== id) S = levelSession(id);
       markMenu("map"); renderSession();
     } else if (hs === "train" && S && (S.kind === "train" || S.kind === "hw")) {
@@ -488,18 +496,18 @@
   }
 
   function levelSession(id) {
-    var L = LESSONS[id - 1], ws = wordsOf(L), g1 = ws.slice(0, 5), g2 = ws.slice(5);
+    var L = LES(id), ws = wordsOf(L), g1 = ws.slice(0, 5), g2 = ws.slice(5);
     var B = [];
     // 0. Разминка: повторение прошлых слов (интервалы 1-3-7-14 дней) и грамматики уровней id-1, id-3, id-7, id-14
     if (id > 1) {
       var rsteps = [{ k: "info", kicker: "Разминка · 5 минут", title: "Сначала вспомним прошлое", html: "<p>Слова и правила из прошлых уровней возвращаются через 1, 3, 7 и 14 дней. Ошибочные — раньше, уверенные — реже. Отвечайте без подсказок.</p>" }];
       rsteps = rsteps.concat(reviewTasks(L, 5));
-      [1, 3, 7, 14].forEach(function (d) { var P0 = LESSONS[id - 1 - d]; if (P0) { var t = gramTask(pick(P0.g.tasks, 1)[0], P0); if (t) { t.kicker = "Повторение · уровень " + P0.id; rsteps.push(t); } } });
-      var PV = LESSONS[id - 2]; if (PV && PV.speak) { var sq = pick(PV.speak, 1)[0]; rsteps.push({ k: "aloud", soft: true, kicker: "Повторение вслух · уровень " + PV.id, q: sq[0], ru: sq[1], sample: sq[2] }); }
+      [1, 3, 7, 14].forEach(function (d) { var P0 = LES(id - d); if (P0) { var t = gramTask(pick(P0.g.tasks, 1)[0], P0); if (t) { t.kicker = "Повторение · " + lvLow(P0.id); rsteps.push(t); } } });
+      var PV = LES(id - 1); if (PV && PV.speak) { var sq = pick(PV.speak, 1)[0]; rsteps.push({ k: "aloud", soft: true, kicker: "Повторение вслух · " + lvLow(PV.id), q: sq[0], ru: sq[1], sample: sq[2] }); }
       B.push({ id: "review", steps: rsteps });
     }
     // 1. Слова: знакомство по 5 слов → сразу практика
-    var wsteps = [{ k: "info", kicker: "Уровень " + L.id + " · " + (L.task ? "новые слова" : "цель"), title: L.task ? "Слова из диалога" : L.en + " — " + L.ru, html: (L.task ? "<p>Вы уже слышали эти слова в диалоге. Теперь разберём каждое.</p>" : "<p>" + L.goal + "</p>") + "<p class='muted'>10 слов: слушайте каждое сначала в вашем варианте, потом во втором, смотрите транскрипцию. После каждых пяти слов — практика.</p>" }];
+    var wsteps = [{ k: "info", kicker: lvName(L.id) + " · " + (L.task ? "новые слова" : "цель"), title: L.task ? "Слова из диалога" : L.en + " — " + L.ru, html: (L.task ? "<p>Вы уже слышали эти слова в диалоге. Теперь разберём каждое.</p>" : "<p>" + L.goal + "</p>") + "<p class='muted'>10 слов: слушайте каждое сначала в вашем варианте, потом во втором, смотрите транскрипцию. После каждых пяти слов — практика.</p>" }];
     [g1, g2].forEach(function (g) {
       g.forEach(function (w) { wsteps.push({ k: "word", w: w }); });
       if (g.length >= 3) wsteps.push({ k: "match", kicker: "Соедините пары", pairs: g.map(function (w) { return [w.en, ru1(w)]; }) });
@@ -520,7 +528,7 @@
     B.push({ id: "grammar", steps: gsteps });
     // 4. Аудирование: сначала на слух, потом вопросы, потом текст
     var D = L.d, lsteps = [{ k: "dialog", kicker: "Аудирование", title: D.t, lines: D.l, hideText: true }];
-    if (L.task) lsteps.unshift({ k: "info", kicker: "Уровень " + L.id + " · задача урока", title: L.task, html: "<p>К концу уровня вы сделаете это сами, без подсказок.</p><ul>" + L.can.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul><p class='muted'>Сначала послушайте живой диалог — правила будут потом. Удобно заниматься тремя подходами по 30 минут: 1) разминка, диалог и слова; 2) звуки и грамматика; 3) практика, задача урока и босс-тест.</p>" });
+    if (L.task) lsteps.unshift({ k: "info", kicker: lvName(L.id) + " · задача урока", title: L.task, html: "<p>К концу уровня вы сделаете это сами, без подсказок.</p><ul>" + L.can.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul><p class='muted'>Сначала послушайте живой диалог — правила будут потом. Удобно заниматься тремя подходами по 30 минут: 1) разминка, диалог и слова; 2) звуки и грамматика; 3) практика, задача урока и босс-тест.</p>" });
     D.q.forEach(function (q) { var o = q[1].split("|"), right = o[q[2]], sh = shuffle(o); lsteps.push({ k: "choice", kicker: "Вопрос по диалогу", q: q[0], opts: sh, a: sh.indexOf(right), replay: D.l, why: q[3] || "" }); });
     lsteps.push({ k: "dialog", kicker: "Текст диалога", title: D.t, lines: D.l, hideText: false });
     if (L.task) B.splice(id > 1 ? 1 : 0, 0, { id: "listen", steps: lsteps }); else B.push({ id: "listen", steps: lsteps });
@@ -536,12 +544,12 @@
     pick(ws, 4).forEach(function (w, i) { boss.push(i % 2 ? { k: "type", kicker: "Напишите по-английски", q: w.ru, answers: [w.en], wkey: w.en } : choiceFromWords(w, "en", wordPool(L), { kicker: "Послушайте и выберите", q: "", listen: w.en })); });
     pick(G.tasks, 4).forEach(function (t) { var x = gramTask(t, L); if (x) boss.push(x); });
     pick(L.s, 2).forEach(function (s) { boss.push({ k: "build", kicker: "Соберите предложение", ru: s[1], en: s[0] }); });
-    if (id % 5 === 0) for (var mi = id - 4; mi < id; mi++) { var ML = LESSONS[mi - 1], mt = gramTask(pick(ML.g.tasks, 1)[0], ML); if (mt) { mt.kicker = "Смешанная проверка · уровень " + mi; boss.push(mt); } }
+    if (id % 5 === 0) for (var mi = id - 4; mi < id; mi++) { var ML = LES(mi), mt = gramTask(pick(ML.g.tasks, 1)[0], ML); if (mt) { mt.kicker = "Смешанная проверка · " + lvLow(mi); boss.push(mt); } }
     boss.forEach(function (b) { b.boss = true; });
     B.push({ id: "boss", steps: [{ k: "info", kicker: "Финал уровня", title: "Босс-тест", html: "<p>" + boss.length + " заданий без подсказок. Нужно <b>80%</b> правильных ответов с первой попытки. Ошибки не возвращаются — после теста увидите разбор.</p><p class='muted'>1★ — от 80%, 2★ — от 90%, 3★ — без ошибок.</p>" }].concat(shuffle(boss)) });
 
     // Адаптация по входному тесту: знакомое — короткой проверкой, слабым навыкам — больше практики
-    var AD = window.LDCPlace && window.PLACE_EN ? LDCPlace.adapt("en_v1_place", PLACE_EN.stages, id) : null;
+    var AD = id < 1000 && window.LDCPlace && window.PLACE_EN ? LDCPlace.adapt("en_v1_place", PLACE_EN.stages, id) : null;
     if (AD) B.forEach(function (bl) {
       var tasks = bl.steps.filter(function (x) { return x.k !== "info" && x.k !== "word"; });
       var note = function (t, h) { return { k: "info", kicker: "По вашему входному тесту", title: t, html: "<p>" + h + "</p>" }; };
@@ -588,7 +596,7 @@
     top.appendChild(el("span", "sess-count", Math.min(S.pos + 1, S.queue.length) + " / " + S.queue.length));
     view.appendChild(top);
     var body = el("div", "sess-body");
-    body.appendChild(el("span", "blk", S.kind === "level" ? "Уровень " + S.id + " · блок " + (S.bi + 1) + " из " + S.blocks.length + " · " + BLOCK_NAMES[blk.id] : S.title));
+    body.appendChild(el("span", "blk", S.kind === "level" ? lvName(S.id) + " · блок " + (S.bi + 1) + " из " + S.blocks.length + " · " + BLOCK_NAMES[blk.id] : S.title));
     view.appendChild(body);
     var foot = el("div", "sess-foot"), fb = el("div", "fb"); fb.setAttribute("aria-live", "polite");
     var act = btn("Проверить", "primary"); act.disabled = true;
@@ -627,8 +635,8 @@
     }
     if (st.kicker) body.appendChild(el("p", "q-label", st.kicker));
     // Правило под рукой: в любом задании на грамматику (кроме босс-теста) можно открыть правило этого уровня
-    if (st.gid && !st.boss && LESSONS[st.gid - 1]) {
-      var GL = LESSONS[st.gid - 1], rp = el("details", "rule-peek"), rb = el("div", "rule-peek-body");
+    if (st.gid && !st.boss && LES(st.gid)) {
+      var GL = LES(st.gid), rp = el("details", "rule-peek"), rb = el("div", "rule-peek-body");
       rp.appendChild(el("summary", null, "📖 Правило: " + GL.g.t));
       rp.addEventListener("toggle", function () { if (rp.open && !rb.childNodes.length) rb.innerHTML = GL.g.html; });
       rp.appendChild(rb); body.appendChild(rp);
@@ -843,13 +851,13 @@
     var id = S.id, L = S.L, pct = Math.round(acc * 100), v = finishShell();
     var c = card(null, "finish");
     c.appendChild(el("h2", null, pass ? "Уровень пройден!" : "Почти получилось"));
-    c.appendChild(el("p", null, pass ? "Уровень " + id + " «" + L.en + "» пройден." : "Босс-тест: " + pct + "%. Нужно 80% — " + (pct >= 60 ? "ещё чуть-чуть!" : "повторите правило и попробуйте ещё раз.")));
+    c.appendChild(el("p", null, pass ? lvName(id) + " «" + L.en + "» пройден." : "Босс-тест: " + pct + "%. Нужно 80% — " + (pct >= 60 ? "ещё чуть-чуть!" : "повторите правило и попробуйте ещё раз.")));
     var sb = el("div", "stars-big"); sb.setAttribute("aria-label", "Звёзд: " + stars); sb.innerHTML = "★★★".slice(0, stars) + "<span class='off'>" + "★★★".slice(stars) + "</span>"; c.appendChild(sb);
     c.appendChild(el("span", "stat", "Босс: " + pct + "%")); if (gained) c.appendChild(el("span", "stat", "+" + gained + " XP"));
     var r = el("div", "row"); r.style.justifyContent = "center";
     if (pass) {
-      r.appendChild(id < TOTAL ? aBtn("#level-" + (id + 1), "► Уровень " + (id + 1), "primary") : aBtn("#map", "► На карту", "primary"));
-      r.appendChild(aBtn("#map", "Карта"));
+      if (id > 1000) { r.appendChild(LES(id + 1) ? aBtn("#level-" + (id + 1), "► " + lvName(id + 1), "primary") : aBtn("#c1", "► К курсу C1", "primary")); r.appendChild(aBtn("#c1", "Курс C1")); }
+      else { r.appendChild(id < TOTAL ? aBtn("#level-" + (id + 1), "► Уровень " + (id + 1), "primary") : aBtn("#map", "► На карту", "primary")); r.appendChild(aBtn("#map", "Карта")); }
     } else {
       r.appendChild(btn("► Ещё раз", "primary", function () { S = levelSession(id); renderSession(); }));
       r.appendChild(aBtn("#grammar", "Повторить правило"));
@@ -929,7 +937,7 @@
         var il = el("div", "ipa-line"); il.appendChild(el("span", "ipa", "UK " + w.uk)); if (w.us !== w.uk) il.appendChild(el("span", "ipa", "US " + w.us)); m.appendChild(il);
         m.appendChild(el("div", null, w.ru));
         var ex = el("div", "notice-small", w.ex + " — " + w.exru); m.appendChild(ex);
-        m.appendChild(el("span", "tag", w.pack ? "Словарь+ · набор " + w.pack : "Уровень " + w.lesson));
+        m.appendChild(el("span", "tag", w.pack ? "Словарь+ · набор " + w.pack : lvName(w.lesson)));
         a.appendChild(playBtn(w.en, "uk", "UK")); a.appendChild(playBtn(w.en, "us", "US"));
         r.appendChild(m); r.appendChild(a); list.appendChild(r);
       });
@@ -1016,7 +1024,7 @@
     var r = el("div", "row");
     r.appendChild(btn("► Начать", "primary", function () {
       cardDeck = dk.value; cardDir = dr.value;
-      var pool = cardDeck === "learned" ? known : cardDeck === "all" ? ALLW : ALLW.filter(function (w) { return "w" + LESSONS[w.lesson - 1].world === cardDeck; });
+      var pool = cardDeck === "learned" ? known : cardDeck === "all" ? ALLW : ALLW.filter(function (w) { return "w" + (LES(w.lesson) || {}).world === cardDeck; });
       var dd = pool.filter(function (w) { return srs[w.en] && srs[w.en].due <= d; }), fresh = pool.filter(function (w) { return !srs[w.en]; }).slice(0, 10);
       var queue = dd.concat(fresh);
       if (!queue.length) queue = pick(pool, 10);
@@ -1347,7 +1355,7 @@
   }
   function viewTest(v) {
     LDCPlace.mount(v, {
-      storeKey: "en_v1_place", unit: "уровни", bank: PLACE_EN.bank, stages: PLACE_EN.stages, cefr: PLACE_EN.cefr, zeroLabel: PLACE_EN.zeroLabel, total: TOTAL,
+      storeKey: "en_v1_place", unit: "уровни", beyond: C1L.length ? "Для роста есть <a href='#c1'>продвинутый курс C1</a>: продвинутая грамматика, академический и деловой английский, IELTS 7+." : "", bank: PLACE_EN.bank, stages: PLACE_EN.stages, cefr: PLACE_EN.cefr, zeroLabel: PLACE_EN.zeroLabel, total: TOTAL,
       units: { one: "Уровень", gen: "уровня", genPl: "уровней", pl: "уровни", dat: "уровню" },
       // Пропущенные темы: шпаргалка (правило уровня) + одно задание на правило
       gapTopics: function (n) {
@@ -1408,18 +1416,63 @@
       "Модули 1–2 (уровни 31–50) уже открыты: они на карте сразу после уровня 30. Остальные модули пишутся и будут открываться по очереди. Нажмите на модуль, чтобы увидеть темы по дням.");
     var r = el("div", "row"); r.appendChild(aBtn("#map", "К курсу из 30 уровней", "primary")); r.appendChild(aBtn("#b2", "Дальше: курс B2")); v.appendChild(r);
   }
+  // Продвинутый курс C1: модули, готовые уроки и домашние задания
+  function viewC1(v) {
+    pageHead(v, "Продвинутый курс C1", "Для тех, у кого уже B2: 6 модулей по 10 уроков. Продвинутая грамматика, академический и деловой английский, живая речь, критическое мышление и подготовка к IELTS 7+ и CAE.");
+    var nd = C1L.filter(function (L) { return prog.passed[L.id]; }).length;
+    var s0 = el("div", "soon-box"); s0.appendChild(el("p", null, "Готовы уроки 1–" + C1L.length + " (модуль 1). Остальные модули пишутся и будут открываться по очереди. Тексты курса ещё не проверил носитель языка: если заметите ошибку, напишите в поддержку.")); v.appendChild(s0);
+    var c0 = card("Ваш прогресс в курсе C1"); c0.appendChild(statGrid([[nd + " / " + C1L.length, "уроков пройдено"], [C1L.reduce(function (a, L) { return a + (prog.passed[L.id] || 0); }, 0) + " ★", "звёзд"]])); c0.appendChild(meter(nd / Math.max(1, C1L.length) * 100));
+    var nx = C1L.filter(function (L) { return !prog.passed[L.id]; })[0];
+    var r0 = el("div", "row"); r0.appendChild(nx ? aBtn("#level-" + nx.id, (prog.resume[nx.id] ? "► Продолжить: " : "► ") + lvName(nx.id), "primary") : aBtn("#level-" + C1L[0].id, "► Повторить урок 1", "primary")); c0.appendChild(r0); v.appendChild(c0);
+    var n = 1;
+    (EN.c1 || []).forEach(function (m, mi) {
+      var from = n, to = n + m[4].length - 1, ready = !!LES(1000 + from);
+      var c = el("div", "card prog-mod" + (ready ? " ready open" : ""));
+      var hd = el("button", "prog-head"); hd.type = "button"; hd.setAttribute("aria-expanded", ready ? "true" : "false");
+      hd.innerHTML = "<span class='wk-num'>Модуль " + (mi + 1) + " · уроки " + from + "–" + to + "</span><b>" + esc(m[0]) + "</b><span class='cefr'>" + (ready ? "открыт" : m[1]) + "</span>";
+      c.appendChild(hd);
+      var body = el("div", "prog-body"); body.hidden = !ready;
+      var p1 = el("p"); p1.innerHTML = "<b>Вы сможете:</b> " + esc(m[2]); body.appendChild(p1);
+      var p2 = el("p"); p2.innerHTML = "<b>Грамматика и темы:</b> " + esc(m[3]); body.appendChild(p2);
+      if (ready) {
+        var t = el("div", "tiles");
+        for (var i = from; i <= to; i++) (function (id) {
+          var L = LES(id); if (!L) return;
+          var st = prog.passed[id] ? "★★★".slice(0, prog.passed[id]) + " · пройден" : isOpen(id) ? (prog.resume[id] ? "начат" : "открыт") : "откроется после урока " + (id - 1001);
+          if (isOpen(id)) t.appendChild(tileBtn(lvName(id) + ": " + L.en, L.ru + " · " + st, function () { location.hash = "#level-" + id; }, prog.passed[id] ? "passed" : ""));
+          else t.appendChild(tileBtn(lvName(id) + ": " + L.en, L.ru + " · " + st, null, "locked"));
+        })(1000 + i);
+        body.appendChild(t);
+        var hw = C1L.filter(function (L) { return L.id >= 1000 + from && L.id <= 1000 + to && (prog.passed[L.id] || CHECK()); });
+        if (hw.length) {
+          body.appendChild(el("h3", null, "Домашние задания"));
+          var th = el("div", "tiles");
+          hw.forEach(function (L) { var sc = (prog.hw || {})[L.id]; th.appendChild(tileBtn("ДЗ · " + lvLow(L.id) + ": " + L.en, sc != null ? "Лучший результат: " + sc + " / 100" : "Открыто", function () { S = hwSession(L.id); location.hash = "#train"; if (location.hash === "#train") route(); }, sc >= 80 ? "passed" : "")); });
+          body.appendChild(th);
+        }
+      } else {
+        var ol = el("ol", "prog-days"); ol.start = from;
+        m[4].forEach(function (x) { ol.appendChild(el("li", null, x)); });
+        body.appendChild(ol);
+      }
+      c.appendChild(body);
+      hd.addEventListener("click", function () { body.hidden = !body.hidden; hd.setAttribute("aria-expanded", String(!body.hidden)); c.classList.toggle("open", !body.hidden); });
+      v.appendChild(c); n = to + 1;
+    });
+    var r = el("div", "row"); r.appendChild(aBtn("#b2", "Курс B2")); r.appendChild(aBtn("#ielts", "Подготовка к IELTS")); v.appendChild(r);
+  }
   function viewB2(v) {
     programView(v, EN.b2, 1, 5, "Углублённый курс B2",
       "Дополнительный курс после B1: 9 модулей, 45 уроков, примерно 90 дней. Сложная грамматика, академический и деловой английский, идиомы, подготовка к IELTS 6.0–6.5.",
       "Курс в разработке. Начинать его стоит после итогового экзамена B1 (уровень 180). Нажмите на модуль, чтобы увидеть уроки.");
-    var r = el("div", "row"); r.appendChild(aBtn("#next", "Программа 31–180", "primary")); r.appendChild(aBtn("#ielts", "Подготовка к IELTS")); v.appendChild(r);
+    var r = el("div", "row"); r.appendChild(aBtn("#next", "Программа 31–180", "primary")); r.appendChild(aBtn("#ielts", "Подготовка к IELTS")); if (C1L.length) r.appendChild(aBtn("#c1", "Дальше: курс C1")); v.appendChild(r);
   }
 
   // ======================================================================
   // ДОМАШНИЕ ЗАДАНИЯ — после уровня, самое сложное: всё пишется самому
   // ======================================================================
   function hwSession(id) {
-    var L = LESSONS[id - 1], ws = wordsOf(L), steps = [];
+    var L = LES(id), ws = wordsOf(L), steps = [];
     pick(ws, 5).forEach(function (w) { steps.push({ k: "type", hw: true, kicker: "ДЗ · лексика: напишите по-английски", q: w.ru, answers: [w.en], wkey: w.en, pts: 6, why: w.en + " " + w.uk }); });
     var gt = L.g.tasks.filter(function (t) { return t[0] === "t"; }).map(function (t) { return { k: "type", hw: true, kicker: "ДЗ · грамматика: переведите", q: t[1], answers: t[2].split("|"), why: t[3], pts: 6 }; });
     var gc = L.g.tasks.filter(function (t) { return t[0] === "c" && t[1].indexOf("___") >= 0; }).map(function (t) { var o = t[2].split("|"); return { k: "type", hw: true, kicker: "ДЗ · грамматика: впишите пропущенное", q: t[1], answers: [t[1].replace("___", o[t[3]])], why: t[4], pts: 6, gapWord: o[t[3]] }; });
@@ -1429,7 +1482,7 @@
     var minW = Math.min(60, 15 + id);
     steps.push({ k: "write", hw: true, kicker: "ДЗ · письмо", title: "Напишите 3–5 предложений на тему «" + L.topic + "»", words: ws.map(function (w) { return w.en; }), minW: minW, minUse: 3, pts: 20, model: pick(ws, 3).map(function (w) { return w.ex; }).join(" ") });
     var total = steps.reduce(function (a, s) { return a + s.pts; }, 0);
-    return { kind: "hw", id: id, L: L, title: "Домашнее задание · уровень " + id, blocks: [{ id: "hw", steps: steps }], bi: 0, pos: 0, queue: steps.slice(), first: {}, retried: {}, ok: 0, total: 0, mistakes: [], score: 0, maxScore: total, back: "#hw" };
+    return { kind: "hw", id: id, L: L, title: "Домашнее задание · " + lvLow(id), blocks: [{ id: "hw", steps: steps }], bi: 0, pos: 0, queue: steps.slice(), first: {}, retried: {}, ok: 0, total: 0, mistakes: [], score: 0, maxScore: total, back: "#hw" };
   }
   function viewHw(v) {
     pageHead(v, "Домашние задания", "Самое сложное задание уровня: вариантов ответа нет, всё пишется по-английски. Открывается после прохождения уровня.");

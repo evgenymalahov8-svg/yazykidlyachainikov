@@ -162,7 +162,7 @@
       var vals = ORDER.map(function (s) { return res.skills[s]; }), mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
       var big = el("div", "pl-level"); big.innerHTML = "<span>Ваш уровень</span><b>" + lvName(res.passed) + "</b>"; c.insertBefore(big, c.firstChild);
       c.appendChild(el("p", null, "<b>Примерный уровень по тесту:</b> " + lvName(res.passed) + (mx !== mn ? " (навыки различаются)" : "") + ". Это ориентир по шкале A0–C2: тест не проверяет устную речь и письмо."));
-      if (res.passed > NC) c.appendChild(el("p", "notice", "Ваш уровень выше того, что сейчас есть в курсе (до " + cfg.courseStages[NC - 1].label + "). Курс можно пройти быстро как повторение, а для роста берите материалы раздела «Видео и аудирование», книги и общение с носителями."));
+      if (res.passed > NC) c.appendChild(el("p", "notice", "Ваш уровень выше того, что сейчас есть в курсе (до " + cfg.courseStages[NC - 1].label + "). " + (cfg.beyond || "Курс можно пройти быстро как повторение, а для роста берите материалы раздела «Видео и аудирование», книги и общение с носителями.")));
       if (mx > 0) c.appendChild(el("p", null, "<b>Сильные стороны:</b> " + ORDER.filter(function (s) { return res.skills[s] === mx; }).map(function (s) { return SK[s].toLowerCase(); }).join(", ") + "."));
       if (mx !== mn || mx === 0) c.appendChild(el("p", null, "<b>Над чем поработать:</b> " + ORDER.filter(function (s) { return res.skills[s] === mn; }).map(function (s) { return SK[s].toLowerCase(); }).join(", ") + "."));
       if (res.gaps.length) c.appendChild(el("p", "notice-small", "Темы с ошибками: " + res.gaps.slice(0, 8).join(", ") + "."));
