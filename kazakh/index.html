@@ -630,6 +630,7 @@ window.PLACE_KZ = {
   .kkeys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .kkey { font: inherit; font-weight: 800; font-size: 18px; min-width: 42px; height: 42px; border: 3px solid var(--ink); background: var(--white); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
   .kkey:active { transform: translate(2px, 2px); box-shadow: none; }
+  .rule-line { border-left: 4px solid var(--blue, #1d6fd6); background: rgba(29,111,214,.08); padding: 6px 10px; margin: 6px 0 10px; font-size: 14px; line-height: 1.45; }
   .big-word.wrongword { color: #d62828; text-decoration: none; }
 
   /* Разбор слова */
@@ -753,10 +754,10 @@ window.PLACE_KZ = {
   .rule-steps li { margin: 0 0 8px; }
   .rule-text { font-size: 17px; }
 </style>
-<link rel="stylesheet" href="../assets/common.css?v=202612081730">
-<script src="../assets/tools.js?v=202612081730"></script>
-<script src="../assets/firebase-config.js?v=202612081730"></script>
-<script src="../assets/account.js?v=202612081730"></script>
+<link rel="stylesheet" href="../assets/common.css?v=202612081820">
+<script src="../assets/tools.js?v=202612081820"></script>
+<script src="../assets/firebase-config.js?v=202612081820"></script>
+<script src="../assets/account.js?v=202612081820"></script>
 </head>
 <body>
 
@@ -949,7 +950,7 @@ window.PLACE_KZ = {
       w: [["сәлем", "привет", "sälem"], ["сәлеметсіз бе", "здравствуйте", "sälemetsiz be"], ["қайырлы таң", "доброе утро", "qayırlı tañ"], ["қайырлы күн", "добрый день", "qayırlı kün"], ["қайырлы кеш", "добрый вечер", "qayırlı keş"], ["қалайсыз?", "как вы? / как у вас дела?", "qalaysız?"], ["қалайсың?", "как ты? / как у тебя дела?", "qalaysıñ?"], ["жақсы", "хорошо / хороший", "jaqsı"], ["рахмет", "спасибо", "rahmet"], ["иә", "да", "iyä"], ["жоқ", "нет / отсутствует", "joq"], ["кешіріңіз", "извините", "keşiriñiz"], ["сау болыңыз", "до свидания", "sau bolıñız"], ["сау бол", "пока", "sau bol"], ["көріскенше", "до встречи", "köriskenşe"], ["сіз", "вы (вежливо)", "siz"], ["сен", "ты", "sen"]],
       e: ["Сәлеметсіз бе! Қалайсыз?", "Здравствуйте! Как вы?"] },
     { t: "Знакомство", n: "«Мой» по-казахски — это окончание на самом слове. Если слово кончается на гласную, добавьте -м: құрбы → құрбым (моя подруга). Если на согласную — -ым или -ім: дос → досым (мой друг), ел → елім (моя страна). Буква у на конце слова звучит как краткое «ў» и считается согласной: тау → тауым (моя гора), су → суым. Какую гласную взять, ы или і, решает последняя гласная слова: после а, о, ұ, ы — ы; после ә, е, ө, ү, і — і. «Я — …»: глагола «быть» нет, к слову добавляют окончание. После гласных и л, м, н, ң, р, й, у — -мын/-мін: мен баламын, мен мұғаліммін (я учитель). После ж и з — -бын/-бін: мен қызбын (я девушка). После глухих согласных (к, қ, п, с, т, ш…) и б, в, г, д — -пын/-пін: мен студентпін, мен қазақпын. Какую гласную взять, ы или і, решает последняя гласная слова — как и в «мой».",
-      w: [["ат", "имя / лошадь", "at"], ["менің", "мой / моя / моё", "meniñ"], ["сенің", "твой / твоя", "seniñ"], ["сіздің", "ваш / ваша", "sizdiñ"], ["мен", "я", "men"], ["қайдан", "откуда", "qaydan"], ["дос", "друг", "dos"], ["құрбы", "подруга / ровесница", "qūrbı"], ["көрші", "сосед", "körşi"], ["қонақ", "гость", "qonaq"], ["қазақ", "казах / казашка / казахский", "qazaq"], ["орыс", "русский / русская", "orıs"], ["студент", "студент", "student"], ["ел", "страна / народ", "el"], ["қала", "город", "qala"], ["танысқаныма қуаныштымын", "рад знакомству / рада знакомству / приятно познакомиться", "tanısqanıma quanıştımın"]],
+      w: [["ат", "имя / лошадь", "at"], ["менің", "мой / моя / моё", "meniñ"], ["сенің", "твой / твоя / твоё", "seniñ"], ["сіздің", "ваш / ваша / ваше", "sizdiñ"], ["мен", "я", "men"], ["қайдан", "откуда", "qaydan"], ["дос", "друг", "dos"], ["құрбы", "подруга / ровесница", "qūrbı"], ["көрші", "сосед", "körşi"], ["қонақ", "гость", "qonaq"], ["қазақ", "казах / казашка / казахский", "qazaq"], ["орыс", "русский / русская", "orıs"], ["студент", "студент", "student"], ["ел", "страна / народ", "el"], ["қала", "город", "qala"], ["танысқаныма қуаныштымын", "рад знакомству / рада знакомству / приятно познакомиться", "tanısqanıma quanıştımın"]],
       e: ["Менің атым Қатия. Мен қазақпын.", "Меня зовут Катия. Я казашка."] },
     { t: "Числа от 0 до 20", n: "Числа от 11 до 19 — это «он» (десять) и единицы: он бір — 11, он бес — 15, он тоғыз — 19. После числа слово стоит в единственном числе: үш кітап — три книги. «У меня есть» — «Менде … бар», «у меня нет» — «Менде … жоқ». Вопрос: «Сізде … бар ма?» — «У вас есть …?»",
       w: [["нөл", "ноль", "nöl"], ["бір", "один", "bir"], ["екі", "два", "eki"], ["үш", "три", "üş"], ["төрт", "четыре", "tört"], ["бес", "пять", "bes"], ["алты", "шесть", "altı"], ["жеті", "семь", "jeti"], ["сегіз", "восемь", "segiz"], ["тоғыз", "девять", "toğız"], ["он", "десять", "on"], ["он бір", "одиннадцать", "on bir"], ["жиырма", "двадцать", "jiyırma"], ["неше", "сколько (по счёту)", "neşe"], ["менде", "у меня", "mende"], ["сізде", "у вас", "sizde"], ["бар", "есть / имеется", "bar"], ["кітап", "книга", "kitap"]],
@@ -1272,7 +1273,15 @@ window.PLACE_KZ = {
     "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100", "one hundred": "100" };
   // Сравнение ответа: без регистра и знаков, «ё» = «е», в английском не важны to / the / a / in the
   function cmp(v) { return norm(v).replace(/ё/g, "е").replace(/[’']/g, "").replace(/^(in the|to|the|a|an) /, ""); }
+  // мой / моя / моё / мои — одно и то же казахское слово: род и число в казахском не различаются
+  const PRON_GRP = [["мой", "моя", "мое", "мои"], ["твой", "твоя", "твое", "твои"], ["ваш", "ваша", "ваше", "ваши"], ["наш", "наша", "наше", "наши"], ["его", "ее"], ["этот", "эта", "это", "эти"], ["тот", "та", "то", "те"]];
+  function pronKey(t) { return t.split(" ").map((x) => { const g = PRON_GRP.find((gr) => gr.indexOf(x) >= 0); return g ? g[0] : x; }).join(" "); }
   function typeOk(input, ru) {
+    if (typeOk0(input, ru)) return true;
+    const n = pronKey(cmp(input));
+    return !!n && ruParts(ru).some((p) => pronKey(cmp(p)) === n);
+  }
+  function typeOk0(input, ru) {
     const n = cmp(input);
     if (!n) return false;
     return ruParts(ru).some((p) => { const t = cmp(p); return t === n || NUMS[t] === n || (!!NUMS[n] && NUMS[n] === NUMS[t]); });
@@ -3610,6 +3619,12 @@ window.PLACE_KZ = {
     return (GPLAN[day] = plan);
   }
   function gramTask(it, f, blk) {
+    const t0 = gramTask0(it, f, blk);
+    // правило к заданию: показываем прямо в задании (кроме тестов), чтобы в повторении не гадать
+    if (it.hint && /-[а-яәғқңөұүі]/.test(it.hint) && f !== "B" && it.hint !== t0.hint) t0.rule = [String(it.label || "").replace(/\?$/, ""), it.hint];
+    return t0;
+  }
+  function gramTask0(it, f, blk) {
     if (f === "A") {
       const opts = shuffle([it.ans[0]].concat(it.wrong.slice(0, 3)));
       return { k: "choice", dir: "g", label: it.label + T(" — выберите верный вариант", " — choose the right option"), prompt: it.q, sub: it.sub || "", opts: opts, ans: opts.indexOf(it.ans[0]), explain: it.explain, w: null, blk: blk, key: it.id + "|A" };
@@ -4262,6 +4277,7 @@ window.PLACE_KZ = {
   function renderEx(body, ex) {
     if (ex.blk) body.appendChild(el("span", "blk", blkName(ex.blk)));
     if (S && S.day && LESSONS[S.day - 1] && ((ex.blk === "p_gram" && S.mode === "lesson" && S.phase === "learn") || (ex.blk === "gram" && S.mode === "hw"))) ruleBox(body);
+    if (ex.rule && S && S.mode !== "test" && ex.blk !== "test" && ex.blk !== "p_gram") { const rb = el("p", "rule-line"); rb.appendChild(el("b", null, "📖 " + T("Правило", "Rule") + ": ")); rb.appendChild(document.createTextNode(ex.rule[0] + " — " + ex.rule[1])); body.appendChild(rb); }
     if (ex.k === "tf") return renderTF(body, ex);
     if (ex.k === "write") return renderWrite(body, ex);
     if (ex.k === "kt") return renderKT(body, ex);
@@ -6643,7 +6659,7 @@ window.PLACE_KZ = {
     bonus: (n) => { game.xp += n; save(K.game, game); updateHeader(); },
     calm: () => ["", "home", "plan", "next"].indexOf(location.hash.slice(1)) >= 0
   };
-  if (typeof window !== "undefined" && window.KZ_TEST) window.__kz = { S: () => S, startLesson, startHW, startPractice, switchLang, startTest, lessonPhases, speak, render: () => renderSession(), sentHints, lessonTest: (d) => buildLessonTest(d), hw: (d) => buildHW(d) };
+  if (typeof window !== "undefined" && window.KZ_TEST) window.__kz = { S: () => S, startLesson, startHW, startPractice, switchLang, startTest, lessonPhases, speak, render: () => renderSession(), sentHints, lessonTest: (d) => buildLessonTest(d), hw: (d) => buildHW(d), typeOk };
 
   // ---------- Язык интерфейса ----------
   const UI_EN = {"pts": "Points", "brand1": "Kazakh", "brand2": "for beginners", "streak": "Streak", "m_home": "Home", "m_plan": "Study plan", "m_sched": "Schedule", "m_places": "Situations: directions, shop, airport", "m_talk": "Conversation: сіз and сен", "m_slang": "Youth slang", "m_practice": "AI practice", "m_res": "Resources", "m_about": "About", "kicker": "course · 30 days · from zero", "t1": "KAZAKH", "t2": "for beginners", "start": "<span class=\"blink\">►</span> Start learning", "q_plan": "Plan", "q_places": "Dictionary", "q_talk": "Cards", "q_slang": "Practice", "n_h": "WHY THIS SITE?", "n_lead": "Kazakh is the <mark>state language</mark> of Kazakhstan. You want to understand it and answer, but starting from zero is hard.", "n_small": "Unfamiliar letters, new sounds, cases. The site takes you step by step: <mark>one lesson a day</mark>, and words come back for review until they stick. The course was made by a student who is learning the language herself and <mark>didn’t want to pay for courses</mark>.", "s_h": "HOW A LESSON WORKS", "f1": "Words", "f2": "Grammar", "f3": "Practice", "f4": "Test", "bubble": "A lesson takes 75–90 minutes: six blocks and a control test. You can stop and continue from the same block.", "info1": "<b>What’s inside:</b> 30 lessons of 75–90 minutes with texts, dialogues, grammar, control tests and homework, a dictionary with flashcards, practice and tests, situations (directions, shop, airport, university, theatre, café), polite and friendly speech, slang.", "info2": "<b>Progress:</b> saved in this browser and does not sync between devices. You can back it up with a code in “Profile and data”. No paid sections.", "h_plan": "Study plan", "plan_note": "Tap a day to start. Each lesson takes 75–90 minutes and has six blocks: review, vocabulary, grammar, reading and listening, speaking, writing. You can stop: the lesson continues from the same block. A lesson counts after its control test: you need 80%. Then the homework opens.", "h_sched": "Schedule", "sch_days": "<b>Days of the week</b>", "sch_time": "<b>Time</b>", "sch_save": "Save", "sch_up": "Upcoming lessons", "sch_note": "The site doesn’t send reminders. Add the lessons to your phone’s calendar or alarm.", "h_places": "Situations", "places_p": "Ready-made phrases for talking to people: ask the way, buy something, check a detail, keep a conversation going. The phrases are polite, using “сіз”.", "h_talk": "Conversation", "talk_p": "With adults use “сіз” and the forms of address “аға”, “апа”, “ақсақал”. With friends “сен” is fine.", "seg_adult": "With adults", "seg_friend": "With friends", "h_slang": "Youth slang", "slang_p": "Examples from a Tengrinews article (28 February 2025). Informal speech: it isn’t used with adults or in formal settings.", "h_prac": "AI practice", "prac_p": "Works on claude.ai in Google Chrome. The rest of the site works without it.", "g_h": "Grammar check", "g_o1": "With adults (сіз)", "g_o2": "With friends (сен)", "g_btn": "Check", "g_out": "The correction and explanation will appear here.", "p_h": "Pronunciation check", "p_mic": "Speak", "p_stop": "Stop", "p_live": "Press “Speak” and allow the microphone.", "p_notice": "The score is approximate: recognition accuracy for Kazakh depends on the browser.", "h_res": "Resources", "r1": "Dictionary: meanings, synonyms and usage examples (in Kazakh).", "r2": "Spelling: how to write words correctly.", "r3": "Audio, video and texts for listening practice.", "r4": "Terms by field, for an advanced level.", "h_about": "About", "a1": "<b>Who made the site.</b> The site was made by a student who has no money for language courses but does have money for AI. Kazakh is not the author’s native language, so the texts may contain mistakes.", "a2": "<b>Not for commercial use.</b> The site is made only for entertainment and educational purposes. There are no ads, paid sections or sales here.", "a3": "A learning project for beginners. The site doesn’t replace a teacher and doesn’t issue certificates. The lesson and slang texts should be checked with native speakers. The AI check gives only a rough guide.", "a4": "Your data (progress, XP, streak, cards, schedule) is saved to your account and syncs between devices: just sign in with the same account. A spare code backup is in “Profile and data”.", "set_h": "Settings", "set_name": "<b>Name</b>", "set_done": "<b>Days completed</b> (if you studied before)", "set_save": "Save", "set_rp": "Reset progress", "set_rs": "Reset schedule", "footer": "Kazakh for Beginners · 60 days: main course to A1+ and continuation to A2<br>© 2026 Languages for Beginners. All rights reserved. Not for commercial use: for entertainment and educational purposes only.", "g_ph": "For example: Сіз қайдансыз?", "name_ph": "For example: Aidar", "a_menu": "Open menu", "a_exit": "Leave the lesson", "a_mascot": "Pixel teapot", "a_streak": "Days in a row", "a_quick": "Quick links", "a_nav": "Main menu", "a_seg": "Who you are talking to", "a_greg": "Phrase style", "a_ptarget": "Phrase to pronounce", "h_acct": "Profile and data", "prac_roles": "Role-play dialogues with AI (a friend, a seller, a taxi driver) will be added separately. For now you can check phrases and pronunciation."};
@@ -6705,7 +6721,7 @@ window.PLACE_KZ = {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) gameTick(); });
 })();
 </script>
-<script src="../assets/platform.js?v=202612081730"></script>
+<script src="../assets/platform.js?v=202612081820"></script>
 <script>window.LDC && window.LDC.arrive();</script>
 <script>
   // ⚑ — сообщить об ошибке в текущем задании урока, ДЗ или теста
