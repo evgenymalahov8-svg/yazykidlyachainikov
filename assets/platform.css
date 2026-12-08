@@ -393,7 +393,7 @@
   .kkeys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .kkey { font: inherit; font-weight: 800; font-size: 18px; min-width: 42px; height: 42px; border: 3px solid var(--ink); background: var(--white); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
   .kkey:active { transform: translate(2px, 2px); box-shadow: none; }
-  .big-word.wrongword { color: var(--pink-d); text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+  .big-word.wrongword { color: #d62828; text-decoration: none; }
 
   /* Разбор слова */
   .brk { border-left: 4px solid var(--pink); background: var(--white); padding: 10px 12px; margin: 12px 0 4px; text-align: left; font-size: 14px; line-height: 1.45; }
