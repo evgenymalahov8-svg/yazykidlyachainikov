@@ -1509,6 +1509,8 @@
   }
   function viewTest(v) {
     LDCPlace.mount(v, {
+      // строгий режим только у английского: дальше — от 75%, этап засчитан — от 80%
+      strict: !!window.EN && EN === window.EN, inputHint: "Напишите ответ",
       storeKey: "de_v1_place", unit: "уровни", beyond: C1L.length ? "Для роста есть <a href='#c1'>продвинутый курс C1</a>: продвинутая грамматика, академический и деловой английский, IELTS 7+." : "", bank: PLACE_DE.bank, stages: PLACE_DE.stages, cefr: PLACE_DE.cefr, zeroLabel: PLACE_DE.zeroLabel, total: TOTAL,
       units: { one: "Уровень", gen: "уровня", genPl: "уровней", pl: "уровни", dat: "уровню" },
       // Пропущенные темы: шпаргалка (правило уровня) + одно задание на правило

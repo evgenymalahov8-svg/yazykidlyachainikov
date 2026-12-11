@@ -43,8 +43,8 @@
    Тест адаптивный: этапы от простого к сложному, при слабом результате тест останавливается.
    Итог — по навыкам, без «точного общего уровня» (устная речь не проверяется). */
 (function () {
-  var SK = { v: "Словарный запас", g: "Грамматика", r: "Чтение", l: "Аудирование" };
-  var ORDER = ["v", "g", "r", "l"];
+  var SK = { v: "Словарный запас", g: "Грамматика", r: "Чтение", l: "Аудирование", t: "Письмо" };
+  var ORDER = ["v", "g", "r", "l"], ORDER0 = ORDER;
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function btn(txt, cls, fn) { var b = el("button", "btn " + (cls || ""), txt); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -59,6 +59,11 @@
     cfg.stages = cfg0.stages.concat(X.stages);
     cfg.bank = cfg0.bank.concat(X.bank.map(function (q) { var c = q.slice(); c[1] = q[1] + NC; return c; }));
     var KEY = cfg.storeKey, data = load(KEY) || { attempts: [] }, S = null;
+    // строгий режим (казахский, английский): дальше — от 75%, этап засчитан — от 80%, досрочно этап не заканчивается;
+    // задания «t» — ответ пишется самому, без вариантов
+    var ORD = ORDER.concat(cfg.bank.some(function (q) { return q[0] === "t"; }) ? ["t"] : []);
+    var MOVE = cfg.strict ? 0.75 : 0.6, PASS = cfg.strict ? 0.8 : 0.7;
+    function tnorm(x) { return String(x).toLowerCase().replace(/ё/g, "е").replace(/[’‘`]/g, "'").replace(/[.,!?;:«»"—–-]+/g, " ").replace(/\s+/g, " ").trim(); }
     var last = data.attempts[data.attempts.length - 1];
     function top() { box.innerHTML = ""; box.scrollIntoView && window.scrollTo(0, 0); }
     function head(t, lead) { var h = el("h1", "h-pixel"); h.appendChild(el("span", "gold", t)); box.appendChild(h); if (lead) box.appendChild(el("p", "muted", lead)); }
@@ -86,7 +91,7 @@
       var pool = cfg.bank.filter(function (q) { return q[1] === S.stage && q[2] === S.form; });
       if (!pool.length) pool = cfg.bank.filter(function (q) { return q[1] === S.stage; });
       // навыки вперемешку (v, g, r, l, v, g…), чтобы и при раннем завершении этапа были все навыки
-      var by = ORDER.map(function (s) { return shuffle(pool.filter(function (q) { return q[0] === s; })); });
+      var by = ORD.map(function (s) { return shuffle(pool.filter(function (q) { return q[0] === s; })); });
       S.items = []; for (var i = 0; S.items.length < pool.length; i++) by.forEach(function (l) { if (l[i]) S.items.push(l[i]); });
       S.pos = 0;
     }
@@ -94,7 +99,7 @@
       if (S.pos >= S.items.length) return endStage();
       // уверенно знает этап (6+ ответов, не больше одной ошибки) — не мучаем остальными заданиями этапа
       var aSt = S.ans.filter(function (x) { return x.st === S.stage; }), okSt = aSt.filter(function (x) { return x.ok; }).length;
-      if (aSt.length >= 6 && okSt >= aSt.length - 1 && S.items.length > aSt.length) return endStage();
+      if (!cfg.strict && aSt.length >= 6 && okSt >= aSt.length - 1 && S.items.length > aSt.length) return endStage();
       top();
       var q = S.items[S.pos], st = cfg.stages[S.stage];
       if (window.PL_TEST) window.__plq = q;
@@ -111,9 +116,21 @@
         setTimeout(function () { cfg.speak(q[6]); }, 350);
         if (q[3]) c.appendChild(el("p", "pl-q", q[3]));
       } else c.appendChild(el("div", "pl-q", q[3]));
+      if (q[0] === "t") {
+        // письменный ответ: засчитывается любой из вариантов через «|», без учёта регистра и знаков препинания
+        var inp = el("input", "pl-input"); inp.type = "text"; inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", "Ваш ответ"); inp.placeholder = cfg.inputHint || "Напишите ответ";
+        c.appendChild(inp);
+        if (cfg.letters) { var lb = el("div", "pl-letters"); cfg.letters.forEach(function (L) { lb.appendChild(btn(L, "small pl-letter", function () { var p0 = inp.selectionStart || inp.value.length; inp.value = inp.value.slice(0, p0) + L + inp.value.slice(p0); inp.focus(); inp.selectionStart = inp.selectionEnd = p0 + 1; })); }); c.appendChild(lb); }
+        var okAns = q[4].split("|").map(tnorm);
+        var go = function () { if (!inp.value.trim()) { inp.focus(); return; } answer(okAns.indexOf(tnorm(inp.value)) >= 0 ? 1 : 0); };
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+        c.appendChild(btn("Ответить", "primary pl-go", go));
+        setTimeout(function () { inp.focus(); }, 50);
+      } else {
       var opts = q[4].split("|"), right = opts[0], g = el("div", "pl-opts");
       shuffle(opts).forEach(function (o) { g.appendChild(btn(o, "pl-opt", function () { answer(o === right ? 1 : 0); })); });
       c.appendChild(g);
+      }
       c.appendChild(btn("Не знаю", "small pl-dk", function () { answer(-1); }));
       box.appendChild(c);
     }
@@ -121,7 +138,8 @@
     function stageScore(st) { var a = S.ans.filter(function (x) { return x.st === st; }); return a.length ? a.filter(function (x) { return x.ok; }).length / a.length : 0; }
     function endStage() {
       var sc = stageScore(S.stage);
-      if (sc >= 0.6 && S.stage < cfg.stages.length - 1) {
+      // уровни с пометкой hard (B2–C2): и дальше, и «засчитан» — только от 85%
+      if (sc >= (cfg.stages[S.stage].hard ? 0.85 : MOVE) && S.stage < cfg.stages.length - 1) {
         S.stage++; loadStage();
         top(); var c = el("div", "card pl-card pl-mid");
         c.appendChild(el("h2", null, "Этап " + S.stage + " пройден: " + stCefr(S.stage - 1)));
@@ -133,8 +151,8 @@
     }
     function finish() {
       var stages = cfg.stages, res = { date: Date.now(), form: S.form, skills: {}, passed: 0, gaps: [], dk: 0 };
-      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (a.length && stageScore(i) >= 0.7) res.passed = i + 1; else break; }
-      ORDER.forEach(function (s) {
+      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (a.length && stageScore(i) >= (stages[i].hard ? 0.85 : PASS)) res.passed = i + 1; else break; }
+      ORD.forEach(function (s) {
         var lv = 0;
         for (var i = 0; i < stages.length; i++) {
           var a = S.ans.filter(function (x) { return x.st === i && x.s === s; });
@@ -155,6 +173,7 @@
     function lvName(n) { n = Math.min(n || 0, cfg.stages.length); return n === 0 ? (/A0/.test(cfg.zeroLabel) ? cfg.zeroLabel : "A0 (" + cfg.zeroLabel + ")") : cfg.stages[n - 1].label; }
     function stCefr(i) { var st = cfg.stages[i]; return st ? (st.cefr || st.label) : ""; }
     function resultCard(res, prev, actions) {
+      var ORDER = ORDER0.concat(res.skills && res.skills.t != null ? ["t"] : []);
       var c = el("div", "card pl-card");
       var t = el("table", "pl-table"); t.innerHTML = "<tr><th>Навык</th><th>Уровень</th>" + (prev ? "<th>Было</th>" : "") + "</tr>";
       ORDER.forEach(function (s) { t.innerHTML += "<tr><td>" + SK[s] + "</td><td><b>" + lvName(res.skills[s]) + "</b></td>" + (prev ? "<td>" + lvName(prev.skills[s]) + "</td>" : "") + "</tr>"; });
