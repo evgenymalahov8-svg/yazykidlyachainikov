@@ -62,7 +62,9 @@
     // строгий режим (казахский, английский): дальше — от 75%, этап засчитан — от 80%, досрочно этап не заканчивается;
     // задания «t» — ответ пишется самому, без вариантов
     var ORD = ORDER.concat(cfg.bank.some(function (q) { return q[0] === "t"; }) ? ["t"] : []);
-    var MOVE = cfg.strict ? 0.75 : 0.6, PASS = cfg.strict ? 0.8 : 0.7;
+    // один порог и для «дальше», и для «засчитан»: кто прошёл этап дальше, у того он и засчитан
+    var PASS = cfg.strict ? 0.8 : 0.7;
+    function thr(i) { return cfg.stages[i] && cfg.stages[i].hard ? 0.85 : PASS; }
     function tnorm(x) { return String(x).toLowerCase().replace(/ё/g, "е").replace(/[’‘`]/g, "'").replace(/[.,!?;:«»"—–-]+/g, " ").replace(/\s+/g, " ").trim(); }
     var last = data.attempts[data.attempts.length - 1];
     function top() { box.innerHTML = ""; box.scrollIntoView && window.scrollTo(0, 0); }
@@ -139,7 +141,7 @@
     function endStage() {
       var sc = stageScore(S.stage);
       // уровни с пометкой hard (B2–C2): и дальше, и «засчитан» — только от 85%
-      if (sc >= (cfg.stages[S.stage].hard ? 0.85 : MOVE) && S.stage < cfg.stages.length - 1) {
+      if (sc >= thr(S.stage) && S.stage < cfg.stages.length - 1) {
         S.stage++; loadStage();
         top(); var c = el("div", "card pl-card pl-mid");
         c.appendChild(el("h2", null, "Этап " + S.stage + " пройден: " + stCefr(S.stage - 1)));
@@ -151,14 +153,17 @@
     }
     function finish() {
       var stages = cfg.stages, res = { date: Date.now(), form: S.form, skills: {}, passed: 0, gaps: [], dk: 0 };
-      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (a.length && stageScore(i) >= (stages[i].hard ? 0.85 : PASS)) res.passed = i + 1; else break; }
+      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (a.length && stageScore(i) >= thr(i)) res.passed = i + 1; else break; }
       ORD.forEach(function (s) {
         var lv = 0;
         for (var i = 0; i < stages.length; i++) {
           var a = S.ans.filter(function (x) { return x.st === i && x.s === s; });
-          if (!a.length || a.filter(function (x) { return x.ok; }).length / a.length < 0.5) break; lv = i + 1;
+          // в этапе нет заданий на этот навык (например, письма) — этап засчитывается, если он пройден в целом
+          if (!a.length) { if (i < res.passed) { lv = i + 1; continue; } break; }
+          if (a.filter(function (x) { return x.ok; }).length / a.length < 0.5) break; lv = i + 1;
         }
-        res.skills[s] = lv;
+        // навык не выше общего уровня: иначе в таблице C1, а сверху A1 — выглядит как поломка
+        res.skills[s] = Math.min(lv, res.passed);
       });
       var seen = {}; S.ans.forEach(function (x) { if (!x.ok && !seen[x.t]) { seen[x.t] = 1; res.gaps.push(x.t); } if (x.dk) res.dk++; });
       var pc = Math.min(res.passed, NC);
@@ -176,11 +181,11 @@
       var ORDER = ORDER0.concat(res.skills && res.skills.t != null ? ["t"] : []);
       var c = el("div", "card pl-card");
       var t = el("table", "pl-table"); t.innerHTML = "<tr><th>Навык</th><th>Уровень</th>" + (prev ? "<th>Было</th>" : "") + "</tr>";
-      ORDER.forEach(function (s) { t.innerHTML += "<tr><td>" + SK[s] + "</td><td><b>" + lvName(res.skills[s]) + "</b></td>" + (prev ? "<td>" + lvName(prev.skills[s]) + "</td>" : "") + "</tr>"; });
+      ORDER.forEach(function (s) { t.innerHTML += "<tr><td>" + SK[s] + "</td><td><b>" + lvName(res.skills[s]) + "</b></td>" + (prev ? "<td>" + (prev.skills[s] == null ? "—" : lvName(prev.skills[s])) + "</td>" : "") + "</tr>"; });
       c.appendChild(t);
       var vals = ORDER.map(function (s) { return res.skills[s]; }), mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
       var big = el("div", "pl-level"); big.innerHTML = "<span>Ваш уровень</span><b>" + lvName(res.passed) + "</b>"; c.insertBefore(big, c.firstChild);
-      c.appendChild(el("p", null, "<b>Примерный уровень по тесту:</b> " + lvName(res.passed) + (mx !== mn ? " (навыки различаются)" : "") + ". Это ориентир по шкале A0–C2: тест не проверяет устную речь и письмо."));
+      c.appendChild(el("p", null, "<b>Примерный уровень по тесту:</b> " + lvName(res.passed) + (mx !== mn ? " (навыки различаются)" : "") + ". Это ориентир по шкале A0–C2: тест не проверяет устную речь" + (res.skills.t == null ? " и письмо" : "") + "."));
       if (res.passed > NC) c.appendChild(el("p", "notice", "Ваш уровень выше того, что сейчас есть в курсе (до " + cfg.courseStages[NC - 1].label + "). " + (cfg.beyond || "Курс можно пройти быстро как повторение, а для роста берите материалы раздела «Видео и аудирование», книги и общение с носителями.")));
       if (mx > 0) c.appendChild(el("p", null, "<b>Сильные стороны:</b> " + ORDER.filter(function (s) { return res.skills[s] === mx; }).map(function (s) { return SK[s].toLowerCase(); }).join(", ") + "."));
       if (mx !== mn || mx === 0) c.appendChild(el("p", null, "<b>Над чем поработать:</b> " + ORDER.filter(function (s) { return res.skills[s] === mn; }).map(function (s) { return SK[s].toLowerCase(); }).join(", ") + "."));
