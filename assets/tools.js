@@ -65,9 +65,6 @@
     // один порог и для «дальше», и для «засчитан»: кто прошёл этап дальше, у того он и засчитан
     var PASS = cfg.strict ? 0.8 : 0.7;
     function thr(i) { return cfg.stages[i] && cfg.stages[i].hard ? 0.85 : PASS; }
-    // письмо с русской раскладки или латиницей: «студенттин китабы» = «студенттің кітабы»
-    var LOOSE = { "ә": "а", "ғ": "г", "қ": "к", "ң": "н", "ө": "о", "ұ": "у", "ү": "у", "і": "и", "һ": "х", "a": "а", "e": "е", "o": "о", "p": "р", "c": "с", "x": "х", "y": "у", "k": "к", "i": "и", "h": "х" };
-    function loose(x) { return tnorm(x).replace(/./g, function (ch) { return LOOSE[ch] || ch; }); }
     function tnorm(x) { return String(x).toLowerCase().replace(/ё/g, "е").replace(/[’‘`]/g, "'").replace(/[.,!?;:«»"—–-]+/g, " ").replace(/\s+/g, " ").trim(); }
     var last = data.attempts[data.attempts.length - 1];
     function top() { box.innerHTML = ""; box.scrollIntoView && window.scrollTo(0, 0); }
@@ -126,8 +123,8 @@
         var inp = el("input", "pl-input"); inp.type = "text"; inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", "Ваш ответ"); inp.placeholder = cfg.inputHint || "Напишите ответ";
         c.appendChild(inp);
         if (cfg.letters) { var lb = el("div", "pl-letters"); cfg.letters.forEach(function (L) { lb.appendChild(btn(L, "small pl-letter", function () { var p0 = inp.selectionStart || inp.value.length; inp.value = inp.value.slice(0, p0) + L + inp.value.slice(p0); inp.focus(); inp.selectionStart = inp.selectionEnd = p0 + 1; })); }); c.appendChild(lb); }
-        var okAns = q[4].split("|").map(tnorm), okLoose = cfg.letters ? q[4].split("|").map(loose) : [];
-        var go = function () { if (!inp.value.trim()) { inp.focus(); return; } answer(okAns.indexOf(tnorm(inp.value)) >= 0 || (cfg.letters && okLoose.indexOf(loose(inp.value)) >= 0) ? 1 : 0); };
+        var okAns = q[4].split("|").map(tnorm);
+        var go = function () { if (!inp.value.trim()) { inp.focus(); return; } answer(okAns.indexOf(tnorm(inp.value)) >= 0 ? 1 : 0); };
         inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
         c.appendChild(btn("Ответить", "primary pl-go", go));
         setTimeout(function () { inp.focus(); }, 50);

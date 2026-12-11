@@ -846,7 +846,7 @@ window.PLACE_KZ = {
   .rule-text { font-size: 17px; }
 </style>
 <link rel="stylesheet" href="../assets/common.css?v=202612111430">
-<script src="../assets/tools.js?v=202612111600"></script>
+<script src="../assets/tools.js?v=202612111645"></script>
 <script src="../assets/firebase-config.js?v=202612111430"></script>
 <script src="../assets/account.js?v=202612111430"></script>
 </head>
@@ -5337,7 +5337,7 @@ window.PLACE_KZ = {
   PAGES.test = (box) => {
     LDCPlace.mount(box, {
       // строгий режим: дальше — от 75%, этап засчитан — от 80%; письменные ответы с казахскими буквами
-      strict: true, letters: ["ә", "ғ", "қ", "ң", "ө", "ұ", "ү", "і", "һ"], inputHint: "Пишите по-казахски (можно с русской раскладки)",
+      strict: true, letters: ["ә", "ғ", "қ", "ң", "ө", "ұ", "ү", "і", "һ"], inputHint: "Пишите казахскими буквами: ә, ғ, қ, ң, ө, ұ, ү, і, һ",
       storeKey: "kz_v3_place", unit: "дни", bank: PLACE_KZ.bank, stages: PLACE_KZ.stages, cefr: PLACE_KZ.cefr, zeroLabel: PLACE_KZ.zeroLabel, total: TOTAL,
       units: { one: "День", gen: "дня", genPl: "дней", pl: "дни", dat: "дню" },
       // Пропущенные дни: шпаргалка (правило дня) + одно задание на правило
