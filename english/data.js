@@ -2695,7 +2695,41 @@ window.PLACE_EN = {
     ["g", 3, 1, "<span lang='en'>Should you ___ any problems, contact us immediately.</span>", "encounter|encountered|to encounter|encountering", "инверсия с should"],
     ["g", 3, 1, "<span lang='en'>___ though it may seem, the plan actually worked.</span>", "Strange|Strangely|Stranger|Strangeness", "уступка"],
     ["r", 3, 1, "<p lang='en'>To say the negotiations were tense would be something of an understatement.</p>Какими были переговоры?", "очень напряжёнными|слегка напряжёнными|спокойными|их вообще не было", "подтекст"],
-    ["l", 3, 1, "", "Я отнесусь к этому скептически.|Я добавлю немного соли.|Я приму это всерьёз.|Я возьму это себе на память.", "идиомы", "I'll take it with a pinch of salt."]
+    ["l", 3, 1, "", "Я отнесусь к этому скептически.|Я добавлю немного соли.|Я приму это всерьёз.|Я возьму это себе на память.", "идиомы", "I'll take it with a pinch of salt."],
+    ["t", 0, 0, "<span lang='en'>She suggested ___ (go) to the cinema.</span> Напишите форму:", "going", "герундий"],
+    ["t", 0, 1, "<span lang='en'>I'm looking forward to ___ (meet) you.</span> Напишите форму:", "meeting", "герундий"],
+    ["t", 1, 0, "<span lang='en'>The decision proved highly ___ (CONTROVERSY).</span> Образуйте слово:", "controversial", "словообразование"],
+    ["t", 1, 1, "<span lang='en'>If I ___ (know), I would have told you.</span> Напишите форму:", "had known|'d known", "третий тип условных"],
+    ["v", 2, 0, "<span lang='en'>The findings ___ the hypothesis that sleep consolidates memory.</span>", "corroborate|collaborate|corrode|correlate", "академическая лексика"],
+    ["v", 2, 1, "Что значит <b lang='en'>a caveat</b>?", "оговорка, предостережение|вывод|доказательство|опровержение", "академическая лексика"],
+    ["g", 2, 0, "<span lang='en'>It is essential that every participant ___ informed consent.</span>", "give|gives|gave|will give", "сослагательное"],
+    ["g", 2, 1, "<span lang='en'>___ the limited sample size, the results should be interpreted with caution.</span>", "Given|Despite|Although|However", "академические связки"],
+    ["r", 2, 0, "<p lang='en'>Although the intervention was associated with modest gains in test scores, the effect was no longer statistically significant once socioeconomic status was controlled for.</p>Что можно заключить?", "рост, скорее всего, объясняется социальным статусом, а не вмешательством|вмешательство заметно улучшило результаты|исследование не учитывало социальный статус|результаты ухудшились", "академический текст"],
+    ["r", 2, 1, "<p lang='en'>The authors concede that their model oversimplifies the data, but maintain that it nonetheless captures the underlying trend.</p>Какова позиция авторов?", "модель упрощает данные, но верно отражает тенденцию|модель полностью неверна|модель сложнее, чем нужно|в данных нет никакой тенденции", "академический текст"],
+    ["l", 2, 0, "", "Данные, по-видимому, указывают на причинную связь.|Данные доказывают причинную связь.|Данные опровергают эту связь.|Связь в данных случайна.", "hedging", "The data would appear to suggest a causal link."],
+    ["l", 2, 1, "", "Это утверждение не подтверждается данными.|Это утверждение доказано данными.|Данных пока не собрали.|Утверждение основано на новых данных.", "академическая речь", "This claim is not borne out by the evidence."],
+    ["t", 2, 0, "<span lang='en'>The results were statistically ___ (SIGNIFY).</span> Образуйте слово:", "significant", "словообразование"],
+    ["t", 2, 1, "<span lang='en'>The theory has been widely ___ (CRITIC) in recent literature.</span> Образуйте слово:", "criticised|criticized", "словообразование"],
+    ["v", 3, 0, "<span lang='en'>The paper's central argument is ___ by a number of methodological flaws.</span>", "vitiated|vindicated|venerated|ventilated", "редкая академическая лексика"],
+    ["v", 3, 1, "Что значит <b lang='en'>to obfuscate</b>?", "намеренно запутывать, затемнять|прояснять|опровергать|обобщать", "редкая академическая лексика"],
+    ["g", 3, 0, "<span lang='en'>Such ___ the scale of the problem that no single study could address it.</span>", "was|did|had|being", "инверсия с such"],
+    ["g", 3, 1, "<span lang='en'>The hypothesis, ___ plausible, remains untested.</span>", "however|whatever|whereas|nevertheless", "уступка: however + прил."],
+    ["r", 3, 0, "<p lang='en'>The study's conclusions, while not without merit, rest on a sample so idiosyncratic as to render any generalisation tenuous at best.</p>Как автор оценивает выводы исследования?", "ценность есть, но обобщать их почти нельзя|они полностью ошибочны|они применимы ко всем случаям|выборка была слишком большой", "академический текст"],
+    ["r", 3, 1, "<p lang='en'>Insofar as the theory accounts for the anomalies that confounded its predecessors, it represents an advance; whether it will withstand empirical scrutiny is another matter.</p>Что утверждает автор?", "теория объясняет прежние аномалии, но проверку опытом ей ещё предстоит пройти|теория уже подтверждена опытом|теория хуже прежних|аномалии так и остались необъяснёнными", "академический текст"],
+    ["l", 3, 0, "", "Доказательства в лучшем случае неоднозначны.|Доказательства убедительны.|Доказательств нет вовсе.|Это лучшие доказательства.", "hedging", "The evidence is, at best, equivocal."],
+    ["l", 3, 1, "", "Эти данные ставят под сомнение общепринятое мнение.|Эти данные подтверждают общее мнение.|Консенсус ещё не сложился.|У учёных много вопросов к этим данным.", "академическая речь", "These findings call into question the prevailing consensus."],
+    ["t", 3, 0, "<span lang='en'>There is a growing body of ___ (EMPIRE) evidence.</span> Образуйте слово:", "empirical", "словообразование"],
+    ["t", 3, 1, "<span lang='en'>The two explanations are mutually ___ (EXCLUDE).</span> Образуйте слово:", "exclusive", "словообразование"],
+    ["g", 1, 0, "Какое предложение — правильный третий тип условных (third conditional)?", "If she had left earlier, she would have caught the train.|If she left earlier, she would have caught the train.|If she had left earlier, she would catch the train yesterday.|If she would have left earlier, she had caught the train.", "правило: условные предложения"],
+    ["v", 1, 1, "Что значит <b lang='en'>Every cloud has a silver lining</b>?", "Нет худа без добра|Беда не приходит одна|После дождя всегда солнце|Не всё золото, что блестит", "пословицы"],
+    ["g", 2, 0, "<span lang='en'>Only after the data had been verified ___ publish the results.</span>", "did they|they did|they|had they", "инверсия после only after"],
+    ["g", 2, 1, "<span lang='en'>The committee recommended that the proposal ___ rejected.</span>", "be|is|was|would be", "сослагательное после recommend"],
+    ["v", 2, 1, "Правило: какое слово смягчает утверждение (hedging) в академическом тексте?", "arguably|definitely|obviously|undoubtedly", "правило: hedging"],
+    ["r", 2, 0, "<p lang='en'>The rapid expansion of the city led to a marked deterioration in air quality.</p>Правило: что автор сделал с глаголами <i>expand</i> и <i>deteriorate</i>?", "превратил их в существительные — номинализация|поставил их в пассив|заменил синонимами|убрал из предложения", "правило: номинализация"],
+    ["g", 3, 0, "<span lang='en'>Not until the late nineteenth century ___ the theory widely accepted.</span>", "was|did|had|it was", "инверсия после not until"],
+    ["g", 3, 1, "<span lang='en'>It is this assumption, rather than the data themselves, ___ the critics dispute.</span>", "that|which it|what|who", "cleft-предложения"],
+    ["v", 3, 0, "Что значит <b lang='en'>The proof of the pudding is in the eating</b>?", "Всё проверяется на практике|Сначала поешь, потом говори|Пудинг вкуснее горячим|Доказательства ищут долго", "пословицы"],
+    ["v", 3, 1, "Что значит <b lang='en'>Discretion is the better part of valour</b>?", "Благоразумие — лучшая часть храбрости|Смелость города берёт|Храбрость важнее ума|Скромность украшает", "пословицы"]
     ]
   },
 
@@ -2794,7 +2828,18 @@ window.PLACE_EN = {
     ["r", 3, 1, "<p lang='en'>My flatmate makes dinner and I do the dishes. We share the housework.</p>Что делает автор?", "моет посуду|готовит ужин|ничего|убирает квартиру", "do / make"],
     ["r", 3, 1, "<p lang='en'>Kim is interested in history, so she often goes to museums.</p>Почему Ким часто ходит в музеи?", "ей интересна история|она там работает|она учится рисовать|туда ходят друзья", "связки"],
     ["l", 3, 1, "", "Кто готовит?|Что ты готовишь?|Когда ужин?|Ты умеешь готовить?", "вопросы", "Who does the cooking?"],
-    ["l", 3, 1, "", "Молока не осталось.|Молоко есть.|Купи молока.|Молоко холодное.", "some / any", "There isn't any milk left."]
+    ["l", 3, 1, "", "Молока не осталось.|Молоко есть.|Купи молока.|Молоко холодное.", "some / any", "There isn't any milk left."],
+    // Письменные ответы (строгий тест)
+    ["t", 0, 0, "Напишите по-английски: <b>книга</b>", "book|a book", "предметы"],
+    ["t", 0, 1, "<span lang='en'>She ___ a doctor.</span> Напишите глагол to be в нужной форме:", "is", "to be"],
+    ["t", 1, 0, "<span lang='en'>He ___ (go) to school every day.</span> Напишите глагол:", "goes", "present simple"],
+    ["t", 1, 1, "Напишите по-английски: <b>среда</b>", "wednesday", "дни недели"],
+    ["t", 2, 0, "<span lang='en'>Yesterday I ___ (buy) a new phone.</span> Напишите глагол:", "bought", "past simple"],
+    ["t", 2, 1, "<span lang='en'>We ___ (not / see) him last week.</span> Напишите форму:", "didn't see|did not see", "отрицание в прошлом"],
+    ["t", 3, 0, "<span lang='en'>I have never ___ (be) to London.</span> Напишите глагол:", "been", "present perfect"],
+    ["t", 3, 1, "<span lang='en'>This is the ___ (good) film I've ever seen.</span> Напишите слово:", "best", "превосходная степень"],
+    ["t", 4, 0, "<span lang='en'>If it rains, we ___ (stay) at home.</span> Напишите форму:", "will stay|'ll stay", "условные предложения"],
+    ["t", 4, 1, "<span lang='en'>The bridge ___ (build) in 1990.</span> Напишите форму:", "was built", "пассив"]
   ]
 };
 ;
