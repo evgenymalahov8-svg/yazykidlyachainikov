@@ -138,7 +138,8 @@
     function stageScore(st) { var a = S.ans.filter(function (x) { return x.st === st; }); return a.length ? a.filter(function (x) { return x.ok; }).length / a.length : 0; }
     function endStage() {
       var sc = stageScore(S.stage);
-      if (sc >= MOVE && S.stage < cfg.stages.length - 1) {
+      // уровни с пометкой hard (B2–C2): и дальше, и «засчитан» — только от 85%
+      if (sc >= (cfg.stages[S.stage].hard ? 0.85 : MOVE) && S.stage < cfg.stages.length - 1) {
         S.stage++; loadStage();
         top(); var c = el("div", "card pl-card pl-mid");
         c.appendChild(el("h2", null, "Этап " + S.stage + " пройден: " + stCefr(S.stage - 1)));
@@ -150,7 +151,7 @@
     }
     function finish() {
       var stages = cfg.stages, res = { date: Date.now(), form: S.form, skills: {}, passed: 0, gaps: [], dk: 0 };
-      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (a.length && stageScore(i) >= PASS) res.passed = i + 1; else break; }
+      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (a.length && stageScore(i) >= (stages[i].hard ? 0.85 : PASS)) res.passed = i + 1; else break; }
       ORD.forEach(function (s) {
         var lv = 0;
         for (var i = 0; i < stages.length; i++) {

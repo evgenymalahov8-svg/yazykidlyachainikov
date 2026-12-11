@@ -2643,9 +2643,9 @@ window.PLACE_EN = {
   cefr: {
     stages: [
     { name: "Уровень B1: самостоятельный", label: "B1", cefr: "B1" },
-    { name: "Уровень B2: свободное общение", label: "B2", cefr: "B2" },
-    { name: "Уровень C1: продвинутый", label: "C1", cefr: "C1" },
-    { name: "Уровень C2: почти как носитель", label: "C2", cefr: "C2" }
+    { name: "Уровень B2: свободное общение", label: "B2", cefr: "B2", hard: true },
+    { name: "Уровень C1: продвинутый", label: "C1", cefr: "C1", hard: true },
+    { name: "Уровень C2: почти как носитель", label: "C2", cefr: "C2", hard: true }
     ],
     bank: [
     ["v", 0, 0, "Что значит <b lang='en'>reliable</b>?", "надёжный|доступный|разумный|отзывчивый", "прилагательные"],
@@ -2729,7 +2729,39 @@ window.PLACE_EN = {
     ["g", 3, 0, "<span lang='en'>Not until the late nineteenth century ___ the theory widely accepted.</span>", "was|did|had|it was", "инверсия после not until"],
     ["g", 3, 1, "<span lang='en'>It is this assumption, rather than the data themselves, ___ the critics dispute.</span>", "that|which it|what|who", "cleft-предложения"],
     ["v", 3, 0, "Что значит <b lang='en'>The proof of the pudding is in the eating</b>?", "Всё проверяется на практике|Сначала поешь, потом говори|Пудинг вкуснее горячим|Доказательства ищут долго", "пословицы"],
-    ["v", 3, 1, "Что значит <b lang='en'>Discretion is the better part of valour</b>?", "Благоразумие — лучшая часть храбрости|Смелость города берёт|Храбрость важнее ума|Скромность украшает", "пословицы"]
+    ["v", 3, 1, "Что значит <b lang='en'>Discretion is the better part of valour</b>?", "Благоразумие — лучшая часть храбрости|Смелость города берёт|Храбрость важнее ума|Скромность украшает", "пословицы"],
+    // Повышенная сложность B2–C2
+    ["v", 1, 0, "<span lang='en'>The storm ___ havoc on the coastal towns.</span>", "wreaked|brought|did|took", "коллокации"],
+    ["v", 1, 1, "<span lang='en'>Low-income families will bear the ___ of the cuts.</span>", "brunt|blunt|burden off|bulk out", "коллокации"],
+    ["v", 1, 0, "Что значит <b lang='en'>to pay lip service to something</b>?", "поддерживать на словах, но не на деле|отдавать долги|говорить комплименты|целовать руку", "идиомы"],
+    ["g", 1, 1, "<span lang='en'>No sooner ___ than the phone rang.</span>", "had I sat down|I had sat down|did I sit down|have I sat down", "инверсия: no sooner"],
+    ["g", 1, 0, "<span lang='en'>It's high time the council ___ action.</span>", "took|takes|take|has taken", "it's high time + past"],
+    ["t", 1, 0, "<span lang='en'>Prices rose to an ___ (PRECEDENT) level.</span> Образуйте слово:", "unprecedented", "словообразование"],
+    ["t", 1, 1, "Закончите идиому «помириться»: <span lang='en'>to bury the ___</span>", "hatchet", "идиомы"],
+    ["v", 2, 0, "<span lang='en'>The outcome of the vote was a foregone ___.</span>", "conclusion|decision|result|summary", "коллокации"],
+    ["v", 2, 1, "Что значит <b lang='en'>a Pyrrhic victory</b>?", "победа, доставшаяся слишком дорогой ценой|лёгкая победа|победа по очкам|неожиданная победа", "идиомы"],
+    ["v", 2, 0, "Что значит <b lang='en'>sanguine</b> (about the prospects)?", "настроенный оптимистично|кровожадный|равнодушный|встревоженный", "ложные друзья"],
+    ["v", 2, 1, "Что значит <b lang='en'>to damn with faint praise</b>?", "унизить сдержанной, вялой похвалой|проклинать вслух|чрезмерно хвалить|молчаливо одобрить", "идиомы"],
+    ["g", 2, 0, "<span lang='en'>Scarcely ___ the meeting begun when the fire alarm went off.</span>", "had|did|has|was", "инверсия: scarcely … when"],
+    ["g", 2, 1, "<span lang='en'>Much ___ I admire her work, I cannot endorse this argument.</span>", "as|though|that|so", "уступка: much as"],
+    ["g", 2, 0, "<span lang='en'>Come what ___, we will finish the project.</span>", "may|might|will|would", "устойчивое сослагательное"],
+    ["t", 2, 0, "<span lang='en'>The report was criticised for its lack of ___ (IMPARTIAL).</span> Образуйте слово:", "impartiality", "словообразование"],
+    ["t", 2, 1, "<span lang='en'>The two positions appear to be ___ (RECONCILE).</span> Образуйте слово со значением «непримиримые»:", "irreconcilable", "словообразование"],
+    ["r", 2, 1, "<p lang='en'>The minister's statement was, to put it charitably, economical with the truth: it omitted every figure that might have undermined the government's case.</p>Как автор оценивает заявление министра?", "оно вводит в заблуждение, умалчивая о неудобных фактах|оно экономно и кратко|оно полностью правдиво|оно щедрое по отношению к оппонентам", "чтение: подтекст"],
+    ["v", 3, 0, "Что значит <b lang='en'>obdurate</b>?", "упрямый, непреклонный|прочный, долговечный|непонятный|послушный", "редкая лексика"],
+    ["v", 3, 1, "Что значит <b lang='en'>egregious</b> (error)?", "вопиющий, из ряда вон выходящий|незначительный|отличный|общепринятый", "редкая лексика"],
+    ["v", 3, 0, "Что значит <b lang='en'>mendacious</b>?", "лживый|исправимый|нищий|многословный", "редкая лексика"],
+    ["v", 3, 1, "<span lang='en'>The proposal merely ___ to the concerns of residents; nothing will actually change.</span>", "pays lip service|gives way|makes amends|takes heed", "идиомы"],
+    ["v", 3, 0, "Что значит <b lang='en'>to beg the question</b> (в строгом, логическом смысле)?", "делать вывод, заранее принимая его как данное|задавать вопрос|умолять ответить|уходить от ответа", "логика и риторика"],
+    ["v", 3, 1, "Что значит <b lang='en'>quixotic</b>?", "благородный, но непрактичный и нереалистичный|быстрый, стремительный|странный, чудаковатый в одежде|хитрый", "редкая лексика"],
+    ["g", 3, 0, "<span lang='en'>Far be it from me ___ your methods, but the results speak for themselves.</span>", "to criticise|criticising|criticise|criticised", "устойчивые конструкции"],
+    ["g", 3, 1, "<span lang='en'>Suffice it ___ that the experiment did not go as planned.</span>", "to say|saying|said|say", "устойчивое сослагательное"],
+    ["g", 3, 0, "<span lang='en'>Be that as it ___, the decision stands.</span>", "may|might|will|is", "устойчивое сослагательное"],
+    ["g", 3, 1, "<span lang='en'>The theory, ___ merits notwithstanding, fails to explain the anomaly.</span>", "its|whose|their|it's", "notwithstanding"],
+    ["t", 3, 0, "<span lang='en'>His belated ___ (ACKNOWLEDGE) of the error did little to restore trust.</span> Образуйте слово:", "acknowledgement|acknowledgment", "словообразование"],
+    ["t", 3, 1, "Одно слово: «победа, доставшаяся ценой огромных потерь» — <span lang='en'>a ___ victory</span>", "pyrrhic", "идиомы"],
+    ["r", 3, 0, "<p lang='en'>That the committee should have greeted the findings with anything other than scepticism is, in retrospect, the more surprising thing; the methodology was hardly beyond reproach.</p>Что думает автор?", "удивительно, что комитет вообще поверил: методика была небезупречной|комитет зря отнёсся скептически|методика была безупречной|результаты никто не рассматривал", "чтение: подтекст"],
+    ["r", 3, 1, "<p lang='en'>To call the reform a success would be to mistake the absence of protest for the presence of consent.</p>В чём мысль автора?", "отсутствие протестов не означает, что люди согласны|реформа удалась, потому что протестов нет|протесты доказывают согласие|реформа вызвала массовые протесты", "чтение: подтекст"]
     ]
   },
 
