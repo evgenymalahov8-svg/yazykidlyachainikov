@@ -164,3 +164,18 @@ html.ldc-noanim *, html.ldc-noanim *::before, html.ldc-noanim *::after { animati
 .pl-letters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .btn.pl-letter { min-width: 40px; font: 700 18px/1 system-ui, sans-serif; text-transform: none; }
 .btn.pl-go { margin: 0 8px 8px 0; }
+.pl-ctx { display: inline-block; margin-top: 6px; font-size: .9em; opacity: .85; }
+.pl-mist summary { cursor: pointer; }
+.pl-mist-ls { padding-left: 22px; margin: 10px 0 0; }
+.pl-mist-ls > li { margin: 0 0 14px; line-height: 1.45; }
+.pl-mist-q small { opacity: .7; text-transform: uppercase; font-size: 11px; letter-spacing: .03em; }
+.pl-mist-a { margin-top: 4px; }
+.pl-bad { color: #c62828; font-weight: 600; }
+.pl-good { color: #1b7a33; }
+.ldc-rate { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 940; display: flex; align-items: center; gap: 4px; background: #fff; border: 3px solid #111; box-shadow: 3px 3px 0 #111; padding: 4px 6px; font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: #111; max-width: calc(100vw - 16px); box-sizing: border-box; }
+.ldc-rate span { white-space: nowrap; margin-right: 2px; }
+.ldc-rate button { font: inherit; border: 2px solid #111; background: #fff; color: #111; padding: 5px 6px; cursor: pointer; min-width: 34px; }
+.ldc-rate button.on { background: #ffd23f; }
+.ldc-rate .ldc-rate-x { min-width: 0; border: 0; padding: 5px 4px; opacity: .6; }
+@media (max-width: 380px) { .ldc-rate span { display: none; } }
+body.ldc-has-rate { padding-bottom: 60px; }

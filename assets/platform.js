@@ -191,13 +191,39 @@
   function fxApply() { var f = fxGet(); document.documentElement.classList.toggle("ldc-noanim", !f.anim); }
   function fxSet(k, v) { var f = fxGet(); f[k] = v; save(FX_KEY, f); fxApply(); }
   fxApply();
+  // Плашка «скорость аудио»: появляется, как только на странице что-то озвучивается, — в любом задании с аудио
+  var RATES = [[0.5, "0.5×"], [0.75, "0.75×"], [1, "1×"], [1.25, "1.25×"], [1.5, "1.5×"]], lastMedia = null, pillOff = false;
+  function ratePill() {
+    if (pillOff || !document.body) return;
+    var p = document.getElementById("ldc-rate");
+    if (!p) {
+      p = document.createElement("div"); p.id = "ldc-rate"; p.className = "ldc-rate"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Скорость аудио");
+      p.appendChild(Object.assign(document.createElement("span"), { textContent: "🔊 Скорость" }));
+      RATES.forEach(function (x) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = x[1]; b.dataset.r = x[0];
+        b.addEventListener("click", function () {
+          fxSet("rate", x[0]); syncPill();
+          if (lastMedia && !lastMedia.paused) try { lastMedia.playbackRate = x[0]; } catch (e) {}
+        });
+        p.appendChild(b);
+      });
+      var x = document.createElement("button"); x.type = "button"; x.className = "ldc-rate-x"; x.textContent = "✕"; x.setAttribute("aria-label", "Скрыть");
+      x.addEventListener("click", function () { pillOff = true; p.remove(); document.body.classList.remove("ldc-has-rate"); }); p.appendChild(x);
+      document.body.appendChild(p); document.body.classList.add("ldc-has-rate");
+    }
+    syncPill();
+  }
+  function syncPill() {
+    var p = document.getElementById("ldc-rate"); if (!p) return; var r = fxGet().rate;
+    [].forEach.call(p.querySelectorAll("button[data-r]"), function (b) { var on = Math.abs(+b.dataset.r - r) < 0.01; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  }
   // Звук: выключенный звук глушит озвучку браузера и записи; скорость умножается на выбранную
   (function () {
     try {
       var ss = window.speechSynthesis;
-      if (ss && ss.speak && !ss.__ldc) { var sp = ss.speak.bind(ss); ss.speak = function (u) { var f = fxGet(); if (!f.sound) return; if (u && f.rate !== 1) u.rate = Math.max(0.5, Math.min(2, (u.rate || 1) * f.rate)); return sp(u); }; ss.__ldc = true; }
+      if (ss && ss.speak && !ss.__ldc) { var sp = ss.speak.bind(ss); ss.speak = function (u) { var f = fxGet(); if (!f.sound) return; ratePill(); if (u && f.rate !== 1) u.rate = Math.max(0.5, Math.min(2, (u.rate || 1) * f.rate)); return sp(u); }; ss.__ldc = true; }
       var MP = window.HTMLMediaElement && HTMLMediaElement.prototype;
-      if (MP && MP.play && !MP.__ldc) { var pl = MP.play; MP.play = function () { var f = fxGet(); if (!f.sound) this.muted = true; else if (f.rate !== 1) this.playbackRate = f.rate; return pl.apply(this, arguments); }; MP.__ldc = true; }
+      if (MP && MP.play && !MP.__ldc) { var pl = MP.play; MP.play = function () { var f = fxGet(); lastMedia = this; if (f.sound) ratePill(); if (!f.sound) this.muted = true; else this.playbackRate = f.rate; return pl.apply(this, arguments); }; MP.__ldc = true; }
     } catch (e) {}
   })();
   var reduce = false;
@@ -697,8 +723,8 @@
     box.appendChild(row("Анимации", compact ? "" : "Портал, прыгающие чайники, всплывающие буквы. Без анимаций сайт спокойнее и быстрее.", f.anim, function (v) { fxSet("anim", v); }));
     box.appendChild(row("Звук", compact ? "" : "Озвучка слов и фраз. В заданиях на слух без звука не обойтись.", f.sound, function (v) { fxSet("sound", v); }));
     var sr = hEl("div", "fx-rate"); sr.appendChild(hEl("span", null, "Скорость озвучки"));
-    [[0.75, "медленно"], [1, "обычно"], [1.15, "быстрее"]].forEach(function (x) {
-      var b = hBtn(x[1], fxGet().rate === x[0] ? "primary" : "", function () { fxSet("rate", x[0]); sr.querySelectorAll("button").forEach(function (y) { y.classList.toggle("primary", y === b); }); });
+    RATES.forEach(function (x) {
+      var b = hBtn(x[1], Math.abs(fxGet().rate - x[0]) < 0.01 ? "primary" : "", function () { fxSet("rate", x[0]); syncPill(); sr.querySelectorAll("button").forEach(function (y) { y.classList.toggle("primary", y === b); }); });
       sr.appendChild(b);
     });
     box.appendChild(sr);
