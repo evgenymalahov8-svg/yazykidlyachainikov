@@ -59,12 +59,14 @@
     cfg.stages = cfg0.stages.concat(X.stages);
     cfg.bank = cfg0.bank.concat(X.bank.map(function (q) { var c = q.slice(); c[1] = q[1] + NC; return c; }));
     var KEY = cfg.storeKey, data = load(KEY) || { attempts: [] }, S = null;
-    // строгий режим (казахский, английский): дальше — от 75%, этап засчитан — от 80%, досрочно этап не заканчивается;
+    // строгий режим (казахский, английский): досрочно этап не заканчивается;
     // задания «t» — ответ пишется самому, без вариантов
     var ORD = ORDER.concat(cfg.bank.some(function (q) { return q[0] === "t"; }) ? ["t"] : []);
-    // один порог и для «дальше», и для «засчитан»: кто прошёл этап дальше, у того он и засчитан
-    var PASS = cfg.strict ? 0.8 : 0.7;
-    function thr(i) { return cfg.stages[i] && cfg.stages[i].hard ? 0.85 : PASS; }
+    // дальше — от 65% (60%), этап засчитан — от 75% (70%), на B2–C2 — от 80%.
+    // Уровень — самый высокий засчитанный этап из пройденных: одна-две случайные ошибки на раннем этапе
+    // не обрывают тест и не роняют уровень до A1
+    var MOVE = cfg.strict ? 0.65 : 0.6, PASS = cfg.strict ? 0.75 : 0.7;
+    function thr(i) { return cfg.stages[i] && cfg.stages[i].hard ? 0.8 : PASS; }
     function tnorm(x) { return String(x).toLowerCase().replace(/ё/g, "е").replace(/[’‘`]/g, "'").replace(/[.,!?;:«»"—–-]+/g, " ").replace(/\s+/g, " ").trim(); }
     var last = data.attempts[data.attempts.length - 1];
     function top() { box.innerHTML = ""; box.scrollIntoView && window.scrollTo(0, 0); }
@@ -124,27 +126,47 @@
         c.appendChild(inp);
         if (cfg.letters) { var lb = el("div", "pl-letters"); cfg.letters.forEach(function (L) { lb.appendChild(btn(L, "small pl-letter", function () { var p0 = inp.selectionStart || inp.value.length; inp.value = inp.value.slice(0, p0) + L + inp.value.slice(p0); inp.focus(); inp.selectionStart = inp.selectionEnd = p0 + 1; })); }); c.appendChild(lb); }
         var okAns = q[4].split("|").map(tnorm);
-        var go = function () { if (!inp.value.trim()) { inp.focus(); return; } answer(okAns.indexOf(tnorm(inp.value)) >= 0 ? 1 : 0); };
+        var go = function () { if (!inp.value.trim()) { inp.focus(); return; } answer(okAns.indexOf(tnorm(inp.value)) >= 0 ? 1 : 0, inp.value.trim()); };
         inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
         c.appendChild(btn("Ответить", "primary pl-go", go));
         setTimeout(function () { inp.focus(); }, 50);
       } else {
       var opts = q[4].split("|"), right = opts[0], g = el("div", "pl-opts");
-      shuffle(opts).forEach(function (o) { g.appendChild(btn(o, "pl-opt", function () { answer(o === right ? 1 : 0); })); });
+      shuffle(opts).forEach(function (o) { g.appendChild(btn(o, "pl-opt", function () { answer(o === right ? 1 : 0, o); })); });
       c.appendChild(g);
       }
       c.appendChild(btn("Не знаю", "small pl-dk", function () { answer(-1); }));
       box.appendChild(c);
     }
-    function answer(v) { var q = S.items[S.pos]; S.ans.push({ s: q[0], st: S.stage, ok: v === 1 ? 1 : 0, dk: v === -1 ? 1 : 0, t: q[5] }); S.pos++; step(); }
+    function answer(v, given) {
+      var q = S.items[S.pos]; S.ans.push({ s: q[0], st: S.stage, ok: v === 1 ? 1 : 0, dk: v === -1 ? 1 : 0, t: q[5] });
+      // для разбора ошибок в конце (в хранилище не сохраняется)
+      if (v !== 1) (S.mist = S.mist || []).push({ q: q, your: v === -1 ? null : given, st: S.stage });
+      S.pos++; step();
+    }
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function mistCard() {
+      var M = S.mist || []; if (!M.length) return null;
+      var d = el("details", "card pl-card pl-mist"); d.open = true;
+      d.appendChild(el("summary", null, "<b>Ваши ошибки (" + M.length + ")</b> — что ответили и как правильно"));
+      var ol = el("ol", "pl-mist-ls");
+      M.forEach(function (m) {
+        var q = m.q, li = el("li");
+        var pr = q[0] === "l" ? "🔊 <span>" + esc(q[6] || "") + "</span>" + (q[3] ? "<br>" + q[3] : "") : q[3];
+        li.appendChild(el("div", "pl-mist-q", "<small>" + SK[q[0]] + " · " + stCefr(m.st) + "</small><br>" + pr));
+        li.appendChild(el("div", "pl-mist-a", "Ваш ответ: " + (m.your == null ? "<i>не знаю</i>" : "<span class='pl-bad'>" + esc(m.your) + "</span>") + "<br>Правильно: <b class='pl-good'>" + esc(q[4].split("|")[0]) + "</b>" + (q[0] === "t" && q[4].indexOf("|") > 0 ? " <small>(или " + q[4].split("|").slice(1).map(esc).join(", ") + ")</small>" : "")));
+        ol.appendChild(li);
+      });
+      d.appendChild(ol); return d;
+    }
     function stageScore(st) { var a = S.ans.filter(function (x) { return x.st === st; }); return a.length ? a.filter(function (x) { return x.ok; }).length / a.length : 0; }
     function endStage() {
       var sc = stageScore(S.stage);
       // уровни с пометкой hard (B2–C2): и дальше, и «засчитан» — только от 85%
-      if (sc >= thr(S.stage) && S.stage < cfg.stages.length - 1) {
+      if (sc >= MOVE && S.stage < cfg.stages.length - 1) {
         S.stage++; loadStage();
         top(); var c = el("div", "card pl-card pl-mid");
-        c.appendChild(el("h2", null, "Этап " + S.stage + " пройден: " + stCefr(S.stage - 1)));
+        c.appendChild(el("h2", null, "Этап " + S.stage + " позади: " + stCefr(S.stage - 1)));
         c.appendChild(el("p", null, "Дальше задания сложнее: «" + cfg.stages[S.stage].name + "». Можно остановиться и посмотреть результат."));
         var r = el("div", "row pl-row"); r.appendChild(btn("► Дальше", "primary", step)); r.appendChild(btn("Закончить и посмотреть результат", "", finish)); c.appendChild(r); box.appendChild(c);
         return;
@@ -153,15 +175,13 @@
     }
     function finish() {
       var stages = cfg.stages, res = { date: Date.now(), form: S.form, skills: {}, passed: 0, gaps: [], dk: 0 };
-      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (a.length && stageScore(i) >= thr(i)) res.passed = i + 1; else break; }
+      for (var i = 0; i < stages.length; i++) { var a = S.ans.filter(function (x) { return x.st === i; }); if (!a.length) break; if (stageScore(i) >= thr(i)) res.passed = i + 1; }
       ORD.forEach(function (s) {
+        // навык на уровне L, если по нему в сумме ≥70% верно на этапах до L и ≥50% на двух верхних из них.
+        // По одной ошибке в маленьком этапе навык не обрывается (раньше «Письмо» падало до A1 из-за одной опечатки)
+        function acc(from, to) { var a = S.ans.filter(function (x) { return x.s === s && x.st >= from && x.st < to; }); return a.length ? a.filter(function (x) { return x.ok; }).length / a.length : 1; }
         var lv = 0;
-        for (var i = 0; i < stages.length; i++) {
-          var a = S.ans.filter(function (x) { return x.st === i && x.s === s; });
-          // в этапе нет заданий на этот навык (например, письма) — этап засчитывается, если он пройден в целом
-          if (!a.length) { if (i < res.passed) { lv = i + 1; continue; } break; }
-          if (a.filter(function (x) { return x.ok; }).length / a.length < 0.5) break; lv = i + 1;
-        }
+        for (var L = res.passed; L > 0; L--) if (acc(0, L) >= 0.7 && acc(Math.max(0, L - 2), L) >= 0.5) { lv = L; break; }
         // навык не выше общего уровня: иначе в таблице C1, а сверху A1 — выглядит как поломка
         res.skills[s] = Math.min(lv, res.passed);
       });
@@ -173,6 +193,7 @@
       data = load(KEY) || data; data.attempts = data.attempts || []; data.attempts.push(res); save(KEY, data); last = res;
       top(); head("Ваш результат", "Это ориентир, а не сертификат: тест не проверяет устную речь.");
       box.appendChild(resultCard(res, data.attempts[data.attempts.length - 2], true));
+      var mc = mistCard(); if (mc) box.appendChild(mc);
       if (window.LDCPlace && LDCPlace.planCard) LDCPlace.planCard(box, KEY, cfg.courseStages, cfg.unit);
     }
     function lvName(n) { n = Math.min(n || 0, cfg.stages.length); return n === 0 ? (/A0/.test(cfg.zeroLabel) ? cfg.zeroLabel : "A0 (" + cfg.zeroLabel + ")") : cfg.stages[n - 1].label; }
