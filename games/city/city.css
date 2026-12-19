@@ -130,3 +130,9 @@ body.touch #bag { left: 50%; transform: translateX(-50%); }
 .journal li { margin: 6px 0; }
 .journal li.done { opacity: .55; text-decoration: line-through; }
 @media (max-height: 460px) { .dlg-say { font-size: 16px; } #dFace { width: 44px; height: 55px; } .opt { font-size: 14px; padding: 7px 10px; } .goal { font-size: 11px; } }
+
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.photo { background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: rotate(-1deg); }
+.photo:nth-child(2n) { transform: rotate(1.2deg); }
+.photo img { width: 100%; height: 110px; object-fit: contain; image-rendering: pixelated; background: linear-gradient(#bfe3f5, #e8f4fa); }
+.photo.none span { font-family: var(--pixel); font-size: 28px; height: 110px; display: flex; align-items: center; opacity: .4; }

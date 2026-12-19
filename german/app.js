@@ -342,7 +342,7 @@
     ["Главная", [["home", "Обзор и приветствие"], ["test", "Тест на уровень языка"], ["progress", "Мой прогресс"], ["materials", "Полезные материалы"]]],
     ["Основной курс", [["map", "Карта уровней"], ["next", "Программа: от нуля до B1"], ["grammar", "Грамматика"], ["hw", "Домашние задания"], ["listen", "Аудирование"]]],
     ["Словарь", [["words", "Все слова"], ["cards", "Карточки для запоминания"], ["speech", "Разговорная речь и сленг"], ["formal", "Вежливый немецкий: du и Sie"], ["sounds", "Звуки и чтение"]]],
-    ["Практика", [["practice", "Тренировка и ошибки"]]],
+    ["Практика", [["practice", "Тренировка и ошибки"], ["city", "Игра «Турист в большом городе»"]]],
     ["Дополнительные курсы", [["b2", "Углублённый курс B2"], ["ielts", "Подготовка к Goethe-Zertifikat"]]]
   ];
   var SERVICE = [["support", "Поддержка · Ayuda"], ["studio", "Студия озвучки"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
@@ -383,7 +383,7 @@
 
   // ---------- маршрутизация ----------
   var S = null;
-  var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: viewStudio, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
+  var ROUTES = { city: viewCityGame, dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: viewStudio, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
   if (C1L.length) ROUTES.c1 = function (v) { viewC1(v); };
   ROUTES.dialogs = function (v) { pageHead(v, "Бытовые диалоги", "Кафе, магазин, дорога, аптека, такси и телефон: слушайте, читайте перевод и тренируйтесь отвечать."); var d = el("div"); v.appendChild(d); if (window.LDCDialogs) LDCDialogs.render(d, COURSE_ID); };
   ROUTES.similar = function (v) { pageHead(v, "Похожие звуки и слова", "Пары, которые легко перепутать: звуки, слова с разницей в одну букву и ложные друзья."); var d = el("div"); v.appendChild(d); if (window.LDC && LDC.similar) LDC.similar(d, COURSE_ID); };
@@ -1310,6 +1310,17 @@
     if (!steps.length) { toast("Пока нечего тренировать: пройдите хотя бы первый уровень."); return; }
     S = trainSession(title, steps, back);
     if (location.hash === "#train") route(); else location.hash = "#train";
+  }
+  function viewCityGame(v) {
+    var first = settings.dialect !== "us", city = first ? "Берлин" : "Вена";
+    pageHead(v, "Турист в большом городе", "Пиксельная игра: вы турист в " + (first ? "Берлине" : "Вене") + ". Спросите дорогу, заселитесь в отель, купите продукты, закажите кофе, возьмите билет в метро и посмотрите достопримечательности — всё на местном языке.");
+    var c = card("Играть", "g-launch");
+    c.appendChild(el("p", null, "Город зависит от варианта языка, который вы учите: Берлин или Вена. Сейчас: " + city + ". Незнакомые слова разгадываются в блокноте и потом попадают в карточки курса."));
+    c.appendChild(el("p", "notice-small", "Игра открывается на весь экран. На телефоне лучше держать его горизонтально. Прогресс сохраняется."));
+    var r = el("div", "row");
+    r.appendChild(aBtn("../games/city/index.html?lang=de&city=" + (first ? "berlin" : "wien"), "► Играть: " + city, "primary"));
+    r.appendChild(aBtn("../games/city/index.html?lang=de&city=" + (first ? "wien" : "berlin"), first ? "Вена" : "Берлин", "small"));
+    c.appendChild(r); v.appendChild(c);
   }
   function viewPractice(v) {
     pageHead(v, "Тренировка", "Повторяйте изученное: смешанные задания, работа над ошибками, задания на слух и предложения. Тренировка не влияет на звёзды, но даёт XP.");

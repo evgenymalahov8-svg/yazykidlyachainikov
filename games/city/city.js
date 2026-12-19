@@ -5,55 +5,31 @@
    Графика рисуется кодом. Сохранение: localStorage "en_v1_city". */
 (function () {
   "use strict";
-  var KEY = "en_v1_city", T = 16, W = 48, H = 34;
+  var KEY = "", T = 16, W = 48, H = 34;
   var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var TOUCH = "ontouchstart" in window || navigator.maxTouchPoints > 0;
   var I = window.LPX;
 
-  // ================= ГОРОД И ДИАЛЕКТ =================
-  var DIA = "uk";
-  try { var st = JSON.parse(localStorage.getItem("en_v1_settings") || "{}") || {}; if (st.dialect === "us" || st.accent === "us") DIA = "us"; } catch (e) {}
-  var Q = /[?&]city=(london|newyork)/.exec(location.search); if (Q) DIA = Q[1] === "newyork" ? "us" : "uk";
-  var US = DIA === "us";
-  var C = US ? {
-    city: "Нью-Йорк", cityEn: "New York", cur: "$", curName: "dollars", lang: "en-US",
-    money: [[2000, "$20", 1], [1000, "$10", 1], [500, "$5", 1], [100, "$1", 1], [25, "25¢", 0], [10, "10¢", 0], [5, "5¢", 0]],
-    start: 5000, shop: "DELI", cafe: "COFFEE", station: "SUBWAY", pharmacy: "DRUGSTORE", theatre: "THEATER",
-    lift: "elevator", takeaway: "to go", single: "one-way", ret: "round trip", metro: "subway", floorWord: "floor"
-  } : {
-    city: "Лондон", cityEn: "London", cur: "£", curName: "pounds", lang: "en-GB",
-    money: [[2000, "£20", 1], [1000, "£10", 1], [500, "£5", 1], [200, "£2", 0], [100, "£1", 0], [50, "50p", 0], [20, "20p", 0], [10, "10p", 0]],
-    start: 4000, shop: "MINI MARKET", cafe: "CAFÉ", station: "UNDERGROUND", pharmacy: "PHARMACY", theatre: "THEATRE",
-    lift: "lift", takeaway: "take away", single: "single", ret: "return", metro: "Underground", floorWord: "floor"
-  };
-  function price(c) { var d = Math.floor(c / 100), r = c % 100; return C.cur + d + "." + (r < 10 ? "0" : "") + r; }
-  function priceSay(c) {
-    var d = Math.floor(c / 100), r = c % 100, NUMW = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
-    function n(v) { if (v <= 20) return NUMW[v]; var t = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"][Math.floor(v / 10)]; return t + (v % 10 ? "-" + NUMW[v % 10] : ""); }
-    if (US) return n(d) + " " + (d === 1 ? "dollar" : "dollars") + (r ? " " + n(r) : "");
-    return n(d) + " " + (d === 1 ? "pound" : "pounds") + (r ? " " + n(r) : "");
-  }
-
-  // ================= СЛОВА ДЛЯ БЛОКНОТА =================
-  // [слово (как звучит), иконка, перевод]
-  var PAGES = [
-    { t: "Вежливые слова", w: [["excuse me", "excuse", "извините (чтобы обратиться)"], ["please", "please", "пожалуйста"], ["thank you", "thanks", "спасибо"], ["sorry", "sorry", "простите"], ["here you are", "give", "вот, пожалуйста (протягивая)"]] },
-    { t: "Дорога", w: [["left", "left", "налево"], ["right", "right", "направо"], ["straight on", "straight", "прямо"], ["turn", "turn", "повернуть"], ["where", "pin", "где"]] },
-    { t: "Отель", w: [["key", "key", "ключ"], ["room", "door", "номер, комната"], ["passport", "passport", "паспорт"], [C.lift, "lift", "лифт"], ["night", "moon", "ночь"]] },
-    { t: "Магазин", w: [["water", "water", "вода"], ["sandwich", "sandwich", "сэндвич"], ["bag", "bag", "пакет"], ["receipt", "receipt", "чек"]] },
-    { t: "Деньги", w: [["cash", "cash", "наличные"], ["card", "card", "карта"], ["change", "coin", "сдача"]] },
-    { t: "Кафе", w: [["coffee", "coffee", "кофе"], ["tea", "tea", "чай"], ["small", "cupS", "маленький"], ["large", "cupL", "большой"]] },
-    { t: "Время", w: [["o'clock", "oclock", "ровно (о часах)"], ["half past", "halfpast", "половина (30 минут)"], ["quarter past", "quarterpast", "четверть (15 минут)"], ["quarter to", "quarterto", "без четверти"]] },
-    { t: "Транспорт", w: [["ticket", "ticket", "билет"], [C.single, "n1", "в одну сторону"], [C.ret, "n2", "туда и обратно"], ["museum", "house", "музей"]] }
-  ];
+  // ================= ЯЗЫК, ГОРОД И ДИАЛЕКТ =================
+  // Пакет языка (pack-*.js): города по диалекту, слова блокнота, реплики, деньги, достопримечательности.
+  var LQ = /[?&]lang=(en|es|de|kk)/.exec(location.search), LANG = LQ ? LQ[1] : "en", P = (window.CITY_PACKS || {})[LANG] || window.CITY_PACKS.en;
+  KEY = P.keys.save;
+  var DIA = Object.keys(P.cities)[0];
+  try { var st = JSON.parse(localStorage.getItem(P.keys.set) || "{}") || {}; if (P.cities[st.dialect]) DIA = st.dialect; } catch (e) {}
+  var Q = /[?&]city=([a-z]+)/.exec(location.search); if (Q && P.cityParam[Q[1]]) DIA = P.cityParam[Q[1]];
+  var C = P.cities[DIA], US = C.drive === "right" && LANG === "en";
+  C.signs.hotel = C.signs.hotel || "HOTEL";
+  function price(c) { if (!C.minor) return c + " " + C.cur; var d = Math.floor(c / 100), r = c % 100; return C.curAfter ? d + "," + (r < 10 ? "0" : "") + r + " " + C.cur : C.cur + d + "." + (r < 10 ? "0" : "") + r; }
+  function priceSay(c) { return P.priceSay(c, C); }
+  var PAGES = P.pages(C, DIA !== Object.keys(P.cities)[0]);
   var WORDS = {}; PAGES.forEach(function (p) { p.w.forEach(function (w) { WORDS[w[0]] = w; }); });
 
   // ================= СОСТОЯНИЕ =================
-  function fresh() { return { v: 1, dia: DIA, time: 600, money: C.start, q: 0, bag: ["suitcase", "passport"], seen: {}, solved: {}, picks: {}, px: 6.5, py: 26.7, dir: 2, intro: false, sound: true, room: 0, nextAsk: 900, done: {} }; }
-  var S = (function () { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); return r && r.v === 1 && r.dia === DIA ? r : fresh(); } catch (e) { return fresh(); } })();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function courseXp(n) { try { var p = JSON.parse(localStorage.getItem("en_v1_progress") || "{}") || {}; p.xp = (p.xp || 0) + n; localStorage.setItem("en_v1_progress", JSON.stringify(p)); } catch (e) {} }
-  function courseWord(w) { try { var s = JSON.parse(localStorage.getItem("en_v1_srs") || "{}") || {}; if (!s[w]) { var d = new Date(); s[w] = { b: 0, due: Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) }; localStorage.setItem("en_v1_srs", JSON.stringify(s)); } } catch (e) {} }
+  function fresh() { return { v: 2, dia: DIA, time: 600, money: C.start, q: 0, bag: ["suitcase", "passport"], seen: {}, solved: {}, picks: {}, px: 6.5, py: 26.7, dir: 2, intro: false, sound: true, room: 0, nextAsk: 60, done: {}, photos: {} }; }
+  var S = (function () { try { var all = JSON.parse(localStorage.getItem(KEY) || "null"); var r = all && all[DIA]; return r && r.v === 2 ? r : fresh(); } catch (e) { return fresh(); } })();
+  function save() { try { var all = JSON.parse(localStorage.getItem(KEY) || "null") || {}; if (all.v) all = {}; all[DIA] = S; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }
+  function courseXp(n) { try { var p = JSON.parse(localStorage.getItem(P.keys.prog) || "{}") || {}; if (LANG === "kk") { p.xp = (p.xp || 0) + n; } else p.xp = (p.xp || 0) + n; localStorage.setItem(P.keys.prog, JSON.stringify(p)); } catch (e) {} }
+  function courseWord(w) { if (!P.keys.srs) return; try { var s = JSON.parse(localStorage.getItem(P.keys.srs) || "{}") || {}; if (!s[w]) { var d = new Date(); s[w] = { b: 0, due: Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) }; localStorage.setItem(P.keys.srs, JSON.stringify(s)); } } catch (e) {} }
 
   // ================= УТИЛИТЫ =================
   function $(id) { return document.getElementById(id); }
@@ -77,11 +53,15 @@
   var synth = window.speechSynthesis || null;
   function speak(text) {
     if (!synth || !text) return;
-    try { synth.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = C.lang; u.rate = 0.88;
-      if (!IOS) { var vs = synth.getVoices() || [], re = new RegExp("^" + C.lang.replace("-", "[-_]"), "i"), v = vs.filter(function (x) { return re.test(x.lang); })[0] || vs.filter(function (x) { return /^en/i.test(x.lang); })[0]; if (v) u.voice = v; }
-      synth.speak(u); } catch (e) {}
+    try {
+      synth.cancel(); var u = new SpeechSynthesisUtterance(C.ttsText ? C.ttsText(text) : text); u.lang = C.tts; u.rate = 0.88;
+      var vs = synth.getVoices() || [], base = C.tts.slice(0, 2), re = new RegExp("^" + C.tts.replace("-", "[-_]"), "i");
+      var v = vs.filter(function (x) { return re.test(x.lang); })[0] || vs.filter(function (x) { return x.lang.slice(0, 2).toLowerCase() === base; })[0];
+      if (!v && C.ttsFallback) { u.lang = C.ttsFallback; u.text = C.ttsText ? C.ttsText(text, true) : text; }
+      else if (v && !IOS) u.voice = v;
+      synth.speak(u);
+    } catch (e) {}
   }
-
   // ================= ПИКСЕЛЬНАЯ ГРАФИКА =================
   function shade(hex, k) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; function f(v) { return Math.max(0, Math.min(255, Math.round(v * k))); } return "#" + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1); }
   // мягкий цветной контур
@@ -134,12 +114,12 @@
     { id: "i", name: "Omar", skin: "#b97a56", hair: "#1a1a1a", top: "#00897b", pants: "#283593", style: 0 }, { id: "j", name: "Grace", skin: "#7a4a30", hair: "#1a1a1a", top: "#ffd166", pants: "#4b3f72", style: 1 }
   ];
   var STAFF = {
-    guide: { id: "guide", name: US ? "Officer Diaz" : "Kate", skin: "#e9b88f", hair: "#3b2414", top: US ? "#2d4a8a" : "#e5484d", pants: "#2b2540", style: 1, cap: US ? "#1f3568" : null },
-    hotel: { id: "hotel", name: "Receptionist", skin: "#f1c27d", hair: "#2b1d12", top: "#2b2540", pants: "#2b2540", style: 0 },
-    shop: { id: "shop", name: "Cashier", skin: "#c68642", hair: "#111111", top: "#3fae5a", pants: "#333", style: 1 },
-    cafe: { id: "cafe", name: "Barista", skin: "#ffe0bd", hair: "#d35400", top: "#6d4c41", pants: "#333", style: 1, cap: "#6d4c41" },
-    station: { id: "station", name: "Ticket office", skin: "#8d5524", hair: "#2b1d12", top: "#1e5aa8", pants: "#2b2540", style: 0, cap: "#1e5aa8" },
-    museum: { id: "museum", name: "Museum guide", skin: "#f3d2b3", hair: "#7b4a2a", top: "#7a2f5a", pants: "#2b2540", style: 1 }
+    guide: { id: "guide", name: P.roles.guide[Object.keys(P.cities).indexOf(DIA)] || P.roles.guide[0], skin: "#e9b88f", hair: "#3b2414", top: US ? "#2d4a8a" : "#e5484d", pants: "#2b2540", style: 1, cap: US ? "#1f3568" : null },
+    hotel: { id: "hotel", name: P.roles.hotel, skin: "#f1c27d", hair: "#2b1d12", top: "#2b2540", pants: "#2b2540", style: 0 },
+    shop: { id: "shop", name: P.roles.shop, skin: "#c68642", hair: "#111111", top: "#3fae5a", pants: "#333", style: 1 },
+    cafe: { id: "cafe", name: P.roles.cafe, skin: "#ffe0bd", hair: "#d35400", top: "#6d4c41", pants: "#333", style: 1, cap: "#6d4c41" },
+    station: { id: "station", name: P.roles.station, skin: "#8d5524", hair: "#2b1d12", top: "#1e5aa8", pants: "#2b2540", style: 0, cap: "#1e5aa8" },
+    museum: { id: "museum", name: P.roles.museum, skin: "#f3d2b3", hair: "#7b4a2a", top: "#7a2f5a", pants: "#2b2540", style: 1 }
   };
 
   // ---- тайлы ----
@@ -162,18 +142,19 @@
   // перед домами
   setG(18, 0, 31, 10, "f"); setG(36, 0, 47, 10, "f"); setG(0, 15, 13, 22, "f"); setG(18, 15, 31, 22, "f"); setG(36, 15, 47, 22, "f"); setG(0, 27, 13, 33, "f"); setG(18, 27, 31, 33, "f"); setG(36, 27, 47, 33, "f");
   // ---- здания: x, y (верх), w, h (в тайлах), дверь (x тайла), стиль ----
+  var BS = C.build, PL = { brick: ["brick", "#b5654a", "#c27a5a"], brown: ["brown", "#8a5a44", "#9a6a52"], plain: ["plain", "#e8c9a0", "#d9a98a"], pastel: ["plain", "#f2c6b4", "#b9d8c9"] }[BS] || ["brick", "#b5654a", "#c27a5a"];
   var BUILD = [
-    { id: "hotel", x: 19, y: 1, w: 12, h: 9, door: 24, sign: "HOTEL", st: US ? "tower" : "brick", wall: US ? "#c9a27e" : "#b5654a", roof: US ? "#6f5a4a" : "#4a3f5c", aw: ["#2b4a8a", "#f6f1e4"] },
-    { id: "museum", x: 37, y: 1, w: 10, h: 9, door: 41, sign: "MUSEUM", st: "museum", wall: "#e8dcc4", roof: "#8a8172" },
-    { id: "shop", x: 1, y: 16, w: 12, h: 6, door: 6, sign: C.shop, st: US ? "brown" : "brick", wall: US ? "#8a5a44" : "#c27a5a", roof: "#5a4a5c", aw: ["#3fae5a", "#f6f1e4"] },
-    { id: "cafe", x: 19, y: 16, w: 7, h: 6, door: 22, sign: C.cafe, st: "shopfront", wall: "#e9c98f", roof: "#6d4c41", aw: ["#e5484d", "#f6f1e4"] },
-    { id: "books", x: 26, y: 16, w: 5, h: 6, door: -1, sign: "BOOKS", st: "shopfront", wall: "#7fb3c8", roof: "#3d5a6b", aw: ["#2b4a8a", "#f6f1e4"] },
-    { id: "station", x: 37, y: 16, w: 10, h: 6, door: 41, sign: C.station, st: "station", wall: "#d7d2c8", roof: "#4a4f63" },
-    { id: "pharm", x: 1, y: 28, w: 12, h: 5, door: -1, sign: C.pharmacy, st: US ? "brown" : "brick", wall: US ? "#9a6a52" : "#a85a48", roof: "#4a3f5c", aw: ["#3fae5a", "#f6f1e4"] },
-    { id: "theatre", x: 19, y: 28, w: 12, h: 5, door: -1, sign: C.theatre, st: "theatre", wall: "#c94f5a", roof: "#5a2a3a" },
-    { id: "flats", x: 37, y: 28, w: 10, h: 5, door: -1, sign: "", st: US ? "tower" : "brick", wall: US ? "#9aa6b8" : "#b87a5a", roof: "#4a4f63" }
+    { id: "hotel", x: 19, y: 1, w: 12, h: 9, door: 24, sign: C.signs.hotel, st: BS === "brown" ? "tower" : PL[0], wall: BS === "brown" ? "#c9a27e" : PL[1], roof: BS === "brown" ? "#6f5a4a" : "#4a3f5c", aw: ["#2b4a8a", "#f6f1e4"] },
+    { id: "museum", x: 37, y: 1, w: 10, h: 9, door: 41, sign: C.signs.museum, st: "museum", wall: "#e8dcc4", roof: "#8a8172" },
+    { id: "shop", x: 1, y: 16, w: 12, h: 6, door: 6, sign: C.signs.shop, st: PL[0], wall: PL[2], roof: "#5a4a5c", aw: ["#3fae5a", "#f6f1e4"] },
+    { id: "cafe", x: 19, y: 16, w: 7, h: 6, door: 22, sign: C.signs.cafe, st: "shopfront", wall: "#e9c98f", roof: "#6d4c41", aw: ["#e5484d", "#f6f1e4"] },
+    { id: "books", x: 26, y: 16, w: 5, h: 6, door: -1, sign: C.signs.books || "", st: "shopfront", wall: "#7fb3c8", roof: "#3d5a6b", aw: ["#2b4a8a", "#f6f1e4"] },
+    { id: "station", x: 37, y: 16, w: 10, h: 6, door: 41, sign: C.signs.station, st: "station", wall: "#d7d2c8", roof: "#4a4f63" }
   ];
+  // достопримечательности: три площадки в нижнем ряду кварталов
+  var SLOTS = [[1, 27, 12, 6], [19, 27, 12, 6], [37, 27, 10, 6]];
   BUILD.forEach(function (b) { setS(b.x, b.y, b.x + b.w - 1, b.y + b.h - 1, true); });
+  SLOTS.forEach(function (q) { setG(q[0], q[1], q[0] + q[2] - 1, q[1] + q[3] - 1, "g"); setG(q[0], q[1], q[0] + q[2] - 1, q[1], "p"); setG(q[0] + Math.floor(q[2] / 2) - 2, q[1], q[0] + Math.floor(q[2] / 2) + 1, q[1] + q[3] - 1, "p"); setS(q[0], q[1] + 1, q[0] + q[2] - 1, q[1] + q[3] - 1, true); });
   // края карты
   setS(0, 0, W - 1, 0, true); setS(0, H - 1, W - 1, H - 1, true); setS(0, 0, 0, H - 1, true); setS(W - 1, 0, W - 1, H - 1, true);
 
@@ -216,22 +197,24 @@
     r(0, roofH, wpx, hpx - roofH, b.wall);
     if (b.st === "brick" || b.st === "brown" || b.st === "theatre") for (var yb = roofH + 2; yb < hpx; yb += 4) { r(0, yb, wpx, 1, shade(b.wall, 0.86)); for (var xb = ((yb / 4) % 2) * 4; xb < wpx; xb += 8) r(xb, yb - 3, 1, 3, shade(b.wall, 0.88)); }
     if (b.st === "tower") { for (var gx = 2; gx < wpx; gx += 8) r(gx, roofH, 1, hpx - roofH, shade(b.wall, 0.85)); }
+    if (b.st === "plain") { for (var yp = roofH + 3; yp < hpx; yp += 6) if (hash(yp, b.x, 3) > 0.6) r(0, yp, wpx, 1, shade(b.wall, 0.94)); }
     if (b.st === "museum") { x.clearRect(0, 0, wpx, roofH + 14); for (var t = 0; t < 22; t++) r(Math.round(wpx / 2 - t * (wpx / 2) / 22), t + 2, Math.max(1, Math.round(t * wpx / 22)), 1, t % 4 === 0 ? shade(b.roof, 0.8) : b.roof); r(0, 24, wpx, 4, "#d8cdb6"); for (var col = 6; col < wpx - 4; col += 14) { r(col, 30, 6, hpx - 50, "#f6efe0"); r(col + 4, 30, 2, hpx - 50, "#d8cdb6"); } }
     if (b.chim !== false && b.st === "brick") { r(10, -4 + 4, 6, 6, shade(b.wall, 0.8)); r(wpx - 18, 0, 6, 6, shade(b.wall, 0.8)); }
     // окна
-    var winRows = Math.max(1, Math.floor((hpx - roofH - 30) / 22) + (b.st === "tower" ? 1 : 0)), shopRow = b.st === "shopfront" || b.st === "brick" || b.st === "brown";
+    var winRows = Math.max(1, Math.floor((hpx - roofH - 30) / 22) + (b.st === "tower" ? 1 : 0)), shopRow = b.st === "shopfront" || b.st === "brick" || b.st === "brown" || b.st === "plain";
     for (var row = 0; row < winRows; row++) {
       var wy = roofH + 6 + row * 22; if (wy + 14 > hpx - 26) break;
       for (var wx = 8; wx + 10 < wpx - 4; wx += 18) {
         r(wx - 1, wy - 1, 12, 16, shade(b.wall, 0.7)); r(wx, wy, 10, 14, "#8ecae6"); r(wx, wy, 10, 2, "#c9ecfa"); r(wx + 4, wy, 2, 14, shade(b.wall, 0.75)); r(wx, wy + 6, 10, 1, shade(b.wall, 0.75)); r(wx + 1, wy + 2, 2, 2, "#ffffff");
         if (b.st === "brick") r(wx - 2, wy + 14, 14, 2, "#e9e1d0");
+        if (b.st === "plain") { r(wx - 3, wy + 13, 16, 2, "#4a4458"); for (var bb2 = wx - 3; bb2 < wx + 13; bb2 += 3) r(bb2, wy + 9, 1, 4, "#4a4458"); r(wx - 3, wy + 9, 16, 1, "#4a4458"); r(wx - 1, wy - 3, 12, 2, shade(b.wall, 1.12)); }
         lx.fillStyle = hash(wx, wy, b.x) > 0.35 ? "#ffd987" : "rgba(0,0,0,0)"; lx.fillRect(wx, wy, 10, 14);
       }
       if (b.st === "brown" && row % 1 === 0) { r(4, wy + 15, wpx - 8, 1, "#2b2b33"); for (var fe = 6; fe < wpx - 6; fe += 6) r(fe, wy + 12, 1, 4, "#2b2b33"); }
     }
     // первый этаж
     var gy = hpx - 26;
-    if (b.st === "station") { r(0, gy - 4, wpx, 30, shade(b.wall, 0.95)); signText(x, b.sign, wpx / 2, gy + 2, "#ffffff", US ? "#2f7d4a" : "#d73a3a"); }
+    if (b.st === "station") { r(0, gy - 4, wpx, 30, shade(b.wall, 0.95)); signText(x, b.sign, wpx / 2, gy + 2, "#ffffff", C.stationColor || "#d73a3a"); }
     else if (b.aw && shopRow) { for (var a = 0; a < wpx; a += 8) { r(a, gy - 6, 8, 8, (a / 8) % 2 ? b.aw[0] : b.aw[1]); r(a + 1, gy + 2, 6, 1, (a / 8) % 2 ? b.aw[0] : b.aw[1]); } }
     if (b.sign && b.st !== "station") signText(x, b.sign, wpx / 2, b.st === "museum" ? roofH + 6 : gy - 12, b.st === "theatre" ? "#ffd166" : "#2b2540", b.st === "theatre" ? "#2b1d2a" : "#fff6e4");
     // витрины
@@ -264,12 +247,17 @@
   var TREES = [treeImg(0), treeImg(1)];
   function lampImg() { var c = canvas(8, 30), x = c.getContext("2d"); x.fillStyle = "#3a3f52"; x.fillRect(3, 6, 2, 23); x.fillRect(1, 28, 6, 2); x.fillRect(1, 3, 6, 2); x.fillStyle = "#ffe9a8"; x.fillRect(2, 5, 4, 3); return selout(c, 0.5); }
   function benchImg() { var c = canvas(24, 14), x = c.getContext("2d"); x.fillStyle = "#a8673a"; x.fillRect(1, 2, 22, 3); x.fillRect(1, 7, 22, 3); x.fillStyle = "#c98a52"; x.fillRect(1, 2, 22, 1); x.fillRect(1, 7, 22, 1); x.fillStyle = "#3a3f52"; x.fillRect(2, 10, 2, 4); x.fillRect(20, 10, 2, 4); return selout(c, 0.5); }
-  function boxImg() { // UK: телефонная будка, US: пожарный гидрант
-    if (US) { var c = canvas(10, 14), x = c.getContext("2d"); x.fillStyle = "#e5484d"; x.fillRect(2, 3, 6, 10); x.fillRect(0, 6, 10, 3); x.fillRect(3, 1, 4, 2); x.fillStyle = "#ff8a8a"; x.fillRect(3, 3, 1, 8); return selout(c, 0.45); }
+  function boxImg() { // телефонная будка (Лондон), гидрант (Нью-Йорк), афишная тумба (Берлин, Вена), клумба (другие)
+    if (C.decor === "litfass") { var cl = canvas(14, 30), xl = cl.getContext("2d"); xl.fillStyle = "#3f6f5a"; xl.fillRect(2, 0, 10, 3); xl.fillRect(1, 27, 12, 3); xl.fillStyle = "#f2ead6"; xl.fillRect(2, 3, 10, 24); ["#e5484d", "#3f8fdf", "#f6c945", "#4caf50"].forEach(function (col, i) { xl.fillStyle = col; xl.fillRect(3 + (i % 2) * 4, 5 + i * 5, 4, 4); }); return selout(cl, 0.45); }
+    if (C.decor === "planter") { var cp = canvas(16, 16), xp = cp.getContext("2d"); xp.fillStyle = "#b5654a"; xp.fillRect(1, 9, 14, 7); xp.fillStyle = "#4caf50"; xp.fillRect(2, 4, 12, 6); ["#ff6fae", "#ffd166", "#e5484d"].forEach(function (col, i) { xp.fillStyle = col; xp.fillRect(3 + i * 4, 3 + (i % 2), 3, 3); }); return selout(cp, 0.45); }
+    if (C.decor === "hydrant") { var c = canvas(10, 14), x = c.getContext("2d"); x.fillStyle = "#e5484d"; x.fillRect(2, 3, 6, 10); x.fillRect(0, 6, 10, 3); x.fillRect(3, 1, 4, 2); x.fillStyle = "#ff8a8a"; x.fillRect(3, 3, 1, 8); return selout(c, 0.45); }
     var c2 = canvas(14, 30), y = c2.getContext("2d"); y.fillStyle = "#d32f2f"; y.fillRect(1, 2, 12, 28); y.fillRect(2, 0, 10, 2); y.fillStyle = "#9fd6ee"; for (var i = 0; i < 3; i++) { y.fillRect(3, 6 + i * 6, 3, 4); y.fillRect(8, 6 + i * 6, 3, 4); } y.fillStyle = "#fff6e4"; y.fillRect(3, 3, 8, 2); return selout(c2, 0.45);
   }
-  function busStopImg() { var c = canvas(32, 30), x = c.getContext("2d"); x.fillStyle = "#3a3f52"; x.fillRect(2, 4, 2, 26); x.fillRect(28, 4, 2, 26); x.fillStyle = US ? "#2f7d4a" : "#d32f2f"; x.fillRect(0, 0, 32, 5); x.fillStyle = "rgba(170,220,240,.75)"; x.fillRect(4, 6, 24, 16); x.fillStyle = "#fff6e4"; x.font = "bold 6px monospace"; x.textAlign = "center"; x.fillText("BUS STOP", 16, 4); return selout(c, 0.5); }
+  function busStopImg() { var t = C.signs.busstop || "BUS STOP", m = canvas(10, 10).getContext("2d"); m.font = "bold 6px monospace"; var tw = Math.ceil(m.measureText(t).width) + 6, w = Math.max(32, tw), c = canvas(w, 30), x = c.getContext("2d"); x.fillStyle = "#3a3f52"; x.fillRect(2, 4, 2, 26); x.fillRect(w - 4, 4, 2, 26); x.fillStyle = C.stationColor || "#d32f2f"; x.fillRect(0, 0, w, 6); x.fillStyle = "rgba(170,220,240,.75)"; x.fillRect(4, 7, w - 8, 15); x.fillStyle = "#fff6e4"; x.font = "bold 6px monospace"; x.textAlign = "center"; x.fillText(t, w / 2, 5); return selout(c, 0.5); }
   function fountainImg() { var c = canvas(64, 64), x = c.getContext("2d"); x.fillStyle = "#d8cdb6"; x.fillRect(0, 0, 64, 4); x.fillRect(0, 60, 64, 4); x.fillRect(0, 0, 4, 64); x.fillRect(60, 0, 4, 64); x.fillRect(26, 22, 12, 20); x.fillStyle = "#f6efe0"; x.fillRect(28, 16, 8, 8); x.fillStyle = "#bfe8ff"; x.fillRect(31, 6, 2, 12); x.fillRect(27, 10, 2, 6); x.fillRect(35, 10, 2, 6); return selout(c, 0.5); }
+  function plaqueImg() { var c = canvas(14, 16), x = c.getContext("2d"); x.fillStyle = "#4a3f5c"; x.fillRect(6, 8, 2, 8); x.fillStyle = "#2f5d4a"; x.fillRect(0, 0, 14, 9); x.fillStyle = "#f6f1e4"; x.fillRect(2, 2, 10, 1); x.fillRect(2, 4, 8, 1); x.fillRect(2, 6, 9, 1); return selout(c, 0.5); }
+  var PLAQUE = plaqueImg();
+  var LMS = C.landmarks.map(function (L, i) { var q = SLOTS[i], img = window.LMK.draw(L.type, L.o); return { L: L, q: q, img: img, x: (q[0] + q[2] / 2) * T - img.width / 2, y: (q[1] + q[3]) * T - img.height, px: q[0] + Math.floor(q[2] / 2) }; });
   var LAMP = lampImg(), BENCH = benchImg(), BOX = boxImg(), BUSSTOP = busStopImg(), FOUNT = fountainImg();
   var OBJ = [];
   function addTree(x, y, k) { OBJ.push({ t: "tree", x: x, y: y, k: k }); if (solid[y + 1]) { solid[y + 1][x] = true; solid[y + 1][x + 1] = true; } }
@@ -279,7 +267,9 @@
   [[3, 23], [9, 14], [27, 14], [45, 14], [21, 23], [45, 23]].forEach(function (p) { OBJ.push({ t: "lamp", x: p[0], y: p[1] }); });
   OBJ.push({ t: "bench", x: 2, y: 6 }); OBJ.push({ t: "bench", x: 10, y: 6 }); OBJ.push({ t: "fount", x: 5, y: 4 });
   OBJ.push({ t: "box", x: 13, y: 23 }); OBJ.push({ t: "box", x: 36, y: 11 }); OBJ.push({ t: "busstop", x: 4, y: 26 });
-  OBJ.forEach(function (o) { if (o.t === "lamp" || o.t === "box") solid[o.y][o.x] = true; if (o.t === "bench") { solid[o.y][o.x] = true; solid[o.y][o.x + 1] = true; } });
+  LMS.forEach(function (m) { OBJ.push({ t: "plaque", x: m.px - 2, y: m.q[1] }); });
+  OBJ.push({ t: "parksign", x: 4, y: 10 });
+  OBJ.forEach(function (o) { if (o.t === "lamp" || o.t === "box" || o.t === "plaque" || o.t === "parksign") solid[o.y][o.x] = true; if (o.t === "bench") { solid[o.y][o.x] = true; solid[o.y][o.x + 1] = true; } });
 
   // ---- машины ----
   function carImg(kind, color) {
@@ -290,12 +280,12 @@
     var m = canvas(w, h), mx = m.getContext("2d"); mx.translate(w, 0); mx.scale(-1, 1); mx.drawImage(c, 0, 0);
     return [c, m];
   }
-  var CARK = US ? [["taxi", "#f6c945"], ["taxi", "#f6c945"], ["car", "#5a8ed8"], ["car", "#e9e4da"], ["bus", "#3f8fdf"]] : [["bus", "#d32f2f"], ["car", "#2b2b33"], ["car", "#5a8ed8"], ["bus", "#d32f2f"], ["car", "#3fae5a"]];
+  var CARK = C.cars;
   var cars = [];
   // левостороннее движение в Лондоне, правостороннее в Нью-Йорке
   HROADS.forEach(function (ry, i) {
     [0, 1].forEach(function (lane) {
-      var east = US ? lane === 1 : lane === 0, k = CARK[(i * 2 + lane) % CARK.length], img = carImg(k[0], k[1]);
+      var east = C.drive === "right" ? lane === 1 : lane === 0, k = CARK[(i * 2 + lane) % CARK.length], img = carImg(k[0], k[1]);
       cars.push({ x: (i * 17 + lane * 23) % W, y: ry + lane, east: east, img: east ? img[0] : img[1], w: img[0].width / T, sp: k[0] === "bus" ? 2.3 : 3.2, stop: false });
     });
   });
@@ -305,27 +295,22 @@
   var npcs = [], asker = null;
   var LOOPS = [[[14.5, 11.6], [32.5, 11.6], [32.5, 14.6], [14.5, 14.6]], [[17.5, 14.6], [17.5, 23.6], [32.5, 23.6], [32.5, 14.6]], [[1.5, 23.6], [14.5, 23.6], [14.5, 26.6], [1.5, 26.6]], [[35.5, 11.6], [46.5, 11.6], [46.5, 14.6], [35.5, 14.6]], [[35.5, 23.6], [46.5, 23.6], [46.5, 26.6], [35.5, 26.6]], [[17.5, 26.6], [32.5, 26.6], [32.5, 23.6], [17.5, 23.6]]];
   FOLK.slice(0, 6).forEach(function (f, i) { var L = LOOPS[i % LOOPS.length], k = rnd(4); npcs.push({ f: f, x: L[k][0], y: L[k][1], loop: L, li: (k + 1) % 4, dir: 0, fr: 0, anim: 0, wait: Math.random() * 2, rev: i % 2 }); });
-  var GUIDE = { f: STAFF.guide, x: 8.5, y: 26.7, dir: 1, fr: 0, still: true };
+  var GUIDE = { f: STAFF.guide, x: 11.5, y: 26.7, dir: 1, fr: 0, still: true };
 
   // ================= КВЕСТЫ =================
-  var QUESTS = [
-    { id: "way", t: "Спросите у прохожего, как пройти к отелю", where: "guide" },
-    { id: "hotel", t: "Найдите отель по объяснению и заселитесь", where: "hotel" },
-    { id: "shop", t: "Купите воду и сэндвич в магазине (" + C.shop + ")", where: "shop" },
-    { id: "cafe", t: "Закажите большой латте с собой в кафе", where: "cafe" },
-    { id: "metro", t: "Купите в метро (" + C.station + ") билет до музея туда и обратно", where: "station" },
-    { id: "museum", t: "Купите билет в музей и узнайте, во сколько он закрывается", where: "museum" },
-    { id: "free", t: "Гуляйте по городу: прохожие будут спрашивать время", where: null }
-  ];
+  var QT = P.quests(C), QUESTS = ["way", "hotel", "shop", "cafe", "metro", "museum", "sights", "free"].map(function (id) { return { id: id, t: QT[id] }; });
   function quest() { return QUESTS[Math.min(S.q, QUESTS.length - 1)]; }
   function questDone(id) { var i = QUESTS.map(function (q) { return q.id; }).indexOf(id); if (i === S.q) { S.q++; courseXp(5); sfx("page"); save(); renderGoal(); toast("Задание выполнено! +5 XP. Дальше: " + quest().t); } }
 
   // ================= ДИАЛОГИ =================
   var dlg = $("dlg"), dName = $("dName"), dSay = $("dSay"), dBody = $("dBody"), dFace = $("dFace"), curLine = "", D = null;
-  var WRE = new RegExp("\\b(" + Object.keys(WORDS).sort(function (a, b) { return b.length - a.length; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\']/g, "\\$&"); }).join("|") + ")(?:s|es)?\\b", "gi");
-  function wordKey(m) { m = m.toLowerCase(); for (var k in WORDS) if (k.toLowerCase() === m) return k; return m; }
-  function lineHtml(text) { return esc(text).replace(/&#39;/g, "'").replace(WRE, function (m, w0) { var k = wordKey(w0); return "<button type='button' class='w" + (solvedWord(k) ? " ok" : "") + "' data-w='" + esc(k) + "'>" + m + "</button>"; }); }
-  function markSeen(text) { var m; WRE.lastIndex = 0; var any = false; while ((m = WRE.exec(text))) { var k = wordKey(m[1]); if (!S.seen[k]) { S.seen[k] = 1; any = true; } } if (any) { save(); updateBookDot(); } }
+  var WKEYS = Object.keys(WORDS).sort(function (a, b) { return b.length - a.length; });
+  function reEsc(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function wPattern(w) { if (LANG === "es" && /o$/.test(w) && w.length > 3) return reEsc(w.slice(0, -1)) + "(?:o|a|os|as)"; return reEsc(w) + (P.suffix ? P.suffix(w) : ""); }
+  var WRE = new RegExp("(?<![\\p{L}])(?:" + WKEYS.map(function (w) { return "(" + wPattern(w) + ")"; }).join("|") + ")(?![\\p{L}])", "giu");
+  function keyOf(args) { for (var i = 0; i < WKEYS.length; i++) if (args[i + 1] !== undefined) return WKEYS[i]; return null; }
+  function lineHtml(text) { return esc(text).replace(WRE, function () { var k = keyOf(arguments), m = arguments[0]; return "<button type='button' class='w" + (solvedWord(k) ? " ok" : "") + "' data-w='" + esc(k) + "'>" + m + "</button>"; }); }
+  function markSeen(text) { var m, any = false; WRE.lastIndex = 0; while ((m = WRE.exec(text))) { var k = keyOf(m); if (k && !S.seen[k]) { S.seen[k] = 1; any = true; } } if (any) { save(); updateBookDot(); } }
   function bindWords(box) { box.querySelectorAll(".w").forEach(function (b) { b.addEventListener("click", function () { var k = b.dataset.w; speak(k); toast(solvedWord(k) ? k + " — " + WORDS[k][2] : "«" + k + "» ещё не разгадано — догадайтесь по ситуации, потом подтвердите в блокноте."); }); }); }
   function face(f) { var x = dFace.getContext("2d"); x.clearRect(0, 0, 16, 20); x.drawImage(sprite(f, 0, 0), 0, 0); }
   function npcSay(f, text) { dName.textContent = f.name; face(f); curLine = text; dSay.innerHTML = lineHtml(text); bindWords(dSay); markSeen(text); speak(text); }
@@ -362,12 +347,12 @@
       var g2 = el("div", "opts"), h2 = el("div", "hint"); h2.hidden = true;
       s.qopts.forEach(function (o, i) {
         var b = el("button", "opt", o); b.type = "button";
-        b.addEventListener("click", function () { if (i === s.ok) { sfx("ok"); g2.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); b.style.background = "#d9f5d0"; setTimeout(nextStep, 600); } else { sfx("bad"); D.errs++; b.classList.add("bad"); b.disabled = true; h2.hidden = false; h2.innerHTML = esc(s.why || "Послушайте ещё раз (кнопка ▶)."); } });
+        b.addEventListener("click", function () { if (i === (s.ok >= 0 ? s.ok : s.qopts.okIndex)) { sfx("ok"); g2.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); b.style.background = "#d9f5d0"; setTimeout(nextStep, 600); } else { sfx("bad"); D.errs++; b.classList.add("bad"); b.disabled = true; h2.hidden = false; h2.innerHTML = esc(s.why || "Послушайте ещё раз (кнопка ▶)."); } });
         g2.appendChild(b);
       });
       dBody.appendChild(g2); dBody.appendChild(h2);
     } else if (s.pay) payUI(typeof s.pay === "function" ? s.pay() : s.pay, s.cardOk !== false);
-    else if (s.shop) shopUI(s.shop);
+    else if (s.shop) shopUI(GOODS.want);
     else { var r = el("div", "row"); r.appendChild(bt(s.next || "Дальше ►", "primary", nextStep)); dBody.appendChild(r); }
   }
   // ---- оплата ----
@@ -385,33 +370,33 @@
       box.appendChild(wl);
       var r = el("div", "row"), h = el("div", "hint"); h.hidden = true;
       r.appendChild(bt("Отдать наличные", "primary", function () {
-        var s = sum(); if (s < amount) { sfx("bad"); D.errs++; h.hidden = false; h.textContent = "Мало: кассир ждёт больше. Послушайте сумму ещё раз (▶)."; speak("Sorry, that's not enough."); return; }
-        S.money -= amount; S.seen.cash = 1; var ch = s - amount; sfx("coin"); save();
-        var line = ch ? "Thank you. Here's your change: " + priceSay(ch) + "." : "Thank you. That's exactly right.";
-        if (ch) S.seen.change = 1;
+        var s = sum(); if (s < amount) { sfx("bad"); D.errs++; h.hidden = false; h.textContent = "Мало: кассир ждёт больше. Послушайте сумму ещё раз (▶)."; speak(P.words.notEnough); return; }
+        S.money -= amount; S.seen[P.words.cashKey] = 1; var ch = s - amount; sfx("coin"); save();
+        var line = ch ? P.words.change(priceSay(ch), C) : P.words.exact;
+        if (ch) S.seen[P.words.changeKeyFor ? P.words.changeKeyFor(C) : P.words.changeKey] = 1;
         D.steps.splice(D.i + 1, 0, { say: line });
         nextStep();
       }));
-      if (cardOk) r.appendChild(bt(ic("card", 20) + " Картой", "", function () { if (S.money < amount) { toast("На карте не хватает денег"); return; } S.money -= amount; S.seen.card = 1; sfx("coin"); save(); D.steps.splice(D.i + 1, 0, { say: US ? "Just tap your card here. Thank you!" : "Just tap your card on the reader, please. Thank you!" }); nextStep(); }));
+      if (cardOk) r.appendChild(bt(ic("card", 20) + " Картой", "", function () { if (S.money < amount) { toast("На карте не хватает денег"); return; } S.money -= amount; S.seen[P.words.cardKey] = 1; sfx("coin"); save(); D.steps.splice(D.i + 1, 0, { say: P.words.tap(C) }); nextStep(); }));
       box.appendChild(r); box.appendChild(h);
     }
     dBody.appendChild(box); draw();
   }
   // ---- полки магазина ----
-  var GOODS = [["water", "water", 100], ["sandwich", "sandwich", 250], ["apple", "apple", 50], [US ? "chips" : "crisps", "chips", 120], ["chocolate", "chocolate", 150], ["banana", "banana", 40], ["juice", "juice", 180], ["milk", "milk", 110]];
+  var GOODS = P.goods(C), GOODL = GOODS.list;
   function shopUI(want) {
     var cart = {}, box = el("div");
     function draw() {
       box.innerHTML = ""; box.appendChild(el("p", "quiz", "Возьмите с полок то, что нужно по заданию (подписи — только по-английски)."));
       var sh = el("div", "shelf");
-      GOODS.forEach(function (g) { var b = el("button", cart[g[0]] ? "in" : "", ic(g[1], 34) + "<b lang='en'>" + esc(g[0]) + "</b><small>" + price(g[2]) + "</small>"); b.type = "button"; b.addEventListener("click", function () { cart[g[0]] = !cart[g[0]]; speak(g[0]); sfx("pop"); draw(); }); sh.appendChild(b); });
+      GOODL.forEach(function (g) { var b = el("button", cart[g[0]] ? "in" : "", ic(g[1], 34) + "<b lang='en'>" + esc(g[0]) + "</b><small>" + price(g[2]) + "</small>"); b.type = "button"; b.addEventListener("click", function () { cart[g[0]] = !cart[g[0]]; speak(g[0]); sfx("pop"); draw(); }); sh.appendChild(b); });
       box.appendChild(sh);
       var h = el("div", "hint"); h.hidden = true;
       var r = el("div", "row"); r.appendChild(bt("На кассу ►", "primary", function () {
         var got = Object.keys(cart).filter(function (k) { return cart[k]; });
         var ok = want.every(function (w) { return cart[w]; }) && got.length === want.length;
-        if (!ok) { sfx("bad"); D.errs++; h.hidden = false; h.textContent = got.length > want.length ? "Лишнее в корзине — по заданию нужны только две вещи." : "Не то: в задании «вода и сэндвич». Найдите их на полках по картинкам и подписям."; return; }
-        var total = GOODS.filter(function (g) { return cart[g[0]]; }).reduce(function (s, g) { return s + g[2]; }, 0);
+        if (!ok) { sfx("bad"); D.errs++; h.hidden = false; h.textContent = got.length > want.length ? "Лишнее в корзине — по заданию нужны только две вещи." : "Не то: в задании «" + GOODS.wantRu + "». Найдите их на полках по картинкам и подписям."; return; }
+        var total = GOODL.filter(function (g) { return cart[g[0]]; }).reduce(function (s, g) { return s + g[2]; }, 0);
         D.total = total; markSeen(want.join(" ")); nextStep();
       }));
       box.appendChild(r); box.appendChild(h);
@@ -419,120 +404,51 @@
     dBody.appendChild(box); draw();
   }
 
-  // ---- сценарии ----
+  // ---- сценарии из языкового пакета ----
   var rooms = [214, 305, 412, 128, 517];
-  function talkGuide() {
-    if (S.q > 0) { runDialog(STAFF.guide, [{ say: "Hi again! The hotel? Go straight on to the corner, turn left and walk up the street. At the next corner, turn right. The hotel is on your left." }]); return; }
-    runDialog(STAFF.guide, [
-      { say: "Hello! You look lost. Can I help you?" },
-      { say: "What do you need?", opts: [
-        { t: "Excuse me, where is the hotel?", ok: true },
-        { t: "What time is it?", re: "It's " + timePhrase(S.time) + ". But what are you looking for?", why: "Вы спросили время, а нужно спросить дорогу к отелю: «Where is…?»" },
-        { t: "A coffee, please.", re: "Sorry? I'm not a café!", why: "Это заказ в кафе. Чтобы спросить дорогу, начните с «Excuse me, where is…?»" }] },
-      { say: "The hotel? Easy! Go straight on to the corner. Turn left and walk up the street. At the next corner, turn right. The hotel is on your left." },
-      { say: "Куда сначала идти?", quiz: "Куда идти сначала?", qopts: [ic("straight") + " Прямо до угла", ic("left") + " Налево", ic("right") + " Направо"], ok: 0, why: "Первое — «Go straight on to the corner»: прямо до угла." },
-      { say: "And at the corner?", quiz: "Что делать на первом углу?", qopts: [ic("right") + " Повернуть направо", ic("left") + " Повернуть налево", ic("straight") + " Идти прямо"], ok: 1, why: "«Turn left» — повернуть налево." },
-      { say: "Have a nice day!", opts: [{ t: "Thank you very much!", ok: true }, { t: "Here you are.", why: "«Here you are» говорят, когда что-то протягивают. За помощь благодарят: «Thank you»." }, { t: "Sorry.", why: "За помощь благодарят: «Thank you»." }] }
-    ], function () { questDone("way"); });
+  function env() {
+    var E = {
+      C: C, say: priceSay, price: price, time: P.timePhrase, clock: clockStr, now: function () { return S.time; }, ic: function (n) { return ic(n, 22); }, pick: pick,
+      room: S.room, floor: Math.floor(S.room / 100), total: function () { return D ? D.total : 0; },
+      rest: function () { setTimeout(restNight, 300); }, giveKey: function () { S.bag.push("key"); save(); }, giveShop: function () { S.bag.push("water", "sandwich", "receipt"); save(); },
+      giveCoffee: function () { S.bag.push("coffee"); save(); }, giveTicket: function () { S.bag.push("ticket"); save(); }, photo: function () { if (curLm) { S.photos[curLm.id] = 1; sfx("page"); save(); } },
+      shuffleQuiz: function (arr) { var o = shuffle(arr.map(function (t, i) { return [t, i]; })), q = o.map(function (x) { return esc(x[0]); }); q.okIndex = o.map(function (x) { return x[1]; }).indexOf(0); return q; },
+      roomQuiz: function (sayText, why) { var room = S.room, opts = shuffle([room, room + 11, Math.floor(room / 100) * 100 + (room % 10)].map(String)); return { say: sayText, quiz: "Какой у вас номер?", qopts: opts, ok: opts.indexOf(String(room)), why: why }; },
+      closeQuiz: function (close, sayText, q, why) { var h = close[0] + 12, m = close[1], opts = [[h, m], [h + 1, m], [h, (m + 30) % 60]].map(function (t) { return ic(t[1] === 30 ? "halfpast" : "oclock", 22) + " " + t[0] + ":" + (t[1] ? "30" : "00"); }); return { say: sayText, quiz: q, qopts: opts, ok: 0, why: why }; }
+    };
+    if (!S.room) { S.room = pick(rooms); save(); E.room = S.room; E.floor = Math.floor(S.room / 100); }
+    return E;
   }
-  function enterHotel() {
-    if (S.q < 1) { runDialog(STAFF.hotel, [{ say: "Good afternoon! Welcome to the hotel." }]); return; }
-    if (S.q > 1) { runDialog(STAFF.hotel, [{ say: "Hello again! Your room is " + S.room + ". Would you like to rest?", opts: [{ t: "Yes, please. Good night!", ok: true, then: function () { setTimeout(restNight, 300); } }, { t: "No, thank you. See you later!", ok: true }] }]); return; }
-    var room = S.room || pick(rooms), fl = Math.floor(room / 100), FL = ["", "first", "second", "third", "fourth", "fifth"][fl];
-    S.room = room; save();
-    runDialog(STAFF.hotel, [
-      { say: "Good afternoon! How can I help you?", opts: [
-        { t: "Hello! I have a reservation.", ok: true },
-        { t: "A sandwich, please.", re: "Sorry, this is a hotel, not a shop!", why: "Вы в отеле: скажите, что у вас бронь — «I have a reservation»." },
-        { t: "Goodbye!", re: "Oh… goodbye?", why: "Вы только пришли. Поздоровайтесь и скажите про бронь." }] },
-      { say: "Lovely. What's your name, please?", opts: [{ t: "My name is Alex.", ok: true }, { t: "I'm fine, thank you.", re: "Sorry, I asked your name.", why: "Спросили имя: «What's your name?» → «My name is…»." }, { t: "Twenty pounds.", re: "Sorry? Your name, please.", why: "Спросили имя, а не цену." }] },
-      { say: "Thank you, Alex. How many nights are you staying?", opts: [{ t: "Three nights.", ok: true, icon: "moon" }, { t: "Three o'clock.", re: "No, how many nights?", why: "«nights» — ночи. Ответ: «Three nights»." }, { t: "Room three.", re: "How many nights, please?", why: "Спрашивают, на сколько ночей." }] },
-      { say: "Can I see your passport, please?", opts: [{ t: "Yes, here you are.", ok: true, icon: "passport" }, { t: "No, thank you.", re: "Sorry, I need your passport.", why: "Без паспорта не заселят — протяните его: «Here you are»." }, { t: "Excuse me, where is the hotel?", re: "You are in the hotel!", why: "Вы уже в отеле." }] },
-      { say: "Perfect. Here's your key. Your room is " + room + ", on the " + FL + " floor. The " + C.lift + " is over there." },
-      { say: "So, which room?", quiz: "Какой у вас номер?", qopts: shuffle([room, room + 11, Math.floor(room / 100) + "0" + (room % 10)].map(String)).map(function (x) { return x; }), ok: -1, why: "Послушайте ещё раз: «Your room is …»." },
-      { fn: function () { S.bag.push("key"); save(); } },
-      { say: "Enjoy your stay!", opts: [{ t: "Thank you!", ok: true }, { t: "Sorry!", why: "Благодарим: «Thank you!»." }] }
-    ], function () { questDone("hotel"); });
-    // правильный ответ в викторине с номером
-    var qs = D.steps[5]; qs.ok = qs.qopts.indexOf(String(room));
-  }
-  function enterShop() {
-    if (S.q !== 2) { runDialog(STAFF.shop, [{ say: S.q < 2 ? "Hi! Sorry, you look tired. Check in at your hotel first!" : "Hello again! Have a nice day!" }]); return; }
-    runDialog(STAFF.shop, [
-      { say: "Hi there! Let me know if you need anything." },
-      { say: "Take what you need.", shop: ["water", "sandwich"] },
-      { say: function () { return "That's " + priceSay(D.total) + ", please. Cash or card?"; }, opts: [{ t: "Cash, please.", ok: true, icon: "cash" }, { t: "Card, please.", ok: true, icon: "card" }, { t: "Two nights.", re: "Sorry? Cash or card?", why: "Спрашивают, как платите: «Cash or card?» — наличными или картой." }] },
-      { say: function () { return "OK. That's " + priceSay(D.total) + "."; }, pay: function () { return D.total; } },
-      { say: "Would you like a bag?", opts: [{ t: "No, thanks.", ok: true }, { t: "Yes, please.", ok: true, icon: "bag" }, { t: "Turn left.", re: "Sorry? A bag?", why: "Предлагают пакет: ответьте «Yes, please» или «No, thanks»." }] },
-      { fn: function () { S.bag.push("water", "sandwich", "receipt"); save(); } },
-      { say: "Here's your receipt. Have a nice day!", opts: [{ t: "Thanks, you too!", ok: true }, { t: "Excuse me.", why: "Отвечают на пожелание: «Thanks, you too!»" }] }
-    ], function () { questDone("shop"); });
-  }
-  function enterCafe() {
-    if (S.q !== 3) { runDialog(STAFF.cafe, [{ say: S.q < 3 ? "Hi! We're busy right now, come back later!" : "Hi again! Enjoy your coffee!" }]); return; }
-    var cost = US ? 425 : 340, toGo = C.takeaway;
-    runDialog(STAFF.cafe, [
-      { say: "Hi! We have coffee and tea. What can I get you?", opts: [{ t: "Can I have a latte, please?", ok: true, icon: "coffee" }, { t: "Where is the hotel?", re: "Sorry, what would you like to drink?", why: "Это кафе — закажите латте: «Can I have a latte, please?»" }, { t: "I have a reservation.", re: "This is a café!", why: "Бронь — в отеле. Здесь заказываем напиток." }] },
-      { say: "Sure! Small or large?", opts: [{ t: "Large, please.", ok: true, icon: "cupL" }, { t: "Small, please.", re: "Small?", why: "По заданию нужен большой — «large»." }, { t: "Two pounds.", re: "Sorry? Small or large?", why: "Спрашивают размер: small — маленький, large — большой." }] },
-      { say: US ? "For here or to go?" : "Is that to eat in or take away?", opts: [{ t: US ? "To go, please." : "Take away, please.", ok: true, icon: "bag" }, { t: US ? "For here, please." : "Eat in, please.", re: "Oh, here?", why: "Нужно с собой: " + (US ? "«to go»" : "«take away»") + "." }, { t: "Yes, please.", re: "Sorry, which one?", why: "Это вопрос «или — или»: выберите вариант." }] },
-      US ? { say: "Can I get a name for the order?", opts: [{ t: "Alex.", ok: true }, { t: "Large.", re: "No, your name!", why: "Спросили имя для заказа." }] } : { fn: function () {} },
-      { say: "That's " + priceSay(cost) + ", please.", pay: cost },
-      { fn: function () { S.bag.push("coffee"); save(); } },
-      { say: US ? "Here you go! One large latte for Alex." : "Here you are. One large latte. Enjoy!", opts: [{ t: "Thank you!", ok: true }, { t: "Sorry.", why: "Благодарим: «Thank you!»" }] }
-    ], function () { questDone("cafe"); });
-  }
-  function enterStation() {
-    if (S.q !== 4) { runDialog(STAFF.station, [{ say: S.q < 4 ? "Welcome to the " + C.metro + "! Trains run every five minutes." : "Have a good journey!" }]); return; }
-    var cost = US ? 580 : 560;
-    runDialog(STAFF.station, [
-      { say: "Hello! Where to?", opts: [{ t: "To the museum, please.", ok: true, icon: "house" }, { t: "To the hotel, please.", re: "The hotel? It's just up the street. You don't need a train!", why: "По заданию едем в музей: «To the museum, please»." }, { t: "A large latte, please.", re: "Ha! Not here.", why: "Это касса метро. Скажите, куда едете." }] },
-      { say: US ? "One-way or round trip?" : "Single or return?", opts: [{ t: US ? "Round trip, please." : "Return, please.", ok: true, icon: "n2" }, { t: US ? "One-way, please." : "Single, please.", re: "Only one way?", why: "Нужно туда и обратно: " + (US ? "«round trip»" : "«return»") + ". " + (US ? "«One-way»" : "«Single»") + " — в одну сторону." }] },
-      { say: "That's " + priceSay(cost) + ", please.", pay: cost },
-      { say: "Here's your ticket. The train to the museum leaves from platform two." },
-      { say: "Which platform?", quiz: "С какой платформы поезд?", qopts: [ic("n2") + " 2", ic("n1") + " 1", ic("n3") + " 3"], ok: 0, why: "«platform two» — платформа 2." },
-      { fn: function () { S.bag.push("ticket"); save(); } }
-    ], function () { questDone("metro"); ride(); });
+  var curLm = null;
+  function SC(name) { var x = P.script(env())[name]; return typeof x === "function" ? x() : x; }
+  function talkGuide() { if (S.q > 0) { runDialog(STAFF.guide, SC("guideAgain")); return; } runDialog(STAFF.guide, SC("guide"), function () { questDone("way"); }); }
+  function enterHotel() { if (S.q < 1) { runDialog(STAFF.hotel, SC("hotelEarly")); return; } if (S.q > 1) { runDialog(STAFF.hotel, SC("hotelAgain")); return; } runDialog(STAFF.hotel, SC("hotel"), function () { questDone("hotel"); }); }
+  function enterShop() { if (S.q !== 2) { runDialog(STAFF.shop, SC(S.q < 2 ? "shopEarly" : "shopAfter")); return; } runDialog(STAFF.shop, SC("shop"), function () { questDone("shop"); }); }
+  function enterCafe() { if (S.q !== 3) { runDialog(STAFF.cafe, SC(S.q < 3 ? "cafeEarly" : "cafeAfter")); return; } runDialog(STAFF.cafe, SC("cafe"), function () { questDone("cafe"); }); }
+  function enterStation() { if (S.q !== 4) { runDialog(STAFF.station, SC(S.q < 4 ? "stationEarly" : "stationAfter")); return; } runDialog(STAFF.station, SC("station"), function () { questDone("metro"); ride(); }); }
+  function enterMuseum() { if (S.q !== 5) { runDialog(STAFF.museum, SC(S.q < 5 ? "museumEarly" : "museumAfter")); return; } runDialog(STAFF.museum, SC("museum"), function () { questDone("museum"); }); }
+  function visitLandmark(m) {
+    curLm = m.L;
+    var steps = P.script(env()).landmark(m.L);
+    runDialog({ id: "plaque", name: m.L.name, skin: "#f1c27d", hair: "#6d4c41", top: "#2f5d4a", pants: "#2b2540", style: 0 }, steps, function () {
+      curLm = null;
+      var n = C.landmarks.filter(function (L) { return S.photos[L.id]; }).length;
+      toast("Фото в альбоме: " + m.L.ru + " (" + n + " из " + C.landmarks.length + ")");
+      if (n === C.landmarks.length) { questDone("sights"); setTimeout(finale, 700); }
+    });
   }
   function ride() {
     var fade = $("fade"); fade.classList.add("on"); sfx("door");
     setTimeout(function () { hero.x = 41.5; hero.y = 10.7; hero.dir = 3; S.time += 20; save(); fade.classList.remove("on"); toast("Вы приехали к музею. Вход — прямо перед вами."); }, 900);
   }
-  function enterMuseum() {
-    if (S.q !== 5) { runDialog(STAFF.museum, [{ say: S.q < 5 ? "Hello! The museum is far from the hotel — take the " + C.metro + "!" : "Welcome back! Enjoy the museum!" }]); return; }
-    var cost = US ? 1500 : 1200, close = pick([[17, 0], [17, 30], [18, 0]]);
-    var ct = close[1] ? "half past " + ["", "", "", "", "", "five", "six"][close[0] - 12] : ["", "", "", "", "", "five", "six"][close[0] - 12] + " o'clock";
-    runDialog(STAFF.museum, [
-      { say: "Good afternoon! Welcome to the museum.", opts: [{ t: "One adult ticket, please.", ok: true, icon: "ticket" }, { t: "Large, please.", re: "Large what?", why: "Попросите билет: «One adult ticket, please»." }, { t: "Here's your key.", re: "Sorry?", why: "Здесь покупаем билет." }] },
-      { say: "That's " + priceSay(cost) + ", please.", pay: cost },
-      { say: "Here's your ticket and a map.", opts: [{ t: "Thank you! What time does the museum close?", ok: true, icon: "clock" }, { t: "Where is the hotel?", re: "The hotel? It's near Green Park.", why: "По заданию нужно узнать, во сколько закрывается музей: «What time does the museum close?»" }] },
-      { say: "We close at " + ct + " today." },
-      { say: "When?", quiz: "Во сколько закрывается музей?", qopts: [[close[0], close[1]], [close[0] + 1, close[1]], [close[0], (close[1] + 30) % 60]].map(function (t) { return ic(t[1] === 30 ? "halfpast" : "oclock") + " " + t[0] + ":" + (t[1] ? "30" : "00"); }), ok: 0, why: "Послушайте: «half past» — половина, «o'clock» — ровно." },
-      { say: "Enjoy your visit!", opts: [{ t: "Thanks!", ok: true }, { t: "Sorry.", why: "Благодарим: «Thanks!»" }] }
-    ], function () { questDone("museum"); setTimeout(finale, 600); });
-  }
   function finale() {
-    var box = openModal("Первый день в " + (US ? "Нью-Йорке" : "Лондоне") + " — пройден!");
-    box.appendChild(el("p", null, "Вы спросили дорогу, заселились в отель, купили продукты, заказали кофе, взяли билет в метро и сходили в музей — всё по-английски."));
-    box.appendChild(el("p", null, "Разгадано страниц блокнота: " + Object.keys(S.solved).length + " из " + PAGES.length + ". Гуляйте по городу дальше: прохожие будут спрашивать, который час, а слова можно дорешать в блокноте."));
+    var box = openModal("Первый день " + C.inName + " — пройден!");
+    box.appendChild(el("p", null, "Вы спросили дорогу, заселились в отель, купили продукты, заказали кофе, съездили на метро в музей и сфотографировали главные достопримечательности."));
+    box.appendChild(el("p", null, "Разгадано страниц блокнота: " + Object.keys(S.solved).length + " из " + PAGES.length + ". Гуляйте по городу дальше: прохожие будут спрашивать, который час. Альбом с фото — в меню."));
     box.appendChild(bt("Гулять дальше", "primary wide", closeModal));
   }
   function restNight() { var fade = $("fade"); fade.classList.add("on"); setTimeout(function () { S.time = 9 * 60; save(); fade.classList.remove("on"); toast("Доброе утро! " + clockStr(S.time)); }, 900); }
-  function closed(name) { runDialog({ id: "sign", name: name, skin: "#f1c27d", hair: "#6d4c41", top: "#9aa6b8", pants: "#333", style: 0 }, [{ say: "Sorry, we're closed today." }]); }
-
-  // ---- прохожий спрашивает время ----
-  function timePhrase(t) {
-    var h = Math.floor(t / 60) % 12 || 12, m = Math.round((t % 60) / 15) * 15, N = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-    if (m === 60) { m = 0; h = h % 12 + 1; }
-    if (m === 0) return N[h] + " o'clock"; if (m === 15) return "quarter past " + N[h]; if (m === 30) return "half past " + N[h]; return "quarter to " + N[h % 12 + 1];
-  }
-  function timeAsk(n) {
-    var t = S.time, right = "It's " + timePhrase(t) + ".", wrong1 = "It's " + timePhrase(t + 60) + ".", wrong2 = "It's " + timePhrase(t + 30) + ".";
-    if (wrong2 === right) wrong2 = "It's " + timePhrase(t - 45) + ".";
-    runDialog(n.f, [
-      { say: "Excuse me, what time is it?", opts: [{ t: right, ok: true, icon: "clock" }, { t: wrong1, re: "Really? My phone says something else…", why: "Посмотрите на часы вверху (" + clockStr(t) + "): точное время округлите до четверти часа." }, { t: wrong2, re: "Hmm, are you sure?", why: "Сейчас " + clockStr(t) + ". «half past» — половина, «quarter past» — четверть, «quarter to» — без четверти." }] },
-      { say: "Thank you so much!", opts: [{ t: "You're welcome!", ok: true }, { t: "Excuse me.", why: "На «спасибо» отвечают «You're welcome!»" }] }
-    ], function () { courseXp(2); n.done = true; n.leave = 3; });
-  }
+  function timeAsk(n) { runDialog(n.f, P.script(env()).timeAsk(S.time), function () { courseXp(2); n.done = true; n.leave = 3; }); }
 
   // ================= ДВИЖЕНИЕ И ВЗАИМОДЕЙСТВИЕ =================
   var keys = {}, joy = { x: 0, y: 0 };
@@ -556,9 +472,12 @@
       var fn = { hotel: enterHotel, shop: enterShop, cafe: enterCafe, station: enterStation, museum: enterMuseum }[b.id];
       return { label: "Войти: " + b.sign, fn: function () { sfx("door"); fn(); } };
     }
+    var lm = LMS.filter(function (m) { return f.x >= m.q[0] && f.x < m.q[0] + m.q[2] && f.y >= m.q[1] && f.y < m.q[1] + m.q[3]; })[0];
+    if (lm) return { label: (S.photos[lm.L.id] ? "Снова посмотреть: " : "Достопримечательность: ") + lm.L.ru, fn: function () { visitLandmark(lm); } };
+    if (f.x === 4 && f.y === 10) return { label: C.park, fn: function () { var t = P.words.parkSay(C); talk = { n: { x: 4.5, y: 10.8 }, text: t, until: performance.now() + 3500 }; markSeen(t); speak(t); } };
     return null;
   }
-  var CHAT = ["Hello! Lovely day, isn't it?", "Hi! Enjoy " + C.cityEn + "!", "Sorry, I'm in a hurry!", "Good morning!", "The museum is great, you know.", "Excuse me, I'm late for work!"];
+  var CHAT = P.chat(C);
   var talk = null;
   function chat(n) { var line = pick(CHAT); n.wait = 2.5; talk = { n: n, text: line, until: performance.now() + 3200 }; markSeen(line); speak(line); }
   function act() { if (busy()) return; var it = interaction(); if (it && it.fn) it.fn(); }
@@ -652,30 +571,41 @@
   }
   function openJournal() {
     if (busy()) return;
-    var box = openModal("Дела туриста · " + C.city), ul = el("ul", "journal");
+    var box = openModal("Дела туриста · " + C.name), ul = el("ul", "journal");
     QUESTS.forEach(function (q, i) { if (i > S.q) return; ul.appendChild(el("li", i < S.q ? "done" : "", esc(q.t))); });
     box.appendChild(ul);
-    var h = { way: "Прохожая с отметкой «!» стоит у автобусной остановки (BUS STOP), справа от вас.", hotel: "Слушайте объяснение: прямо до угла, налево вверх по улице, на следующем углу направо — отель (HOTEL) по левую руку.", shop: "Магазин «" + C.shop + "» — на этой же улице, что и остановка, через дорогу вверх.", cafe: "Кафе «" + C.cafe + "» — в квартале между отелем и автобусной остановкой.", metro: "Вход в метро «" + C.station + "» — в правой части города, у второго перекрёстка.", museum: "Музей (MUSEUM) — прямо перед вами после поездки на метро.", free: "Гуляйте: прохожие подойдут сами и спросят время." }[quest().id];
+    var h = { way: "Человек с отметкой «!» стоит у автобусной остановки, справа от вас.", hotel: "Слушайте объяснение: прямо до угла, налево вверх по улице, на следующем углу направо — отель (" + C.signs.hotel + ") по левую руку.", shop: "Магазин «" + C.signs.shop + "» — на улице над автобусной остановкой.", cafe: "Кафе «" + C.signs.cafe + "» — в квартале между отелем и автобусной остановкой.", metro: "Вход в метро «" + C.signs.station + "» — в правой части города, у второго перекрёстка.", museum: "Музей — прямо перед вами после поездки на метро.", sights: "Достопримечательности — в нижнем ряду кварталов. Подойдите к табличке и нажмите действие.", free: "Гуляйте: прохожие подойдут сами и спросят время." }[quest().id];
     box.appendChild(el("p", "muted", "Подсказка: " + esc(h)));
   }
   function openMenu() {
     if (busy()) return;
     var box = openModal("Меню");
-    box.appendChild(el("p", null, "<b>Город:</b> " + C.city + " (" + (US ? "американский" : "британский") + " английский). Город выбирается по варианту английского в курсе."));
+    box.appendChild(el("p", null, "<b>Город:</b> " + C.name + ". Он зависит от варианта языка, который вы учите в курсе."));
     box.appendChild(el("p", null, "<b>Управление.</b> " + (TOUCH ? "Джойстик слева — ходить, кнопка справа — говорить и входить." : "<kbd>WASD</kbd>/<kbd>стрелки</kbd> — ходить, <kbd>E</kbd>/<kbd>пробел</kbd> — говорить и входить, <kbd>B</kbd> — блокнот, <kbd>J</kbd> — дела.")));
     var r = el("div", "row");
     r.appendChild(bt(ic(S.sound ? "sound" : "mute", 18) + (S.sound ? " Звук: вкл" : " Звук: выкл"), "", function () { S.sound = !S.sound; save(); closeModal(); openMenu(); }));
-    r.appendChild(bt(ic("pin", 18) + " Сменить город: " + (US ? "Лондон" : "Нью-Йорк"), "", function () { location.search = "?city=" + (US ? "london" : "newyork"); }));
+    r.appendChild(bt(ic("camera", 18) + " Альбом", "", function () { closeModal(); openAlbum(); }));
+    Object.keys(P.cities).forEach(function (k) { if (k === DIA) return; var c2 = P.cities[k]; r.appendChild(bt(ic("pin", 18) + " " + c2.name, "", function () { location.search = "?lang=" + LANG + "&city=" + c2.id; })); });
     if (document.documentElement.requestFullscreen) r.appendChild(bt(ic("full", 18) + " На весь экран", "", function () { try { document.documentElement.requestFullscreen(); } catch (e) {} closeModal(); }));
-    var a = el("a", "pbtn", ic("back", 18) + " В курс английского"); a.href = "../../english/index.html#home"; r.appendChild(a);
+    var a = el("a", "pbtn", ic("back", 18) + " В курс " + P.courseName); a.href = "../../" + P.course + "/index.html" + (P.courseHash || "#home"); r.appendChild(a);
     box.appendChild(r);
     var again = 0, rb = bt("Начать заново", "small", function () { if (!again) { again = 1; rb.textContent = "Точно? Нажмите ещё раз"; return; } S = fresh(); S.intro = true; save(); location.reload(); });
     box.appendChild(rb);
   }
+  function openAlbum() {
+    var box = openModal("Альбом · " + C.name), g = el("div", "album");
+    C.landmarks.forEach(function (L, i) {
+      var d = el("div", "photo" + (S.photos[L.id] ? "" : " none"));
+      if (S.photos[L.id]) { var im = el("img"); im.src = LMS[i].img.toDataURL(); im.alt = L.ru; d.appendChild(im); } else d.appendChild(el("span", null, "?"));
+      d.appendChild(el("b", null, esc(L.ru))); g.appendChild(d);
+    });
+    box.appendChild(g);
+    box.appendChild(el("p", "muted", "Фото добавляются, когда вы осмотрите достопримечательность и сфотографируете её."));
+  }
   function intro() {
-    var box = openModal("Турист в городе: " + C.city, function () { S.intro = true; save(); });
-    box.appendChild(el("p", null, "Вы только что прилетели в " + (US ? "Нью-Йорк" : "Лондон") + " и вышли из автобуса с чемоданом. Здесь все говорят только по-английски" + (US ? " — с американским акцентом" : " — с британским акцентом") + "."));
-    box.appendChild(el("p", null, ic("person", 20) + " Разговаривайте с людьми и выбирайте, что ответить. Ошибётесь — собеседник удивится, а внизу появится подсказка на русском.<br>" + ic("book", 20) + " Незнакомые слова подчёркнуты: разгадайте их в блокноте.<br>" + ic("pin", 20) + " Текущее дело — слева вверху. Нажмите на него, чтобы получить подсказку."));
+    var box = openModal("Турист в городе: " + C.name, function () { S.intro = true; save(); });
+    box.appendChild(el("p", null, "Вы только что прилетели " + C.inName.replace(/^в /, "в ") + " и вышли из автобуса с чемоданом. Здесь все говорят только на местном языке — " + (C.langRu || "по-английски") + "."));
+    box.appendChild(el("p", null, ic("person", 20) + " Разговаривайте с людьми и выбирайте, что ответить. Ошибётесь — собеседник удивится, а внизу появится подсказка на русском.<br>" + ic("book", 20) + " Незнакомые слова подчёркнуты: разгадайте их в блокноте.<br>" + ic("camera", 20) + " Осмотрите достопримечательности и соберите альбом.<br>" + ic("pin", 20) + " Текущее дело — слева вверху. Нажмите на него, чтобы получить подсказку."));
     box.appendChild(el("p", "muted", TOUCH ? "Ходите джойстиком слева, говорите и входите кнопкой справа." : "Ходите WASD или стрелками, говорите и входите — E или пробел."));
     box.appendChild(bt("Начать", "primary wide", closeModal));
   }
@@ -683,7 +613,7 @@
   // ================= HUD =================
   var toastT = null;
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3600); }
-  function renderHud() { $("hudL").innerHTML = "<span>" + ic("pin", 16) + " " + esc(C.cityEn) + "</span><span>" + ic("clock", 16) + " " + clockStr(S.time) + "</span><span>" + ic("coin", 16) + " " + price(S.money) + "</span>"; }
+  function renderHud() { $("hudL").innerHTML = "<span>" + ic("pin", 16) + " " + esc(C.label) + "</span><span>" + ic("clock", 16) + " " + clockStr(S.time) + "</span><span>" + ic("coin", 16) + " " + price(S.money) + "</span>"; }
   function renderGoal() { $("goal").innerHTML = ic(S.q >= QUESTS.length - 1 ? "star" : "exclaim", 16) + "<span>" + esc(quest().t) + "</span>"; }
   function renderBag() { var b = $("bag"); b.innerHTML = ""; var seen = {}; S.bag.forEach(function (k) { if (seen[k]) return; seen[k] = 1; var s = el("div", "slot", ic(k, 28)); s.title = k; b.appendChild(s); }); }
   $("icBook").innerHTML = ic("book", 24); $("icMenu").innerHTML = ic("menu", 24); $("bAct").innerHTML = ic("hand", 40);
@@ -720,12 +650,14 @@
     g.drawImage(GROUND[Math.floor(now / 650) % 2], -camX, -camY);
     var L = light(S.time), night = L && L[1] > 0.2 ? Math.min(1, (L[1] - 0.15) / 0.3) : 0;
     var list = [], glows = [];
+    LMS.forEach(function (m) { list.push({ b: m.q[1] + m.q[3], d: function () { g.drawImage(m.img, Math.round(m.x - camX), Math.round(m.y - camY)); if (S.photos[m.L.id]) g.drawImage(I.icon("star"), m.px * T - camX + 20, m.q[1] * T - camY); } }); });
     BUILD.forEach(function (b) { list.push({ b: b.y + b.h, d: function () { var px = b.x * T - camX, py = b.y * T - camY; g.drawImage(b.img, px, py); if (night) { g.globalAlpha = night; g.drawImage(b.lit, px, py); g.globalAlpha = 1; } } }); });
     OBJ.forEach(function (o) {
       if (o.t === "tree") list.push({ b: o.y + 2, d: function () { var px = o.x * T - camX, py = o.y * T - 8 - camY; g.fillStyle = "rgba(30,20,50,.18)"; g.fillRect(px + 6, py + 36, 20, 3); g.drawImage(TREES[o.k], px, py); } });
       else if (o.t === "lamp") list.push({ b: o.y + 1, d: function () { var px = o.x * T + 4 - camX, py = o.y * T - 14 - camY; g.drawImage(LAMP, px, py); if (night) glows.push([px + 4, py + 6, night]); } });
+      else if (o.t === "plaque" || o.t === "parksign") list.push({ b: o.y + 1, d: function () { g.drawImage(PLAQUE, o.x * T + 1 - camX, o.y * T - camY); } });
       else if (o.t === "bench") list.push({ b: o.y + 1, d: function () { g.drawImage(BENCH, o.x * T + 4 - camX, o.y * T + 2 - camY); } });
-      else if (o.t === "box") list.push({ b: o.y + 1, d: function () { g.drawImage(BOX, o.x * T + (US ? 3 : 1) - camX, o.y * T + T - BOX.height - camY); } });
+      else if (o.t === "box") list.push({ b: o.y + 1, d: function () { g.drawImage(BOX, o.x * T + (T - BOX.width) / 2 - camX, o.y * T + T - BOX.height - camY); } });
       else if (o.t === "busstop") list.push({ b: o.y + 1, d: function () { g.drawImage(BUSSTOP, o.x * T - 8 - camX, o.y * T - 14 - camY); } });
       else if (o.t === "fount") list.push({ b: o.y + 4, d: function () { g.drawImage(FOUNT, o.x * T - camX, o.y * T - camY); if (Math.floor(now / 300) % 2) { g.fillStyle = "#ffffff"; g.fillRect(o.x * T + 31 - camX, o.y * T + 5 - camY, 1, 1); } } });
     });
@@ -742,6 +674,7 @@
     glows.forEach(function (q) { var rg = g.createRadialGradient(q[0], q[1], 1, q[0], q[1] + 8, 26); rg.addColorStop(0, "rgba(255,228,150," + 0.55 * q[2] + ")"); rg.addColorStop(1, "rgba(255,228,150,0)"); g.fillStyle = rg; g.fillRect(q[0] - 28, q[1] - 22, 56, 60); });
     // мягкая виньетка
     var grd = g.createRadialGradient(vw / 2, vh / 2, Math.min(vw, vh) * 0.45, vw / 2, vh / 2, Math.max(vw, vh) * 0.75); grd.addColorStop(0, "rgba(0,0,0,0)"); grd.addColorStop(1, "rgba(30,20,50,.28)"); g.fillStyle = grd; g.fillRect(0, 0, vw, vh);
+    if (talk && talk.n && !talk.n.f) heads.push({ h: { x: talk.n.x * T - camX, y: talk.n.y * T - 22 - camY }, t: talk.text });
     var pr = $("prompt");
     if (it) { pr.hidden = false; pr.textContent = (it.fn ? (TOUCH ? "" : "E · ") : "") + it.label; } else pr.hidden = true;
     $("bAct").classList.toggle("on", !!(it && it.fn));
@@ -792,5 +725,5 @@
   resize(); renderHud(); renderGoal(); renderBag(); updateBookDot();
   if (!S.intro) intro();
   requestAnimationFrame(loop);
-  window.__city = { S: function () { return S; }, hero: hero, act: act, interaction: interaction, D: function () { return D; }, setTime: function (t) { S.time = t; }, npcs: npcs, asker: function () { return asker; } };
+  window.__city = { want: GOODS.want, S: function () { return S; }, hero: hero, act: act, interaction: interaction, D: function () { return D; }, setTime: function (t) { S.time = t; }, npcs: npcs, asker: function () { return asker; } };
 })();
