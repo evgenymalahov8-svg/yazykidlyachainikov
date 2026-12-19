@@ -134,12 +134,46 @@
     return out.length ? "<span class='why why-tr'>Подсказки: " + esc(out.join(" ")) + "</span>" : "";
   }
   // Короткий разбор ошибки: что значит ваш ответ и что значит правильный
+  // Слова, отличающиеся одним словом: какое слово вместо какого и в чём разница (форма или значение)
+  function wordDiff(given, right) {
+    var a = norm(given).split(" "), b = norm(right).split(" ");
+    if (a.length !== b.length) return null;
+    var idx = -1;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) { if (idx >= 0) return null; idx = i; }
+    return idx < 0 ? null : { g: a[idx], r: b[idx], i: idx, words: b };
+  }
+  var IRREG = { go: "went", do: "did", have: "had", be: "was", see: "saw", come: "came", get: "got", make: "made", take: "took", give: "gave", say: "said", know: "knew", think: "thought", buy: "bought", eat: "ate", drink: "drank", write: "wrote", read: "read", meet: "met", leave: "left", find: "found", tell: "told", feel: "felt", sleep: "slept", speak: "spoke", run: "ran", swim: "swam", sit: "sat", stand: "stood", begin: "began", bring: "brought", teach: "taught", fly: "flew", drive: "drove", ride: "rode", sing: "sang", pay: "paid", lose: "lost", win: "won", put: "put", cut: "cut", forget: "forgot", understand: "understood", become: "became", send: "sent", spend: "spent", build: "built", break: "broke", fall: "fell", wear: "wore", choose: "chose", hear: "heard", catch: "caught", sell: "sold", hold: "held" };
+  function sForm(v) { return /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ies" : /(s|sh|ch|x|z|o)$/.test(v) ? v + "es" : v + "s"; }
+  function edForm(v) { return IRREG[v] || (/e$/.test(v) ? v + "d" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ied" : v + "ed"); }
+  function formNote(st, d) {
+    var g = d.g, r = d.r, prev = d.i > 0 ? d.words[d.i - 1] : "", ctx = " " + norm((st.q || "") + " " + (st.ru || "") + " " + prev) + " ";
+    var third = /\b(he|she|it)\b/.test(" " + prev + " ") || /\b(he|she|it|он|она|оно)\b|\b(he|she|it) →/.test(ctx) || /^[A-Z][a-z]+$/.test((String(st.q || "").split(" ").filter(Boolean)[0]) || "");
+    var plural = /^(two|three|four|five|six|seven|eight|nine|ten|many|these|those|some|all|my|our|their|a lot of|lots of)$/.test(prev);
+    if (r === sForm(g) && !plural && (third || !/^(a|an|the|this|that)$/.test(prev))) {
+      var how = /ies$/.test(r) ? " У " + g + " на конце согласная + y, поэтому y меняется на -ies: " + g + " → " + r + "." : /es$/.test(r) && !/[^aeiou]es$/.test(g + "s") ? " После -s, -sh, -ch, -x, -o добавляется -es: " + g + " → " + r + "." : "";
+      return "Глагол тот же, но без окончания. С he / she / it (и с одним человеком: Anna, my mum) в Present Simple к глаголу добавляется -s: I study → she studies, I work → he works." + how;
+    }
+    if (r === sForm(g)) return "Нужно множественное число: к существительному добавляется -s (" + g + " → " + r + ")" + (/ies$/.test(r) ? ", а y после согласной меняется на -ies" : "") + ".";
+    if (g === sForm(r)) return "Здесь " + r + " без -s. Окончание -s нужно только с he / she / it в Present Simple. После I / you / we / they, а также после do / does / did / can / will / to глагол стоит в начальной форме: Does she " + r + "? She can " + r + ".";
+    if (r === edForm(g)) return "Действие в прошлом — нужен Past Simple: " + g + " → " + r + (IRREG[g] ? " (это неправильный глагол, форму нужно запомнить)" : /ied$/.test(r) ? " (y после согласной → -ied)" : " (к глаголу добавляется -ed)") + ".";
+    if (g === edForm(r)) return "Здесь нужна начальная форма " + r + ", а не прошедшее время " + g + ": после did / didn't, can, will и to глагол не меняется. Did you " + r + "?";
+    if (r === g + "ing" || r === g.replace(/e$/, "") + "ing" || r === g + g.slice(-1) + "ing") return "Нужна форма на -ing: " + g + " → " + r + ". Она идёт после am / is / are (действие сейчас) и после like / love / enjoy / hate (I like reading).";
+    if (g === r + "ing" || g === r.replace(/e$/, "") + "ing") return "Здесь нужна начальная форма " + r + ", без -ing.";
+    return "";
+  }
   function mistakeNote(st, right, given) {
     if (given == null || given === "" || right == null || String(given).toLowerCase() === String(right).toLowerCase()) return "";
+    var d = wordDiff(given, right);
+    if (d) {
+      var fn = formNote(st, d);
+      if (fn) return "<span class='why why-tr'>" + esc(fn) + "</span>";
+      var gd = gloss(d.g), rd = gloss(d.r);
+      if (gd && rd && gd !== rd) return "<span class='why why-tr'>" + esc("Это другое слово, а не опечатка: «" + d.g + "» — «" + gd + "», а здесь нужно «" + d.r + "» — «" + rd + "».") + "</span>";
+    }
     var g = gloss(given), r = gloss(right), t;
     if (r && r.toLowerCase() === String(right).toLowerCase()) r = "";
     if (g) t = "Ваш ответ «" + esc(given) + "»" + (g ? " — это «" + esc(g) + "»" : "") + ". Правильный «" + esc(right) + "»" + (r ? " — это «" + esc(r) + "»" : "") + ".";
-    else if (st.k === "type" && editDist(given, right) <= 2) t = "Почти: похоже на опечатку. Сравните по буквам: «" + esc(given) + "» → «" + esc(right) + "».";
+    else if (st.k === "type" && editDist(given, right) <= 2 && !(d && (gloss(d.g) || vocab()[d.g]))) t = "Почти: похоже на опечатку. Сравните по буквам: «" + esc(given) + "» → «" + esc(right) + "».";
     else if (st.k === "build") t = "Сравните порядок слов: ваш вариант «" + esc(given) + "».";
     else if (st.listen) t = "Нажмите «Медленнее» и послушайте ещё раз — сравните «" + esc(given) + "» и «" + esc(right) + "».";
     return t ? "<span class='why why-tr'>" + t + "</span>" : "";
@@ -164,9 +198,15 @@
     return prev[n];
   }
   function similar(a, b) { a = norm(a); b = norm(b); var mx = Math.max(a.length, b.length) || 1; return 1 - lev(a, b) / mx; }
+  // Взаимозаменяемые слова: в предложении (не в тренировке одного слова) оба варианта верны
+  var SYN = [["like", "love", "enjoy"], ["hi", "hello"], ["big", "large"], ["film", "movie"], ["flat", "apartment"], ["holiday", "vacation"], ["shop", "store"], ["mum", "mom"], ["start", "begin"], ["fast", "quick"],
+    ["colour", "color"], ["favourite", "favorite"], ["centre", "center"], ["theatre", "theater"], ["grey", "gray"], ["realise", "realize"], ["travelling", "traveling"], ["autumn", "fall"]];
+  var SYNMAP = {}; SYN.forEach(function (g) { g.forEach(function (w) { SYNMAP[w] = g[0]; }); });
+  function synNorm(s) { return norm(s).split(" ").map(function (w) { return SYNMAP[w] || w; }).join(" "); }
   function checkTyped(input, answers) {
     var n = norm(input); if (!n) return { ok: false };
     for (var i = 0; i < answers.length; i++) if (norm(answers[i]) === n) return { ok: true };
+    if (n.indexOf(" ") > 0) for (i = 0; i < answers.length; i++) if (synNorm(answers[i]) === synNorm(n)) { var dd = wordDiff(input, answers[i]); return { ok: true, syn: answers[i], note: dd ? "Тоже верно: «" + dd.g + "» и «" + dd.r + "» здесь оба подходят" + (SYNMAP[dd.r] === "like" ? " (love — сильнее, «обожать»; like — «нравиться»)" : "") + ". " : "Тоже верно. " }; }
     for (i = 0; i < answers.length; i++) { var a = norm(answers[i]); if (a.length > 5 && lev(a, n) === 1) return { ok: true, typo: answers[i] }; }
     return { ok: false };
   }
@@ -185,10 +225,12 @@
   }
   function hasEnVoice(acc) { loadVoices(); var v = voiceFor(acc); return !!v && (acc === "us" ? /en[-_]us/i.test(v.lang) : /en[-_]gb/i.test(v.lang)); }
   // Записи диктора: audio/manifest.json на сайте и записи из студии на этом устройстве
-  var REC_EN = {}, LOCAL_EN = {}, curAudio = null;
-  try { fetch("audio/manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { REC_EN = j || {}; }).catch(function () {}); } catch (e) {}
-  if (window.LDCStudio) LDCStudio.loadAll("ldc_en_rec").then(function (m) { Object.keys(m).forEach(function (k) { LOCAL_EN[k] = m[k].blob; }); });
+  // Записи дикторов в английском отключены (по решению автора курса звучит синтезатор устройства). Чтобы вернуть — USE_REC = true.
+  var USE_REC = false, REC_EN = {}, LOCAL_EN = {}, curAudio = null;
+  if (USE_REC) try { fetch("audio/manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { REC_EN = j || {}; }).catch(function () {}); } catch (e) {}
+  if (USE_REC && window.LDCStudio) LDCStudio.loadAll("ldc_en_rec").then(function (m) { Object.keys(m).forEach(function (k) { LOCAL_EN[k] = m[k].blob; }); });
   function recSrc(text, acc, loose) {
+    if (!USE_REC) return null;
     var n = String(text).trim().toLowerCase().replace(/[.!?…]+$/, ""), order = [acc + "|" + n];
     if (loose) order.push((acc === "us" ? "uk" : "us") + "|" + n);
     for (var i = 0; i < order.length; i++) { if (LOCAL_EN[order[i]]) return URL.createObjectURL(LOCAL_EN[order[i]]); if (REC_EN[order[i]]) return "audio/" + REC_EN[order[i]]; }
@@ -220,7 +262,7 @@
   }
   // На устройстве нет голоса для языка курса: объясняем, как его установить (один раз за визит)
   var NOVOICE_SHOWN = false;
-  function noVoiceText() { return "На этом устройстве нет голоса для этого языка, поэтому звука может не быть. iPhone/iPad (iOS 18, 26, 27): выключите беззвучный режим и прибавьте громкость. Safari на iPhone озвучивает только голосами, встроенными в iOS, поэтому голос может звучать проще, чем в настройках телефона, а скачанные там голоса сайт не видит. Там, где диктор уже записал слова, звучит запись. Android: Настройки → Язык и ввод (или Система) → Синтез речи → Google → Установить голосовые данные. Потом перезапустите браузер."; }
+  function noVoiceText() { return "На этом устройстве нет голоса для этого языка, поэтому звука может не быть. iPhone/iPad (iOS 18, 26, 27): выключите беззвучный режим и прибавьте громкость. Safari на iPhone озвучивает только голосами, встроенными в iOS, поэтому голос может звучать проще, чем в настройках телефона, а скачанные там голоса сайт не видит. Android: Настройки → Язык и ввод (или Система) → Синтез речи → Google → Установить голосовые данные. Потом перезапустите браузер."; }
   function noVoiceHelp(force) { loadVoices(); if (NOVOICE_SHOWN || (!force && !voices.length)) return; NOVOICE_SHOWN = true; toast(noVoiceText(), 9000); }
   function speakLines(lines, acc) {
     var A = acc || settings.accent;
@@ -342,7 +384,7 @@
     ["Практика", [["practice", "Тренировка и ошибки"]]],
     ["Дополнительные курсы", [["b2", "Углублённый курс B2"], ["ielts", "Подготовка к IELTS"]]]
   ];
-  var SERVICE = [["support", "Поддержка · Support"], ["studio", "Студия озвучки"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
+  var SERVICE = [["support", "Поддержка · Support"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
   if (C1L.length) MENU.forEach(function (sec) { if (sec[0] === "Дополнительные курсы") sec[1].splice(1, 0, ["c1", "Продвинутый курс C1"]); });
   // «Похожие звуки и слова» — общий модуль платформы (assets/platform.js)
   var COURSE_ID = "en_v1_".slice(0, 2);
@@ -380,7 +422,7 @@
 
   // ---------- маршрутизация ----------
   var S = null;
-  var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: viewStudio, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
+  var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: function () { location.replace("#home"); }, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
   if (C1L.length) ROUTES.c1 = function (v) { viewC1(v); };
   ROUTES.dialogs = function (v) { pageHead(v, "Бытовые диалоги", "Кафе, магазин, дорога, аптека, такси и телефон: слушайте, читайте перевод и тренируйтесь отвечать."); var d = el("div"); v.appendChild(d); if (window.LDCDialogs) LDCDialogs.render(d, COURSE_ID); };
   ROUTES.similar = function (v) { pageHead(v, "Похожие звуки и слова", "Пары, которые легко перепутать: звуки, слова с разницей в одну букву и ложные друзья."); var d = el("div"); v.appendChild(d); if (window.LDC && LDC.similar) LDC.similar(d, COURSE_ID); };
@@ -840,7 +882,7 @@
         if (!inp.value.trim() || inp.disabled) return;
         inp.disabled = true;
         var rs = checkTyped(inp.value, st.answers);
-        result(rs.ok, st.answers[0], (rs.typo ? "Есть опечатка, но засчитано. " : "") + (st.why || ""), null, inp.value.trim());
+        result(rs.ok, rs.syn ? inp.value.trim() : st.answers[0], (rs.typo ? "Есть опечатка, но засчитано. " : "") + (rs.note ? esc(rs.note) + "Вариант из урока: «" + esc(st.answers[0]) + "». " : "") + (st.why || ""), null, inp.value.trim());
         if (rs.ok) speak(st.answers[0]);
       };
       inp.addEventListener("input", function () { if (act.textContent === "Проверить") act.disabled = !inp.value.trim(); });
