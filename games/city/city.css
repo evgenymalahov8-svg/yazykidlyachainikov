@@ -1,4 +1,4 @@
-:root { --ink: #1d1b33; --paper: #fff8e7; --gold: #ffd166; --pink: #ff6fae; --green: #5cc46e; --red: #e5484d; --pixel: "Press Start 2P", monospace; }
+:root { --ink: #2b2540; --paper: #fff6e4; --gold: #ffd166; --pink: #ff6fae; --green: #5cc46e; --red: #e5484d; --pixel: "Press Start 2P", monospace; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--ink); font-family: Manrope, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
 body { touch-action: none; -webkit-user-select: none; user-select: none; }
@@ -90,3 +90,43 @@ kbd { font-family: var(--pixel); font-size: 9px; border: 2px solid var(--ink); p
   #bAct { width: 74px; height: 74px; bottom: 22px; }
   .say { font-size: 17px; }
 }
+
+.ic { image-rendering: pixelated; vertical-align: middle; }
+.pbtn.ico { padding: 5px 7px; line-height: 0; }
+.hud-l { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 62vw; }
+.hud-box span { display: inline-flex; align-items: center; gap: 4px; }
+.goal { font: inherit; font-size: 13px; font-weight: 700; text-align: left; background: rgba(255, 246, 228, .94); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 6px 10px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.goal:empty { display: none; }
+#bag { left: max(8px, env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom)); display: flex; gap: 4px; background: rgba(43, 37, 64, .8); padding: 4px; border: 3px solid var(--paper); }
+#bag:empty { display: none; }
+#bag .slot { width: 40px; height: 40px; }
+body.touch #bag { left: 50%; transform: translateX(-50%); }
+#bAct .ic { width: 40px; height: 40px; }
+#dlg { left: 0; right: 0; bottom: 0; z-index: 18; display: flex; justify-content: center; padding: 0 10px max(10px, env(safe-area-inset-bottom)); pointer-events: none; }
+.dlg-in { pointer-events: auto; width: min(860px, 100%); max-height: 78vh; overflow-y: auto; background: var(--paper); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 12px 14px; }
+.dlg-top { display: flex; gap: 12px; align-items: flex-start; }
+#dFace { width: 56px; height: 70px; image-rendering: pixelated; flex: 0 0 auto; background: #e9dcc0; border: 3px solid var(--ink); }
+.dlg-txt { flex: 1; min-width: 0; }
+.dlg-name { font-family: var(--pixel); font-size: 10px; margin-bottom: 6px; }
+.dlg-say { font-size: 19px; font-weight: 800; line-height: 1.35; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+.opt { font: inherit; font-size: 16px; font-weight: 700; text-align: left; background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 9px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.opt:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.opt.bad { opacity: .5; text-decoration: line-through; }
+.hint { background: #fff0f0; border: 3px solid #e5484d; padding: 8px 10px; margin-top: 10px; font-weight: 600; }
+.hint.ok { background: #eefbe9; border-color: #3fae5a; }
+.quiz { margin-top: 10px; font-weight: 700; }
+.wallet { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.money { font: inherit; font-weight: 800; background: #fff; border: 3px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); padding: 6px 10px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.money.note { background: #e3f4df; }
+.paid { min-height: 44px; border: 3px dashed var(--ink); padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 8px 0; }
+.shelf button { font: inherit; background: #fff; border: 3px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); padding: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.shelf button.in { background: var(--gold); }
+.shelf b { font-size: 15px; }
+.shelf small { font-size: 12px; opacity: .75; }
+.gs img { width: 40px; height: 40px; }
+.pal button img { width: 36px; height: 36px; }
+.journal li { margin: 6px 0; }
+.journal li.done { opacity: .55; text-decoration: line-through; }
+@media (max-height: 460px) { .dlg-say { font-size: 16px; } #dFace { width: 44px; height: 55px; } .opt { font-size: 14px; padding: 7px 10px; } .goal { font-size: 11px; } }
