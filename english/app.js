@@ -381,7 +381,7 @@
     ["Главная", [["home", "Обзор и приветствие"], ["test", "Тест на уровень языка"], ["progress", "Мой прогресс"], ["materials", "Полезные материалы"]]],
     ["Основной курс", [["map", "Карта уровней 1–40"], ["next", "Продолжение 31–180 (до B1)"], ["grammar", "Грамматика"], ["hw", "Домашние задания"], ["listen", "Аудирование"]]],
     ["Словарь", [["vocab", "Словарь+ · 1000 частых слов"], ["words", "Все слова"], ["cards", "Карточки для запоминания"], ["speech", "Разговорная речь и сленг"], ["formal", "Официальный английский"], ["sounds", "Звуки и IPA"]]],
-    ["Практика", [["practice", "Тренировка и ошибки"], ["game", "Игра «Тайный язык»"]]],
+    ["Практика", [["practice", "Тренировка и ошибки"], ["shop", "Игра «Лавка Чайника»"], ["game", "Игра «Тайный язык»"]]],
     ["Дополнительные курсы", [["b2", "Углублённый курс B2"], ["ielts", "Подготовка к IELTS"]]]
   ];
   var SERVICE = [["support", "Поддержка · Support"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
@@ -422,7 +422,7 @@
 
   // ---------- маршрутизация ----------
   var S = null;
-  var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: function () { location.replace("#home"); }, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, game: viewGame, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
+  var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: function () { location.replace("#home"); }, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, game: viewGame, shop: viewShopGame, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
   if (C1L.length) ROUTES.c1 = function (v) { viewC1(v); };
   ROUTES.dialogs = function (v) { pageHead(v, "Бытовые диалоги", "Кафе, магазин, дорога, аптека, такси и телефон: слушайте, читайте перевод и тренируйтесь отвечать."); var d = el("div"); v.appendChild(d); if (window.LDCDialogs) LDCDialogs.render(d, COURSE_ID); };
   ROUTES.similar = function (v) { pageHead(v, "Похожие звуки и слова", "Пары, которые легко перепутать: звуки, слова с разницей в одну букву и ложные друзья."); var d = el("div"); v.appendChild(d); if (window.LDC && LDC.similar) LDC.similar(d, COURSE_ID); };
@@ -517,7 +517,7 @@
     var dz = el("div", "ldc-home"); g.appendChild(dz);
     if (window.LDC && LDC.homeCards && window.LDCCourse) LDC.homeCards(dz, window.LDCCourse);
     var c5 = card("Быстрый доступ"), q = el("div", "qlinks");
-    [["#map", "Карта уровней"], ["#game", "Игра «Тайный язык»"], ["#vocab", "Словарь+"], ["#words", "Словарь"], ["#cards", "Карточки"], ["#practice", "Практика"], ["#grammar", "Грамматика"], ["#hw", "ДЗ"]].forEach(function (x) { q.appendChild(aBtn(x[0], x[1], "small")); });
+    [["#map", "Карта уровней"], ["#shop", "Игра «Лавка Чайника»"], ["#game", "Игра «Тайный язык»"], ["#vocab", "Словарь+"], ["#words", "Словарь"], ["#cards", "Карточки"], ["#practice", "Практика"], ["#grammar", "Грамматика"], ["#hw", "ДЗ"]].forEach(function (x) { q.appendChild(aBtn(x[0], x[1], "small")); });
     c5.appendChild(q); g.appendChild(c5);
     var c6 = card("Полезные материалы", "wide"), q2 = el("div", "qlinks");
     [["#dicts", "Онлайн-словари"], ["#media", "Видео и аудирование"], ["#speech", "Разговорная речь и сленг"], ["#formal", "Официальный английский"], ["#sites", "Учебные сайты"], ["#ielts", "IELTS"]].forEach(function (x) { q2.appendChild(aBtn(x[0], x[1], "small")); });
@@ -1141,6 +1141,12 @@
   var gstate = load(GKEY, {}) || {};
   function gch(id) { gstate[id] = gstate[id] || { solved: {}, tries: {}, hints: {}, picks: {}, final: false }; return gstate[id]; }
   function gsave() { save(GKEY, gstate); }
+  function viewShopGame(v) {
+    pageHead(v, "Лавка Чайника", "Уютная игра: ведите лавку и огород в английской деревушке. Покупатели говорят только по-английски — понимайте их по ситуации и разгадывайте слова в блокноте.");
+    var box = el("div"); v.appendChild(box);
+    if (!window.LDCShop) { box.appendChild(el("p", "notice", "Игра не загрузилась. Обновите страницу.")); return; }
+    LDCShop.mount(box, { speak: function (t) { speak(t); }, srsAdd: srsAdd, addXp: addXp, saveAll: saveAll, toast: toast, known: function (w) { return !!WMAP[w]; } });
+  }
   function viewGame(v) {
     pageHead(v, GAME.title, "Игра-расследование: перевода нет. Смотрите, кто что говорит и что после этого происходит, и догадайтесь, что значат слова. Догадки записываете в блокнот, а игра подтверждает страницу, когда всё верно.");
     var c = card("Как играть");
