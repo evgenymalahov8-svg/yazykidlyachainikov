@@ -13,6 +13,33 @@
   function windows(r, x0, y0, w, h, stepX, stepY, col, frame) { for (var y = y0; y + 6 <= y0 + h; y += stepY) for (var x = x0; x + 4 <= x0 + w; x += stepX) { if (frame) r(x - 1, y - 1, 6, 8, frame); r(x, y, 4, 6, col); r(x, y, 4, 1, shade(col, 1.25)); } }
   function clockFace(r, cx, cy, rad) { for (var y = -rad; y <= rad; y++) for (var x = -rad; x <= rad; x++) { var d = x * x + y * y; if (d <= rad * rad) r(cx + x, cy + y, 1, 1, d > (rad - 1.5) * (rad - 1.5) ? "#c9a24a" : "#f6f1e4"); } r(cx, cy - rad + 2, 1, rad - 2, "#2b2540"); r(cx, cy, rad - 3, 1, "#2b2540"); }
   var D = {
+    baiterek: function (o) {
+      var c = cv(70, 128), x = c.getContext("2d"), r = R(x);
+      r(15, 116, 40, 12, "#d8d2c4"); r(15, 116, 40, 2, "#efeae0");
+      for (var y = 40; y < 116; y++) { var t = (y - 40) / 76, hw = 4 + Math.abs(Math.sin(t * Math.PI * 1.1)) * 9 + (1 - t) * 3; r(35 - hw, y, 2, 1, "#f4f1ea"); r(35 + hw - 2, y, 2, 1, "#d9d4c8"); if (y % 6 === 0) { r(35 - hw, y, hw * 2, 1, "#e9e5dc"); } }
+      r(33, 40, 4, 76, "#cfc8b8");
+      for (var a = 0; a < 7; a++) { r(35 - 10 - a, 34 - a * 2, 3, 2, "#f4f1ea"); r(35 + 8 + a, 34 - a * 2, 3, 2, "#d9d4c8"); }
+      for (var k = -13; k <= 13; k++) { var w = Math.round(Math.sqrt(169 - k * k)); r(35 - w, 22 + k, w * 2, 1, k < -6 ? "#ffe28a" : k > 5 ? "#c9961e" : "#f2c13a"); }
+      r(27, 15, 4, 3, "#fff6c8"); r(24, 22, 22, 1, "#9fd6ee");
+      return selout(c);
+    },
+    tent: function (o) {
+      var c = cv(150, 110), x = c.getContext("2d"), r = R(x);
+      for (var y = 0; y < 106; y++) { var t = y / 106, hw = 6 + Math.pow(t, 1.3) * 66, cx = 82 - t * 8; for (var xx = Math.round(cx - hw); xx < cx + hw; xx++) { var u = (xx - (cx - hw)) / (2 * hw); r(xx, y + 4, 1, 1, (Math.floor(u * 14) + Math.floor(y / 9)) % 2 ? "#cfe3ec" : "#b7d4e2"); } }
+      for (var l = 0; l < 6; l++) for (var y2 = 0; y2 < 106; y2 += 2) { var t2 = y2 / 106, hw2 = 6 + Math.pow(t2, 1.3) * 66, cx2 = 82 - t2 * 8; r(cx2 - hw2 + (l / 5) * hw2 * 2, y2 + 4, 1, 1, "#8fb3c4"); }
+      r(84, 0, 3, 8, "#9aa3ad"); r(10, 106, 132, 4, "#a9b0b8");
+      return selout(c);
+    },
+    mosque: function (o) {
+      var c = cv(170, 112), x = c.getContext("2d"), r = R(x), wall = "#f6f4ee", dome = o.dome || "#38a8c8";
+      r(20, 60, 130, 52, wall); r(20, 60, 130, 3, "#ffffff"); for (var a = 30; a < 140; a += 16) { r(a, 74, 10, 20, "#9fd6ee"); for (var k = 0; k < 5; k++) r(a + 5 - k, 74 - k, k * 2, 1, "#9fd6ee"); }
+      r(75, 86, 20, 26, "#c9a24a");
+      for (var k2 = 0; k2 < 34; k2++) { var hw = Math.round(Math.sin(k2 / 34 * Math.PI * 0.95 + 0.1) * 26); r(85 - hw, 26 + k2, hw * 2, 1, k2 < 6 ? "#7fd0e6" : dome); }
+      r(84, 16, 2, 10, "#f2c13a"); r(81, 14, 8, 3, "#f2c13a");
+      [[48, 46, 12], [122, 46, 12]].forEach(function (d) { for (var k = 0; k < 16; k++) { var hw = Math.round(Math.sin(k / 16 * Math.PI * 0.95 + 0.1) * d[2]); r(d[0] - hw, d[1] + k - 2, hw * 2, 1, dome); } });
+      [[6, 0], [156, 0]].forEach(function (m) { r(m[0], 10, 8, 102, wall); r(m[0] + 6, 10, 2, 102, "#dcd8cc"); r(m[0] - 1, 40, 10, 3, "#e6e2d6"); r(m[0] - 1, 70, 10, 3, "#e6e2d6"); for (var k = 0; k < 10; k++) r(m[0] + 4 - k * 0.4, k, k * 0.8 + 1, 1, dome); });
+      return selout(c);
+    },
     clocktower: function (o) {
       var c = cv(150, 128), x = c.getContext("2d"), r = R(x), s = o.stone || "#d9b77a";
       // крыло здания
