@@ -367,3 +367,33 @@ html.dia-us { background: #1b2a4a; }
 /* Курс C1: модули как миры карты */
 .unit.c1m1 { background: linear-gradient(#eef0ff, #c7ccf5); } .unit.c1m2 { background: linear-gradient(#fdf3e1, #ecd3a5); } .unit.c1m3 { background: linear-gradient(#e3f1fb, #a9cfea); }
 .unit.c1m4 { background: linear-gradient(#ffe9f1, #f5b8cf); } .unit.c1m5 { background: linear-gradient(#ecf7f0, #b5dcc4); } .unit.c1m6 { background: linear-gradient(#fff7cf, #f2d778); }
+
+/* ---- Игра «Тайный язык» ---- */
+.g-tabs { flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.g-frame { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 2px dashed rgba(0,0,0,.12); }
+.g-frame:last-of-type { border-bottom: 0; }
+.g-who { font-size: 30px; line-height: 1; flex: 0 0 auto; }
+.g-bub { flex: 1 1 auto; min-width: 0; background: var(--white); border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; font-size: 17px; overflow-wrap: anywhere; }
+.g-res { flex: 0 0 auto; font-size: 24px; white-space: nowrap; }
+.g-play { flex: 0 0 auto; }
+.g-w { font: inherit; color: inherit; background: none; border: 0; padding: 0 1px; border-bottom: 3px dotted var(--ink); cursor: pointer; }
+.g-w.ok { border-bottom-style: solid; border-bottom-color: #2e9e5b; }
+.g-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.g-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit; color: var(--ink); background: var(--white); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 6px; cursor: pointer; min-width: 0; }
+.g-slot.act { background: var(--yellow); outline: 3px solid var(--ink); outline-offset: 2px; }
+.g-slot.hinted { opacity: .85; }
+.g-slot small { font-size: 13px; }
+.g-pic { font-size: 26px; min-height: 34px; line-height: 34px; }
+.g-pal { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.g-opt { font-size: 24px; min-width: 58px; min-height: 52px; padding: 4px 10px; }
+.g-fb { margin: 8px 0 0; font-weight: 600; }
+.g-fb.bad { color: #b3261e; }
+.g-fb.ok { color: #1f7a45; }
+.g-ans { display: grid; gap: 8px; margin: 10px 0; }
+.g-ans .opt { text-align: left; }
+.g-ans .opt.bad { opacity: .5; text-decoration: line-through; }
+.g-done { flex-wrap: wrap; }
+.g-done .g-bub { background: #f3f3f3; }
+.g-done .g-res { flex: 1 0 100%; white-space: normal; font-size: 17px; font-weight: 700; padding-left: 40px; }
+@media (max-width: 420px) { .g-who { font-size: 24px; } .g-res { font-size: 18px; } .g-bub { font-size: 16px; } }
+
