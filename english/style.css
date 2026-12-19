@@ -397,29 +397,3 @@ html.dia-us { background: #1b2a4a; }
 .g-done .g-res { flex: 1 0 100%; white-space: normal; font-size: 17px; font-weight: 700; padding-left: 40px; }
 @media (max-width: 420px) { .g-who { font-size: 24px; } .g-res { font-size: 18px; } .g-bub { font-size: 16px; } }
 
-/* ---- Игра «Лавка Чайника» ---- */
-.sh-hud { display: flex; flex-wrap: wrap; gap: 8px 14px; font-weight: 700; background: var(--white); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 12px; margin-bottom: 12px; }
-.sh-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.sh-cust { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; }
-.sh-face { font-size: 44px; line-height: 1; flex: 0 0 auto; }
-.sh-bub { flex: 1 1 auto; min-width: 0; background: var(--white); border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; font-size: 19px; overflow-wrap: anywhere; }
-.sh-bub small { display: block; font-size: 12px; opacity: .7; }
-.sh-think { font-size: 22px; margin-top: 6px; }
-.sh-w { font: inherit; color: inherit; background: none; border: 0; padding: 0 1px; border-bottom: 3px dotted var(--ink); cursor: pointer; }
-.sh-w.ok { border-bottom: 3px solid #2e9e5b; }
-.sh-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 52px; padding: 8px; border: 3px dashed var(--ink); margin-bottom: 10px; }
-.sh-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-.sh-it { font-size: 22px; min-width: 64px; min-height: 52px; }
-.sh-fb { font-weight: 600; margin: 8px 0 0; }
-.sh-fb.bad { color: #b3261e; }
-.sh-plots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-.sh-plot { min-height: 86px; font: inherit; font-size: 16px; font-weight: 700; background: #c9a27a; color: #2b1d10; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; padding: 6px; }
-.sh-plot.empty { background: #e2c9a6; font-size: 14px; }
-.sh-plot.wet { background: #8d6a48; color: #fff; }
-.sh-plot.ripe { background: #9fd38a; font-size: 20px; }
-.sh-market { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.sh-stall { border: 3px solid var(--ink); background: var(--white); padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.sh-pic { font-size: 30px; }
-@media (max-width: 420px) { .sh-face { font-size: 36px; } .sh-bub { font-size: 17px; } .sh-plot { min-height: 72px; font-size: 14px; } }
-.sh-plot { text-transform: none; letter-spacing: 0; overflow-wrap: normal; word-break: normal; line-height: 1.25; }
-.sh-plot.empty { font-size: 13px; }

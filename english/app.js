@@ -1142,10 +1142,12 @@
   function gch(id) { gstate[id] = gstate[id] || { solved: {}, tries: {}, hints: {}, picks: {}, final: false }; return gstate[id]; }
   function gsave() { save(GKEY, gstate); }
   function viewShopGame(v) {
-    pageHead(v, "Лавка Чайника", "Уютная игра: ведите лавку и огород в английской деревушке. Покупатели говорят только по-английски — понимайте их по ситуации и разгадывайте слова в блокноте.");
-    var box = el("div"); v.appendChild(box);
-    if (!window.LDCShop) { box.appendChild(el("p", "notice", "Игра не загрузилась. Обновите страницу.")); return; }
-    LDCShop.mount(box, { speak: function (t) { speak(t); }, srsAdd: srsAdd, addXp: addXp, saveAll: saveAll, toast: toast, known: function (w) { return !!WMAP[w]; } });
+    pageHead(v, "Лавка Чайника", "Пиксельная игра-симулятор: лавка, огород и деревня, где все говорят только по-английски. Понимайте покупателей по ситуации и разгадывайте слова в блокноте.");
+    var c = card("🫖 Играть", "g-launch");
+    c.appendChild(el("p", null, "Вы получили в наследство лавку в английской деревушке. Продавайте то, что просят жители, выращивайте урожай, закупайтесь на рынке, платите аренду — и разгадайте 7 страниц блокнота. Разгаданные слова попадают сюда, в карточки курса."));
+    c.appendChild(el("p", "notice-small", "Игра открывается на весь экран. На телефоне лучше держать его горизонтально. Прогресс сохраняется."));
+    c.appendChild(aBtn("../games/lavka/index.html", "► Играть в «Лавку Чайника»", "primary"));
+    v.appendChild(c);
   }
   function viewGame(v) {
     pageHead(v, GAME.title, "Игра-расследование: перевода нет. Смотрите, кто что говорит и что после этого происходит, и догадайтесь, что значат слова. Догадки записываете в блокнот, а игра подтверждает страницу, когда всё верно.");
