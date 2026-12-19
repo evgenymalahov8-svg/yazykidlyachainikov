@@ -381,7 +381,7 @@
     ["Главная", [["home", "Обзор и приветствие"], ["test", "Тест на уровень языка"], ["progress", "Мой прогресс"], ["materials", "Полезные материалы"]]],
     ["Основной курс", [["map", "Карта уровней 1–40"], ["next", "Продолжение 31–180 (до B1)"], ["grammar", "Грамматика"], ["hw", "Домашние задания"], ["listen", "Аудирование"]]],
     ["Словарь", [["vocab", "Словарь+ · 1000 частых слов"], ["words", "Все слова"], ["cards", "Карточки для запоминания"], ["speech", "Разговорная речь и сленг"], ["formal", "Официальный английский"], ["sounds", "Звуки и IPA"]]],
-    ["Практика", [["practice", "Тренировка и ошибки"]]],
+    ["Практика", [["practice", "Тренировка и ошибки"], ["game", "Игра «Тайный язык»"]]],
     ["Дополнительные курсы", [["b2", "Углублённый курс B2"], ["ielts", "Подготовка к IELTS"]]]
   ];
   var SERVICE = [["support", "Поддержка · Support"], ["profile", "Профиль и данные"], ["about", "О курсе"]];
@@ -422,17 +422,20 @@
 
   // ---------- маршрутизация ----------
   var S = null;
-  var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: function () { location.replace("#home"); }, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
+  var ROUTES = { dialect: function (v) { viewDialect(v); }, home: viewHome, test: viewTest, studio: function () { location.replace("#home"); }, map: viewMap, materials: viewMaterials, dicts: function (v) { viewRes(v, "dicts"); }, media: function (v) { viewRes(v, "media"); }, sites: function (v) { viewRes(v, "sites"); }, progress: viewProgress, next: viewNext, b2: viewB2, hw: viewHw, words: viewWords, vocab: viewVocab, game: viewGame, cards: viewCards, speech: viewSpeech, formal: viewFormal, grammar: viewGrammar, sounds: viewSounds, listen: viewListen, practice: viewPractice, ielts: viewIelts, support: viewSupport, profile: viewProfile, about: viewAbout };
   if (C1L.length) ROUTES.c1 = function (v) { viewC1(v); };
   ROUTES.dialogs = function (v) { pageHead(v, "Бытовые диалоги", "Кафе, магазин, дорога, аптека, такси и телефон: слушайте, читайте перевод и тренируйтесь отвечать."); var d = el("div"); v.appendChild(d); if (window.LDCDialogs) LDCDialogs.render(d, COURSE_ID); };
   ROUTES.similar = function (v) { pageHead(v, "Похожие звуки и слова", "Пары, которые легко перепутать: звуки, слова с разницей в одну букву и ложные друзья."); var d = el("div"); v.appendChild(d); if (window.LDC && LDC.similar) LDC.similar(d, COURSE_ID); };
   function route() {
     var hs = location.hash.slice(1) || "home";
     if (synth) synth.cancel();
-    var m = /^level-(\d+)$/.exec(hs), pm = /^pack-(\d+)$/.exec(hs);
+    var m = /^level-(\d+)$/.exec(hs), pm = /^pack-(\d+)$/.exec(hs), gm = /^game-(\d+)$/.exec(hs);
     app.innerHTML = "";
     if (!settings.dialect && EN.dialects && ["about", "support", "profile"].indexOf(hs) < 0) { S = null; markMenu("home"); var dv = el("section", "view"); app.appendChild(dv); viewDialect(dv, hs); window.scrollTo(0, 0); return; }
-    if (pm) {
+    if (gm) {
+      S = null; markMenu("game");
+      var gv = el("section", "view"); app.appendChild(gv); viewGameChapter(gv, +gm[1]); window.scrollTo(0, 0);
+    } else if (pm) {
       S = null; markMenu("vocab");
       var pv = el("section", "view"); app.appendChild(pv); viewPack(pv, +pm[1]);
     } else if (m) {
@@ -514,7 +517,7 @@
     var dz = el("div", "ldc-home"); g.appendChild(dz);
     if (window.LDC && LDC.homeCards && window.LDCCourse) LDC.homeCards(dz, window.LDCCourse);
     var c5 = card("Быстрый доступ"), q = el("div", "qlinks");
-    [["#map", "Карта уровней"], ["#vocab", "Словарь+"], ["#words", "Словарь"], ["#cards", "Карточки"], ["#practice", "Практика"], ["#grammar", "Грамматика"], ["#hw", "ДЗ"]].forEach(function (x) { q.appendChild(aBtn(x[0], x[1], "small")); });
+    [["#map", "Карта уровней"], ["#game", "Игра «Тайный язык»"], ["#vocab", "Словарь+"], ["#words", "Словарь"], ["#cards", "Карточки"], ["#practice", "Практика"], ["#grammar", "Грамматика"], ["#hw", "ДЗ"]].forEach(function (x) { q.appendChild(aBtn(x[0], x[1], "small")); });
     c5.appendChild(q); g.appendChild(c5);
     var c6 = card("Полезные материалы", "wide"), q2 = el("div", "qlinks");
     [["#dicts", "Онлайн-словари"], ["#media", "Видео и аудирование"], ["#speech", "Разговорная речь и сленг"], ["#formal", "Официальный английский"], ["#sites", "Учебные сайты"], ["#ielts", "IELTS"]].forEach(function (x) { q2.appendChild(aBtn(x[0], x[1], "small")); });
@@ -1129,6 +1132,178 @@
       });
     }
     q.addEventListener("input", draw); sel.addEventListener("change", draw); draw();
+  }
+
+  // ======================================================================
+  // ИГРА «ТАЙНЫЙ ЯЗЫК»: догадаться о смысле слов по ситуациям, без перевода
+  // ======================================================================
+  var GAME = EN.game || { chapters: [] }, GKEY = "en_v1_game";
+  var gstate = load(GKEY, {}) || {};
+  function gch(id) { gstate[id] = gstate[id] || { solved: {}, tries: {}, hints: {}, picks: {}, final: false }; return gstate[id]; }
+  function gsave() { save(GKEY, gstate); }
+  function viewGame(v) {
+    pageHead(v, GAME.title, "Игра-расследование: перевода нет. Смотрите, кто что говорит и что после этого происходит, и догадайтесь, что значат слова. Догадки записываете в блокнот, а игра подтверждает страницу, когда всё верно.");
+    var c = card("Как играть");
+    c.appendChild(el("p", null, "1. Прочитайте и послушайте сцену: у каждой реплики справа показано, что произошло. 2. Подчёркнутые слова — неизвестные: нажмите на слово в блокноте, потом на картинку, которая, по-вашему, его означает. 3. Когда все слова заполнены, нажмите «Проверить». Игра скажет, сколько догадок верны, но не скажет какие — подумайте ещё раз. 4. Подтверждённые слова попадают в карточки для повторения."));
+    v.appendChild(c);
+    var t = el("div", "tiles");
+    GAME.chapters.forEach(function (C) {
+      var st = gch(C.id), n = C.scenes.filter(function (x, i) { return st.solved[i]; }).length;
+      t.appendChild(tileBtn(C.place + " Глава " + C.id + ". " + C.title, st.final ? "✓ Пройдена" : "Страниц блокнота: " + n + " из " + C.scenes.length, function () { location.hash = "#game-" + C.id; }));
+    });
+    v.appendChild(t);
+    v.appendChild(el("p", "notice-small", "Новые главы (вокзал, рынок, отель) появятся позже."));
+  }
+  function gameWordsRe(words) {
+    var list = words.map(function (w) { return w[0]; }).sort(function (a, b) { return b.length - a.length; });
+    return new RegExp("\\b(" + list.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")\\b", "gi");
+  }
+  function viewGameChapter(v, id) {
+    var C = GAME.chapters.filter(function (x) { return x.id === id; })[0];
+    if (!C) { location.replace("#game"); return; }
+    var st = gch(C.id);
+    var cur = 0; while (cur < C.scenes.length && st.solved[cur]) cur++;
+    var tab = st._tab != null ? st._tab : cur; st._tab = null;
+    pageHead(v, C.place + " " + C.title, C.intro);
+    var tabs = el("div", "row g-tabs");
+    C.scenes.forEach(function (sc, i) {
+      var open = i <= cur || CHECK();
+      var b = btn((st.solved[i] ? "✓ " : open ? "" : "🔒 ") + "Страница " + (i + 1), "small" + (i === tab ? " primary" : ""), function () { if (!open) { toast("Сначала подтвердите предыдущую страницу блокнота."); return; } st._tab = i; route(); });
+      tabs.appendChild(b);
+    });
+    var finOpen = cur >= C.scenes.length || CHECK();
+    tabs.appendChild(btn((st.final ? "✓ " : finOpen ? "" : "🔒 ") + C.final.title, "small" + (tab >= C.scenes.length ? " primary" : ""), function () { if (!finOpen) { toast("Финал откроется, когда все страницы блокнота будут подтверждены."); return; } st._tab = C.scenes.length; route(); }));
+    tabs.appendChild(aBtn("#game", "Все главы", "small"));
+    v.appendChild(tabs);
+    if (tab >= C.scenes.length) { if (finOpen) gameFinal(v, C, st); else gameScene(v, C, st, cur); return; }
+    gameScene(v, C, st, tab);
+  }
+  function gameScene(v, C, st, i) {
+    var sc = C.scenes[i], solved = !!st.solved[i], re = gameWordsRe(sc.words);
+    var key = String(i), picks = st.picks[key] = st.picks[key] || {}, hints = st.hints[key] = st.hints[key] || {};
+    var scene = card("Сцена: " + sc.title, "g-scene");
+    sc.frames.forEach(function (f) {
+      var row = el("div", "g-frame");
+      row.appendChild(el("span", "g-who", f[0]));
+      var bub = el("div", "g-bub"); bub.lang = "en";
+      var line = f[1], last = 0, m; re.lastIndex = 0;
+      while ((m = re.exec(line))) {
+        if (m.index > last) bub.appendChild(document.createTextNode(line.slice(last, m.index)));
+        var w = m[0], sp = el("button", "g-w" + (solved ? " ok" : ""), w); sp.type = "button";
+        (function (lw) { sp.addEventListener("click", function () { speak(lw); var slot = v.querySelector(".g-slot[data-w='" + lw.toLowerCase() + "']"); if (slot && !solved) slot.click(); }); })(w);
+        bub.appendChild(sp); last = m.index + w.length;
+      }
+      if (last < line.length) bub.appendChild(document.createTextNode(line.slice(last)));
+      row.appendChild(bub);
+      var pb = btn("▶", "small g-play", function () { speak(f[1]); }); pb.setAttribute("aria-label", "Послушать: " + f[1]); row.appendChild(pb);
+      row.appendChild(el("span", "g-res", f[2]));
+      scene.appendChild(row);
+    });
+    var lr = el("div", "row"); lr.appendChild(btn("▶ Послушать всю сцену", "small", function () { speakLines(sc.frames.map(function (f, k) { return [k % 2 ? "B" : "A", f[1]]; })); })); scene.appendChild(lr);
+    v.appendChild(scene);
+
+    var nb = card(solved ? "Блокнот: страница подтверждена ✓" : "Блокнот: что значат эти слова?", "g-note");
+    var active = null, slots = {};
+    var pics = sc.words.map(function (w) { return w[1]; }).concat(sc.extra || []);
+    var order = st["ord" + key] || (st["ord" + key] = shuffle(pics));
+    var grid = el("div", "g-slots");
+    sc.words.forEach(function (w) {
+      var lw = w[0].toLowerCase();
+      var s1 = el("button", "g-slot"); s1.type = "button"; s1.dataset.w = lw;
+      var wl = el("b", null, w[0]); wl.lang = "en"; s1.appendChild(wl);
+      var box = el("span", "g-pic", solved ? w[1] : picks[lw] || "?"); s1.appendChild(box);
+      if (solved) s1.appendChild(el("small", null, w[2]));
+      else if (hints[lw]) { s1.classList.add("hinted"); s1.appendChild(el("small", null, "подсказка")); }
+      s1.addEventListener("click", function () { speak(w[0]); if (solved || hints[lw]) return; if (active) active.classList.remove("act"); active = s1; s1.classList.add("act"); });
+      slots[lw] = { b: s1, box: box, w: w };
+      grid.appendChild(s1);
+    });
+    nb.appendChild(grid);
+    var fb = el("p", "g-fb"); fb.setAttribute("aria-live", "polite");
+    if (!solved) {
+      nb.appendChild(el("p", "notice-small", "Нажмите на слово, затем на картинку. Картинку можно перенести на другое слово."));
+      var pal = el("div", "g-pal");
+      order.forEach(function (pc) {
+        var b = btn(pc, "g-opt", function () {
+          if (!active) { var first = sc.words.filter(function (w) { return !picks[w[0].toLowerCase()] && !hints[w[0].toLowerCase()]; })[0]; if (first) { active = slots[first[0].toLowerCase()].b; } else { fb.textContent = "Сначала нажмите на слово, к которому относится картинка."; return; } }
+          var lw = active.dataset.w;
+          Object.keys(picks).forEach(function (k) { if (picks[k] === pc && k !== lw && !hints[k]) { picks[k] = ""; slots[k].box.textContent = "?"; } });
+          picks[lw] = pc; slots[lw].box.textContent = pc; gsave();
+          active.classList.remove("act");
+          var nx = sc.words.filter(function (w) { var k = w[0].toLowerCase(); return !picks[k] && !hints[k]; })[0];
+          active = nx ? slots[nx[0].toLowerCase()].b : null; if (active) active.classList.add("act");
+          ck.disabled = !sc.words.every(function (w) { return picks[w[0].toLowerCase()]; });
+          fb.textContent = "";
+        });
+        b.setAttribute("aria-label", "Картинка " + pc);
+        pal.appendChild(b);
+      });
+      nb.appendChild(pal);
+      var r = el("div", "row");
+      var ck = btn("Проверить", "primary", function () {
+        var ok = sc.words.filter(function (w) { return picks[w[0].toLowerCase()] === w[1]; }).length, n = sc.words.length;
+        if (ok === n) {
+          st.solved[i] = true; sc.words.forEach(function (w) { if (WMAP[w[0]]) srsAdd(w[0]); });
+          addXp(10); touchStreak(); saveAll(); gsave(); toast("Страница блокнота подтверждена! +10 XP"); st._tab = i; route(); return;
+        }
+        st.tries[key] = (st.tries[key] || 0) + 1; gsave();
+        fb.className = "g-fb bad";
+        fb.textContent = "Верно " + ok + " из " + n + ". Какие именно — не скажу: перечитайте реплики и посмотрите, что происходит после них." + (st.tries[key] >= 2 ? " Если застряли — возьмите подсказку." : "");
+        if (st.tries[key] >= 2 && !r.querySelector(".g-hint")) r.appendChild(hintB);
+      });
+      ck.disabled = !sc.words.every(function (w) { return picks[w[0].toLowerCase()]; });
+      var hintB = btn("Подсказка: открыть одно слово", "small g-hint", function () {
+        var wrong = sc.words.filter(function (w) { var k = w[0].toLowerCase(); return !hints[k] && picks[k] !== w[1]; });
+        var w = wrong[0]; if (!w) { fb.textContent = "Подсказывать нечего — нажмите «Проверить»."; return; }
+        var k = w[0].toLowerCase();
+        Object.keys(picks).forEach(function (q) { if (picks[q] === w[1]) picks[q] = ""; });
+        hints[k] = 1; picks[k] = w[1]; gsave(); st._tab = i; route();
+      });
+      r.appendChild(ck); if ((st.tries[key] || 0) >= 2) r.appendChild(hintB);
+      nb.appendChild(r);
+    } else {
+      var r2 = el("div", "row");
+      var nxt = i + 1 < C.scenes.length ? btn("Следующая страница →", "primary", function () { st._tab = i + 1; route(); }) : btn("К финалу: «" + C.final.title + "» →", "primary", function () { st._tab = C.scenes.length; route(); });
+      r2.appendChild(nxt); nb.appendChild(r2);
+    }
+    nb.appendChild(fb);
+    v.appendChild(nb);
+  }
+  function gameFinal(v, C, st) {
+    var F = C.final, c = card(F.title, "g-scene"); c.appendChild(el("p", "muted", F.intro));
+    var log = el("div"), area = el("div"), k = 0, errors = 0;
+    c.appendChild(log); c.appendChild(area); v.appendChild(c);
+    function turn() {
+      area.innerHTML = "";
+      if (k >= F.turns.length) {
+        var first = !st.final; st.final = true; gsave();
+        if (first) { addXp(20); touchStreak(); saveAll(); }
+        area.appendChild(el("p", "g-fb ok", "Глава пройдена! Вы сами заказали в кафе и расплатились." + (errors ? " Ошибок: " + errors + "." : " Без единой ошибки!") + (first ? " +20 XP" : "")));
+        var r = el("div", "row"); r.appendChild(aBtn("#cards", "Повторить слова в карточках", "small")); r.appendChild(aBtn("#game", "Все главы", "small"));
+        r.appendChild(btn("Сыграть финал ещё раз", "small", function () { st._tab = C.scenes.length; route(); })); area.appendChild(r);
+        return;
+      }
+      var T = F.turns[k], q = el("div", "g-frame");
+      q.appendChild(el("span", "g-who", T[0]));
+      var bub = el("div", "g-bub", T[1]); if (T[0] !== "👤") { bub.lang = "en"; speak(T[1]); } q.appendChild(bub);
+      if (T[0] !== "👤") q.appendChild(btn("▶", "small g-play", function () { speak(T[1]); }));
+      area.appendChild(q);
+      var opts = el("div", "g-ans"), fb = el("p", "g-fb");
+      shuffle(T[2].map(function (o, j) { return [o, j]; })).forEach(function (o) {
+        var b = btn(o[0], "opt", function () {
+          if (o[1] === T[3]) {
+            var done = el("div", "g-frame g-done"); done.appendChild(el("span", "g-who", T[0])); var bb = el("div", "g-bub", T[1]); done.appendChild(bb);
+            done.appendChild(el("span", "g-res", "→ " + o[0] + " ✓")); log.appendChild(done);
+            if (/[a-z]/i.test(o[0])) speak(o[0]);
+            k++; setTimeout(turn, 500);
+          } else { errors++; b.disabled = true; b.classList.add("bad"); fb.className = "g-fb bad"; fb.textContent = "Не то. " + T[4]; }
+        });
+        if (/[a-z]/i.test(o[0])) b.lang = "en";
+        opts.appendChild(b);
+      });
+      area.appendChild(opts); area.appendChild(fb);
+    }
+    turn();
   }
 
   // ======================================================================
